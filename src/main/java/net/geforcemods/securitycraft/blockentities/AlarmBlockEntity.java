@@ -20,7 +20,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.util.Mth;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
@@ -114,7 +113,7 @@ public class AlarmBlockEntity extends CustomizableBlockEntity implements ITickin
 	}
 
 	public void setSoundLength(int soundLength) {
-		this.soundLength = Mth.clamp(soundLength, 1, MAXIMUM_ALARM_SOUND_LENGTH);
+		this.soundLength = Math.clamp(soundLength, 1, MAXIMUM_ALARM_SOUND_LENGTH);
 		setCooldown(0);
 
 		if (level.isClientSide())

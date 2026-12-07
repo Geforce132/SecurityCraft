@@ -16,7 +16,6 @@ import net.minecraft.core.Direction.Axis;
 import net.minecraft.core.SectionPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -151,7 +150,7 @@ public class SecurityCameraBlock extends DisguisableBlock implements SimpleWater
 			ServerPlayer serverPlayer = (ServerPlayer) player;
 			SecurityCamera dummyEntity;
 			SectionPos chunkPos = SectionPos.of(pos);
-			int viewDistance = Mth.clamp(serverPlayer.requestedViewDistance(), 2, serverLevel.getServer().getPlayerList().getViewDistance());
+			int viewDistance = Math.clamp(serverPlayer.requestedViewDistance(), 2, serverLevel.getServer().getPlayerList().getViewDistance());
 
 			if (serverPlayer.getCamera() instanceof SecurityCamera cam)
 				cam.discard();

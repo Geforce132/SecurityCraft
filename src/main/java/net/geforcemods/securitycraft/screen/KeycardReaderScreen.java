@@ -35,7 +35,6 @@ import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.CommonColors;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.client.network.ClientPacketDistributor;
@@ -83,7 +82,7 @@ public class KeycardReaderScreen extends AbstractContainerScreen<KeycardReaderMe
 		super(menu, inv, title, 176, 249);
 
 		be = menu.be;
-		previousSignature = Mth.clamp(be.getSignature(), 0, MAX_SIGNATURE);
+		previousSignature = Math.clamp(be.getSignature(), 0, MAX_SIGNATURE);
 		signature = previousSignature;
 		acceptedLevels = be.getAcceptedLevels();
 		hasSmartModule = be.isModuleEnabled(ModuleType.SMART);
@@ -354,7 +353,7 @@ public class KeycardReaderScreen extends AbstractContainerScreen<KeycardReaderMe
 		boolean enableMinusButtons;
 
 		if (isOwner)
-			signature = Mth.clamp(newSignature, 0, MAX_SIGNATURE); //keep between 0 and the max allowed (disallow negative numbers)
+			signature = Math.clamp(newSignature, 0, MAX_SIGNATURE); //keep between 0 and the max allowed (disallow negative numbers)
 
 		enablePlusButtons = isOwner && signature != MAX_SIGNATURE;
 		enableMinusButtons = isOwner && signature != 0;

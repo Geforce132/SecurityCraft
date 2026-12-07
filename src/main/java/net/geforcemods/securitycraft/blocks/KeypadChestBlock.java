@@ -26,7 +26,6 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.stats.Stats;
-import net.minecraft.util.Mth;
 import net.minecraft.util.ProblemReporter;
 import net.minecraft.world.CompoundContainer;
 import net.minecraft.world.Container;
@@ -239,7 +238,7 @@ public class KeypadChestBlock extends ChestBlock implements IOverlayDisplay, IDi
 	@Override
 	public int getSignal(BlockState state, BlockGetter level, BlockPos pos, Direction side) {
 		if (level.getBlockEntity(pos) instanceof KeypadChestBlockEntity be)
-			return be.isModuleEnabled(ModuleType.REDSTONE) ? Mth.clamp(be.getNumPlayersUsing(), 0, 15) : 0;
+			return be.isModuleEnabled(ModuleType.REDSTONE) ? Math.clamp(be.getNumPlayersUsing(), 0, 15) : 0;
 		else
 			return 0;
 	}

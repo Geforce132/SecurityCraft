@@ -270,7 +270,7 @@ public class FrameFeedHandler {
 
 	private static CameraFeed createFeedForCamera(GlobalPos cameraPos) {
 		SectionPos cameraSectionPos = SectionPos.of(cameraPos.pos());
-		RenderSection startingSection = CameraViewAreaExtension.rawFetch(cameraSectionPos.x(), Mth.clamp(cameraSectionPos.y(), CameraViewAreaExtension.minSectionY(), CameraViewAreaExtension.maxSectionY() - 1), cameraSectionPos.z(), true);
+		RenderSection startingSection = CameraViewAreaExtension.rawFetch(cameraSectionPos.x(), Math.clamp(cameraSectionPos.y(), CameraViewAreaExtension.minSectionY(), CameraViewAreaExtension.maxSectionY() - 1), cameraSectionPos.z(), true);
 
 		return new CameraFeed(cameraPos, startingSection);
 	}

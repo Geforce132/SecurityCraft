@@ -33,7 +33,6 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.util.Mth;
 import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.Containers;
 import net.minecraft.world.MenuProvider;
@@ -774,7 +773,7 @@ public class BlockPocketManagerBlockEntity extends CustomizableBlockEntity imple
 	}
 
 	public void setColor(int color) {
-		this.color = Mth.clamp(color | 0xFF000000, 0xFF000000, 0xFFFFFFFF);
+		this.color = Math.clamp(color | 0xFF000000, 0xFF000000, 0xFFFFFFFF);
 	}
 
 	public int getColor() {

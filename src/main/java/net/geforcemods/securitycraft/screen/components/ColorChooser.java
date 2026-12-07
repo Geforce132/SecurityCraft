@@ -29,7 +29,6 @@ import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.CommonColors;
-import net.minecraft.util.Mth;
 import net.neoforged.neoforge.client.gui.widget.ExtendedSlider;
 
 public class ColorChooser extends Screen implements GuiEventListener, NarratableEntry {
@@ -239,8 +238,8 @@ public class ColorChooser extends Screen implements GuiEventListener, Narratable
 	}
 
 	private void setSelection(double mouseX, double mouseY) {
-		selectionX = (int) Mth.clamp(mouseX, colorFieldLeft, colorFieldRight);
-		selectionY = (int) Mth.clamp(mouseY, colorFieldTop, colorFieldBottom);
+		selectionX = (int) Math.clamp(mouseX, colorFieldLeft, colorFieldRight);
+		selectionY = (int) Math.clamp(mouseY, colorFieldTop, colorFieldBottom);
 		s = ((selectionX - colorFieldLeft) / COLOR_FIELD_SIZE);
 		b = 1.0F - ((selectionY - colorFieldTop) / COLOR_FIELD_SIZE);
 		updateTextFields(null);

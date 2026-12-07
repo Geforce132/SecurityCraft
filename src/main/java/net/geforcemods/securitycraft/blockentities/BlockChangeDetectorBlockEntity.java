@@ -24,7 +24,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.UUIDUtil;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.Mth;
 import net.minecraft.world.Container;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.player.Inventory;
@@ -295,7 +294,7 @@ public class BlockChangeDetectorBlockEntity extends DisguisableBlockEntity imple
 	}
 
 	public void setColor(int color) {
-		this.color = Mth.clamp(color | 0xFF000000, 0xFF000000, 0xFFFFFFFF);
+		this.color = Math.clamp(color | 0xFF000000, 0xFF000000, 0xFFFFFFFF);
 	}
 
 	public int getColor() {

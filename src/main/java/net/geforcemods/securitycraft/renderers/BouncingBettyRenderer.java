@@ -13,7 +13,6 @@ import net.minecraft.client.renderer.entity.TntMinecartRenderer;
 import net.minecraft.client.renderer.entity.TntRenderer;
 import net.minecraft.client.renderer.entity.state.TntRenderState;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
-import net.minecraft.util.Mth;
 
 public class BouncingBettyRenderer extends EntityRenderer<BouncingBetty, TntRenderState> {
 	private final BlockModelResolver blockModelResolver;
@@ -32,7 +31,7 @@ public class BouncingBettyRenderer extends EntityRenderer<BouncingBetty, TntRend
 		if (state.fuseRemainingInTicks < 10.0F) {
 			float scale = 1.0F - state.fuseRemainingInTicks / 10.0F;
 
-			scale = Mth.clamp(scale, 0.0F, 1.0F);
+			scale = Math.clamp(scale, 0.0F, 1.0F);
 			scale *= scale;
 			scale *= scale;
 			scale = 1.0F + scale * 0.3F;

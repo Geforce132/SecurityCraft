@@ -53,7 +53,7 @@ public class AttackRangedIfEnabledGoal extends Goal {
 				return;
 
 			float f = Mth.sqrt((float) targetDistance) / attackRadius;
-			float distanceFactor = Mth.clamp(f, 0.1F, 1.0F);
+			float distanceFactor = Math.clamp(f, 0.1F, 1.0F);
 
 			sentry.performRangedAttack(attackTarget, distanceFactor);
 			rangedAttackTime = Mth.floor(maxAttackTime.get());
