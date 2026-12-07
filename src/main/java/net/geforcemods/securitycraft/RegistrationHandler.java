@@ -75,7 +75,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.ai.village.poi.PoiTypes;
+import net.minecraft.world.entity.ai.village.poi.PoiTypeIds;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.CreativeModeTab.TabVisibility;
@@ -162,7 +162,7 @@ public class RegistrationHandler {
 
 	@SubscribeEvent
 	public static void onExtendPoiTypes(ExtendPoiTypesEvent event) {
-		SCContent.REINFORCED_LIGHTNING_ROD.forEach(rod -> event.addBlockToPoi(PoiTypes.LIGHTNING_ROD, rod.get()));
+		SCContent.REINFORCED_LIGHTNING_ROD.forEach(rod -> event.addBlockToPoi(PoiTypeIds.LIGHTNING_ROD, rod.get()));
 	}
 
 	@SubscribeEvent
