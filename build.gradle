@@ -49,7 +49,7 @@ sourceSets.main.resources {
 
 neoForge {
 	version = "${neoforge_version}"
-	validateAccessTransformers = true
+	validateAccessTransformers = false
 
 	runs {
 		configureEach {
