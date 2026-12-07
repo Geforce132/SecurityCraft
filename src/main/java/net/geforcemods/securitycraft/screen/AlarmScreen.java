@@ -32,8 +32,8 @@ import net.minecraft.client.resources.sounds.SoundInstance;
 import net.minecraft.client.sounds.SoundManager;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
-import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.CommonColors;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Player;
@@ -192,7 +192,7 @@ public class AlarmScreen extends Screen implements StillValid {
 				else if (mouseX >= 0 && mouseX <= TEXT_OFFSET - 2)
 					playSound(filteredSoundEvents.get(slotIndex));
 				else if (hasSmartModule && mouseX > TEXT_OFFSET - 2 && mouseX <= right - 6 && slotIndex != selectedSoundIndex) {
-					Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
+					Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F, 1.0F));
 					selectSound(slotIndex);
 				}
 
@@ -280,7 +280,7 @@ public class AlarmScreen extends Screen implements StillValid {
 			if (playingSound != null)
 				soundManager.stop(playingSound);
 
-			playingSound = SimpleSoundInstance.forUI(SoundEvent.createFixedRangeEvent(soundEvent, 1.0F), pitch, 1.0F);
+			playingSound = new SimpleSoundInstance(soundEvent, SoundSource.UI, 1.0F, pitch, SoundInstance.createUnseededRandom(), false, 0, SoundInstance.Attenuation.NONE, 0.0, 0.0, 0.0, true);
 			soundManager.play(playingSound);
 		}
 

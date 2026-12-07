@@ -21,8 +21,8 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
 
@@ -58,11 +58,13 @@ public class CageTrapBlockEntity extends DisguisableBlockEntity implements ITick
 				while (stateInLevel == stateToPlace);
 
 				if (stateInLevel.canBeReplaced()) {
-					SoundType soundType = stateToPlace.getSoundType(level, placeLocation, null);
+					BlockSoundSet sounds = stateToPlace.getSounds(level, placeLocation, null);
 					BlockEntity placedBe;
 
+					if (sounds.placeSound().isPresent())
+						level.playSound(null, placeLocation, sounds.placeSound().get(), SoundSource.BLOCKS, sounds.volume(), sounds.pitch());
+
 					level.setBlockAndUpdate(placeLocation, stateToPlace);
-					level.playSound(null, placeLocation, soundType.getPlaceSound(), SoundSource.BLOCKS, soundType.getVolume(), soundType.getPitch());
 					level.gameEvent(null, GameEvent.BLOCK_PLACE, placeLocation);
 					placedBe = level.getBlockEntity(placeLocation);
 

@@ -133,7 +133,7 @@ public class SSSConnectionList<T extends Screen & ConnectionAccessor> extends Sc
 
 			if (relativeMouseY >= top && relativeMouseY <= bottom && mouseX < 13) {
 				parent.removePosition(connectionInfo.get(slotIndex).globalPos);
-				Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
+				Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F, 1.0F));
 				return true;
 			}
 		}

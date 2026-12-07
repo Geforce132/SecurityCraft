@@ -43,8 +43,8 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.gameevent.GameEvent;
@@ -119,7 +119,7 @@ public class BlockPocketManagerBlockEntity extends CustomizableBlockEntity imple
 				if (stateToPlace == null) //Destruction mode
 					level.destroyBlock(placeLocation, true);
 				else if (stateInLevel.canBeReplaced()) { //Placement mode
-					SoundType soundType = stateToPlace.getSoundType();
+					BlockSoundSet sounds = stateToPlace.getSounds(level, placeLocation, null);
 					BlockEntity placedBe;
 
 					if (!isCreative) {
@@ -135,8 +135,10 @@ public class BlockPocketManagerBlockEntity extends CustomizableBlockEntity imple
 						}
 					}
 
+					if (sounds.placeSound().isPresent())
+						level.playSound(null, placeLocation, sounds.placeSound().get(), SoundSource.BLOCKS, sounds.volume(), sounds.pitch());
+
 					level.setBlockAndUpdate(placeLocation, stateToPlace);
-					level.playSound(null, placeLocation, soundType.getPlaceSound(), SoundSource.BLOCKS, soundType.getVolume(), soundType.getPitch());
 					level.gameEvent(null, GameEvent.BLOCK_PLACE, placeLocation);
 					placedBe = level.getBlockEntity(placeLocation);
 

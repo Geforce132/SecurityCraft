@@ -388,7 +388,7 @@ public class EditModuleScreen extends Screen implements StillValid {
 
 					if (relativeMouseY >= top && relativeMouseY <= bottom) {
 						toggleTeam(availableTeams.get(slotIndex));
-						minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
+						minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F, 1.0F));
 						return true;
 					}
 				}

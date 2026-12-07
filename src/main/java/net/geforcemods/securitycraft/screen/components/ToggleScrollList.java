@@ -71,7 +71,7 @@ public class ToggleScrollList<T> extends ScrollPanel {
 
 				if (relativeMouseY >= top && relativeMouseY <= bottom) {
 					be.toggleFilter(orderedFilterList.get(slotIndex));
-					Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
+					Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F, 1.0F));
 					return true;
 				}
 			}
