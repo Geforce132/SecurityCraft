@@ -1856,25 +1856,25 @@ public class SCContent {
 	public static final DeferredBlock<ReinforcedButtonBlock> REINFORCED_POLISHED_BLACKSTONE_BUTTON = stoneButton("reinforced_polished_blackstone_button", Blocks.POLISHED_BLACKSTONE_BUTTON, BlockSetType.POLISHED_BLACKSTONE);
 	@HasManualPage(PageGroup.BUTTONS)
 	@Reinforced
-	public static final DeferredBlock<ReinforcedButtonBlock> REINFORCED_OAK_BUTTON = woodenButton("reinforced_oak_button", Blocks.OAK_BUTTON, BlockSetType.OAK);
+	public static final DeferredBlock<ReinforcedButtonBlock> REINFORCED_OAK_BUTTON = woodenButton("reinforced_oak_button", Blocks.OAK_BUTTON, BlockSetType.DEFAULT_WOOD);
 	@HasManualPage(PageGroup.BUTTONS)
 	@Reinforced
-	public static final DeferredBlock<ReinforcedButtonBlock> REINFORCED_SPRUCE_BUTTON = woodenButton("reinforced_spruce_button", Blocks.SPRUCE_BUTTON, BlockSetType.SPRUCE);
+	public static final DeferredBlock<ReinforcedButtonBlock> REINFORCED_SPRUCE_BUTTON = woodenButton("reinforced_spruce_button", Blocks.SPRUCE_BUTTON, BlockSetType.DEFAULT_WOOD);
 	@HasManualPage(PageGroup.BUTTONS)
 	@Reinforced
-	public static final DeferredBlock<ReinforcedButtonBlock> REINFORCED_BIRCH_BUTTON = woodenButton("reinforced_birch_button", Blocks.BIRCH_BUTTON, BlockSetType.BIRCH);
+	public static final DeferredBlock<ReinforcedButtonBlock> REINFORCED_BIRCH_BUTTON = woodenButton("reinforced_birch_button", Blocks.BIRCH_BUTTON, BlockSetType.DEFAULT_WOOD);
 	@HasManualPage(PageGroup.BUTTONS)
 	@Reinforced
-	public static final DeferredBlock<ReinforcedButtonBlock> REINFORCED_JUNGLE_BUTTON = woodenButton("reinforced_jungle_button", Blocks.JUNGLE_BUTTON, BlockSetType.JUNGLE);
+	public static final DeferredBlock<ReinforcedButtonBlock> REINFORCED_JUNGLE_BUTTON = woodenButton("reinforced_jungle_button", Blocks.JUNGLE_BUTTON, BlockSetType.DEFAULT_WOOD);
 	@HasManualPage(PageGroup.BUTTONS)
 	@Reinforced
-	public static final DeferredBlock<ReinforcedButtonBlock> REINFORCED_ACACIA_BUTTON = woodenButton("reinforced_acacia_button", Blocks.ACACIA_BUTTON, BlockSetType.ACACIA);
+	public static final DeferredBlock<ReinforcedButtonBlock> REINFORCED_ACACIA_BUTTON = woodenButton("reinforced_acacia_button", Blocks.ACACIA_BUTTON, BlockSetType.DEFAULT_WOOD);
 	@HasManualPage(PageGroup.BUTTONS)
 	@Reinforced
-	public static final DeferredBlock<ReinforcedButtonBlock> REINFORCED_DARK_OAK_BUTTON = woodenButton("reinforced_dark_oak_button", Blocks.DARK_OAK_BUTTON, BlockSetType.DARK_OAK);
+	public static final DeferredBlock<ReinforcedButtonBlock> REINFORCED_DARK_OAK_BUTTON = woodenButton("reinforced_dark_oak_button", Blocks.DARK_OAK_BUTTON, BlockSetType.DEFAULT_WOOD);
 	@HasManualPage(PageGroup.BUTTONS)
 	@Reinforced
-	public static final DeferredBlock<ReinforcedButtonBlock> REINFORCED_MANGROVE_BUTTON = woodenButton("reinforced_mangrove_button", Blocks.MANGROVE_BUTTON, BlockSetType.MANGROVE);
+	public static final DeferredBlock<ReinforcedButtonBlock> REINFORCED_MANGROVE_BUTTON = woodenButton("reinforced_mangrove_button", Blocks.MANGROVE_BUTTON, BlockSetType.DEFAULT_WOOD);
 	@HasManualPage(PageGroup.BUTTONS)
 	@Reinforced
 	public static final DeferredBlock<ReinforcedButtonBlock> REINFORCED_CRIMSON_BUTTON = woodenButton("reinforced_crimson_button", Blocks.CRIMSON_BUTTON, BlockSetType.CRIMSON);
@@ -1889,25 +1889,25 @@ public class SCContent {
 	public static final DeferredBlock<ReinforcedPressurePlateBlock> REINFORCED_POLISHED_BLACKSTONE_PRESSURE_PLATE = stonePressurePlate("reinforced_polished_blackstone_pressure_plate", Blocks.POLISHED_BLACKSTONE_PRESSURE_PLATE, BlockSetType.POLISHED_BLACKSTONE);
 	@HasManualPage(PageGroup.PRESSURE_PLATES)
 	@Reinforced
-	public static final DeferredBlock<ReinforcedPressurePlateBlock> REINFORCED_OAK_PRESSURE_PLATE = woodenPressurePlate("reinforced_oak_pressure_plate", Blocks.OAK_PRESSURE_PLATE, BlockSetType.OAK);
+	public static final DeferredBlock<ReinforcedPressurePlateBlock> REINFORCED_OAK_PRESSURE_PLATE = woodenPressurePlate("reinforced_oak_pressure_plate", Blocks.OAK_PRESSURE_PLATE, BlockSetType.DEFAULT_WOOD);
 	@HasManualPage(PageGroup.PRESSURE_PLATES)
 	@Reinforced
-	public static final DeferredBlock<ReinforcedPressurePlateBlock> REINFORCED_SPRUCE_PRESSURE_PLATE = woodenPressurePlate("reinforced_spruce_pressure_plate", Blocks.SPRUCE_PRESSURE_PLATE, BlockSetType.SPRUCE);
+	public static final DeferredBlock<ReinforcedPressurePlateBlock> REINFORCED_SPRUCE_PRESSURE_PLATE = woodenPressurePlate("reinforced_spruce_pressure_plate", Blocks.SPRUCE_PRESSURE_PLATE, BlockSetType.DEFAULT_WOOD);
 	@HasManualPage(PageGroup.PRESSURE_PLATES)
 	@Reinforced
-	public static final DeferredBlock<ReinforcedPressurePlateBlock> REINFORCED_BIRCH_PRESSURE_PLATE = woodenPressurePlate("reinforced_birch_pressure_plate", Blocks.BIRCH_PRESSURE_PLATE, BlockSetType.BIRCH);
+	public static final DeferredBlock<ReinforcedPressurePlateBlock> REINFORCED_BIRCH_PRESSURE_PLATE = woodenPressurePlate("reinforced_birch_pressure_plate", Blocks.BIRCH_PRESSURE_PLATE, BlockSetType.DEFAULT_WOOD);
 	@HasManualPage(PageGroup.PRESSURE_PLATES)
 	@Reinforced
-	public static final DeferredBlock<ReinforcedPressurePlateBlock> REINFORCED_JUNGLE_PRESSURE_PLATE = woodenPressurePlate("reinforced_jungle_pressure_plate", Blocks.JUNGLE_PRESSURE_PLATE, BlockSetType.JUNGLE);
+	public static final DeferredBlock<ReinforcedPressurePlateBlock> REINFORCED_JUNGLE_PRESSURE_PLATE = woodenPressurePlate("reinforced_jungle_pressure_plate", Blocks.JUNGLE_PRESSURE_PLATE, BlockSetType.DEFAULT_WOOD);
 	@HasManualPage(PageGroup.PRESSURE_PLATES)
 	@Reinforced
-	public static final DeferredBlock<ReinforcedPressurePlateBlock> REINFORCED_ACACIA_PRESSURE_PLATE = woodenPressurePlate("reinforced_acacia_pressure_plate", Blocks.ACACIA_PRESSURE_PLATE, BlockSetType.ACACIA);
+	public static final DeferredBlock<ReinforcedPressurePlateBlock> REINFORCED_ACACIA_PRESSURE_PLATE = woodenPressurePlate("reinforced_acacia_pressure_plate", Blocks.ACACIA_PRESSURE_PLATE, BlockSetType.DEFAULT_WOOD);
 	@HasManualPage(PageGroup.PRESSURE_PLATES)
 	@Reinforced
-	public static final DeferredBlock<ReinforcedPressurePlateBlock> REINFORCED_DARK_OAK_PRESSURE_PLATE = woodenPressurePlate("reinforced_dark_oak_pressure_plate", Blocks.DARK_OAK_PRESSURE_PLATE, BlockSetType.DARK_OAK);
+	public static final DeferredBlock<ReinforcedPressurePlateBlock> REINFORCED_DARK_OAK_PRESSURE_PLATE = woodenPressurePlate("reinforced_dark_oak_pressure_plate", Blocks.DARK_OAK_PRESSURE_PLATE, BlockSetType.DEFAULT_WOOD);
 	@HasManualPage(PageGroup.PRESSURE_PLATES)
 	@Reinforced
-	public static final DeferredBlock<ReinforcedPressurePlateBlock> REINFORCED_MANGROVE_PRESSURE_PLATE = woodenPressurePlate("reinforced_mangrove_pressure_plate", Blocks.MANGROVE_PRESSURE_PLATE, BlockSetType.MANGROVE);
+	public static final DeferredBlock<ReinforcedPressurePlateBlock> REINFORCED_MANGROVE_PRESSURE_PLATE = woodenPressurePlate("reinforced_mangrove_pressure_plate", Blocks.MANGROVE_PRESSURE_PLATE, BlockSetType.DEFAULT_WOOD);
 	@HasManualPage(PageGroup.PRESSURE_PLATES)
 	@Reinforced
 	public static final DeferredBlock<ReinforcedPressurePlateBlock> REINFORCED_CRIMSON_PRESSURE_PLATE = woodenPressurePlate("reinforced_crimson_pressure_plate", Blocks.CRIMSON_PRESSURE_PLATE, BlockSetType.CRIMSON);
@@ -2219,10 +2219,10 @@ public class SCContent {
 	public static final DeferredBlock<SecretWallSignBlock> SECRET_PALE_OAK_WALL_SIGN = secretWallSign("secret_pale_oak_sign_wall", Blocks.PALE_OAK_SIGN, p -> p.overrideDescription("block.securitycraft.secret_pale_oak_sign"));
 	@HasManualPage(PageGroup.BUTTONS)
 	@Reinforced
-	public static final DeferredBlock<ReinforcedButtonBlock> REINFORCED_PALE_OAK_BUTTON = woodenButton("reinforced_pale_oak_button", Blocks.PALE_OAK_BUTTON, BlockSetType.PALE_OAK);
+	public static final DeferredBlock<ReinforcedButtonBlock> REINFORCED_PALE_OAK_BUTTON = woodenButton("reinforced_pale_oak_button", Blocks.PALE_OAK_BUTTON, BlockSetType.DEFAULT_WOOD);
 	@HasManualPage(PageGroup.PRESSURE_PLATES)
 	@Reinforced
-	public static final DeferredBlock<ReinforcedPressurePlateBlock> REINFORCED_PALE_OAK_PRESSURE_PLATE = woodenPressurePlate("reinforced_pale_oak_pressure_plate", Blocks.PALE_OAK_PRESSURE_PLATE, BlockSetType.PALE_OAK);
+	public static final DeferredBlock<ReinforcedPressurePlateBlock> REINFORCED_PALE_OAK_PRESSURE_PLATE = woodenPressurePlate("reinforced_pale_oak_pressure_plate", Blocks.PALE_OAK_PRESSURE_PLATE, BlockSetType.DEFAULT_WOOD);
 	@HasManualPage(PageGroup.REINFORCED)
 	@OwnableBE
 	@Reinforced
