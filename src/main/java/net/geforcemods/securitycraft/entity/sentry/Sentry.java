@@ -25,8 +25,8 @@ import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.dispenser.BlockSource;
-import net.minecraft.core.dispenser.DispenseItemBehavior;
-import net.minecraft.core.dispenser.ProjectileDispenseBehavior;
+import net.minecraft.core.dispenser.DispenseBehavior;
+import net.minecraft.core.dispenser.ShootProjectileDispenseBehavior;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundAddEntityPacket;
@@ -54,6 +54,7 @@ import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.ProjectileItem;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Explosion;
 import net.minecraft.world.level.Level;
@@ -348,10 +349,14 @@ public class Sentry extends PathfinderMob implements RangedAttackMob, IEMPAffect
 			return;
 
 		Level level = level();
+
+		if (!(level instanceof ServerLevel serverLevel))
+			return;
+
 		BlockEntity blockEntity = level.getBlockEntity(blockPosition().below());
 		Projectile throwableEntity = null;
 		SoundEvent shootSound = SoundEvents.ARROW_SHOOT;
-		ProjectileDispenseBehavior pdb = null;
+		ShootProjectileDispenseBehavior pdb = null;
 		ResourceHandler<ItemResource> handler = null;
 		double baseY = target.getY() + target.getEyeHeight() - 1.100000023841858D;
 		double x = target.getX() - getX();
@@ -366,22 +371,25 @@ public class Sentry extends PathfinderMob implements RangedAttackMob, IEMPAffect
 			handler = level.getCapability(Capabilities.Item.BLOCK, blockEntity.getBlockPos(), blockEntity.getBlockState(), blockEntity, Direction.UP);
 
 		if (handler != null) {
+			outer:
 			for (int i = 0; i < handler.size(); i++) {
 				ItemResource resource = handler.getResource(i);
 
 				if (!resource.isEmpty()) {
 					ItemStack stack = resource.toStack();
-					DispenseItemBehavior dispenseBehavior = ((DispenserBlock) Blocks.DISPENSER).getDispenseMethod(level, stack);
+					List<DispenseBehavior> dispenseBehaviors = ((DispenserBlock) Blocks.DISPENSER).getDispenseMethods(serverLevel, stack);
 
-					if (dispenseBehavior instanceof ProjectileDispenseBehavior projectileDispenseBehavior) {
-						try (Transaction transaction = Transaction.openRoot()) {
-							if (handler.extract(i, resource, 1, transaction) == 1) {
-								transaction.commit();
-								pdb = projectileDispenseBehavior;
-								throwableEntity = pdb.projectileItem.asProjectile(level, position().add(0.0D, projectileY, 0.0D), stack, Direction.getApproximateNearest(x, y, z));
-								throwableEntity.setOwner(this);
-								shootSound = null;
-								break;
+					for (DispenseBehavior dispenseBehavior : dispenseBehaviors) {
+						if (dispenseBehavior instanceof ShootProjectileDispenseBehavior projectileDispenseBehavior && stack.getItem() instanceof ProjectileItem projectile) {
+							try (Transaction transaction = Transaction.openRoot()) {
+								if (handler.extract(i, resource, 1, transaction) == 1) {
+									transaction.commit();
+									pdb = projectileDispenseBehavior;
+									throwableEntity = projectile.asProjectile(level, position().add(0.0D, projectileY, 0.0D), stack, Direction.getApproximateNearest(x, y, z));
+									throwableEntity.setOwner(this);
+									shootSound = null;
+									break outer;
+								}
 							}
 						}
 					}
@@ -397,7 +405,7 @@ public class Sentry extends PathfinderMob implements RangedAttackMob, IEMPAffect
 
 		if (shootSound == null) {
 			if (!level.isClientSide() && pdb != null)
-				pdb.playSound(new BlockSource((ServerLevel) level, blockPosition(), null, null)); //probably safe as long as playSound does not call the state and blockEntity methods.
+				pdb.playSuccessSound(new BlockSource((ServerLevel) level, blockPosition(), null, null)); //probably safe as long as playSound does not call the state and blockEntity methods.
 		}
 		else
 			playSound(shootSound, 1.0F, 1.0F / (getRandom().nextFloat() * 0.4F + 0.8F));

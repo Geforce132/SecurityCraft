@@ -243,7 +243,6 @@ import net.geforcemods.securitycraft.items.AdminToolItem;
 import net.geforcemods.securitycraft.items.BriefcaseItem;
 import net.geforcemods.securitycraft.items.CameraMonitorItem;
 import net.geforcemods.securitycraft.items.CodebreakerItem;
-import net.geforcemods.securitycraft.items.FakeLiquidBucketItem;
 import net.geforcemods.securitycraft.items.KeyPanelItem;
 import net.geforcemods.securitycraft.items.KeycardHolderItem;
 import net.geforcemods.securitycraft.items.KeycardItem;
@@ -271,6 +270,7 @@ import net.geforcemods.securitycraft.misc.ModuleStatesSerializer;
 import net.geforcemods.securitycraft.misc.ModuleType;
 import net.geforcemods.securitycraft.misc.OwnerDataSerializer;
 import net.geforcemods.securitycraft.misc.PageGroup;
+import net.geforcemods.securitycraft.misc.ReinforceBlockDispenseBehavior;
 import net.geforcemods.securitycraft.misc.ReinforcedCauldronInteractions;
 import net.geforcemods.securitycraft.particle.InterfaceHighlightParticleType;
 import net.geforcemods.securitycraft.recipe.BlockReinforcingRecipe;
@@ -292,6 +292,9 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.dispenser.DispenseBehavior;
+import net.minecraft.core.dispenser.DispenseBehaviorIds;
+import net.minecraft.core.dispenser.DropItemDispenseBehavior;
 import net.minecraft.core.particles.ParticleType;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.core.registries.Registries;
@@ -307,6 +310,7 @@ import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.flag.FeatureFlagSet;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.BucketItem;
 import net.minecraft.world.item.DoubleHighBlockItem;
 import net.minecraft.world.item.HangingSignItem;
 import net.minecraft.world.item.Item;
@@ -359,6 +363,8 @@ public class SCContent {
 	public static final DeferredRegister<ArgumentTypeInfo<?, ?>> COMMAND_ARGUMENT_TYPES = DeferredRegister.create(Registries.COMMAND_ARGUMENT_TYPE, SecurityCraft.MODID);
 	public static final DeferredRegister.DataComponents DATA_COMPONENTS = DeferredRegister.createDataComponents(Registries.DATA_COMPONENT_TYPE, SecurityCraft.MODID);
 	public static final DeferredRegister<EntityDataSerializer<?>> DATA_SERIALIZERS = DeferredRegister.create(Keys.ENTITY_DATA_SERIALIZERS, SecurityCraft.MODID);
+	public static final DeferredRegister<MapCodec<? extends DispenseBehavior>> DISPENSE_BEHAVIOR_TYPES = DeferredRegister.create(Registries.DISPENSE_BEHAVIOR_TYPE, SecurityCraft.MODID);
+	public static final DeferredRegister<List<DispenseBehavior>> DISPENSE_BEHAVIORS = DeferredRegister.create(Registries.DISPENSE_BEHAVIOR, SecurityCraft.MODID);
 	public static final DeferredRegister<EntityType<?>> ENTITY_TYPES = DeferredRegister.create(Registries.ENTITY_TYPE, SecurityCraft.MODID);
 	public static final DeferredRegister<Fluid> FLUIDS = DeferredRegister.create(Registries.FLUID, SecurityCraft.MODID);
 	public static final DeferredRegister<GameRule<?>> GAME_RULES = DeferredRegister.create(Registries.GAME_RULE, SecurityCraft.MODID);
@@ -409,6 +415,12 @@ public class SCContent {
 	public static final DeferredHolder<EntityDataSerializer<?>, EntityDataSerializer<Owner>> OWNER_SERIALIZER = DATA_SERIALIZERS.register("owner", () -> new OwnerDataSerializer());
 	public static final DeferredHolder<EntityDataSerializer<?>, EntityDataSerializer<Map<ModuleType, Boolean>>> MODULE_STATES_SERIALIZER = DATA_SERIALIZERS.register("module_states", () -> new ModuleStatesSerializer());
 	public static final DeferredHolder<EntityDataSerializer<?>, EntityDataSerializer<NonNullList<ItemStack>>> ITEM_STACK_LIST_SERIALIZER = DATA_SERIALIZERS.register("item_stack_list", () -> new ItemStackListSerializer());
+
+	//dispense behaviors
+	public static final DeferredHolder<MapCodec<? extends DispenseBehavior>, MapCodec<ReinforceBlockDispenseBehavior>> REINFORCE_BLOCK_DISPENSE_TYPE = DISPENSE_BEHAVIOR_TYPES.register("reinforce_item", () -> ReinforceBlockDispenseBehavior.MAP_CODEC);
+
+	//dispense behavior types
+	public static final DeferredHolder<List<DispenseBehavior>, List<DispenseBehavior>> BLOCK_REINFORCER = DISPENSE_BEHAVIORS.register("block_reinforcer", () -> List.of(ReinforceBlockDispenseBehavior.INSTANCE, DropItemDispenseBehavior.INSTANCE));
 
 	//particle types
 	public static final DeferredHolder<ParticleType<?>, SimpleParticleType> FLOOR_TRAP_CLOUD = PARTICLE_TYPES.register("floor_trap_cloud", () -> new SimpleParticleType(false));
@@ -2493,9 +2505,9 @@ public class SCContent {
 	public static final DeferredItem<Item> CRYSTAL_QUARTZ_ITEM = ITEMS.registerSimpleItem("crystal_quartz_item");
 	public static final DeferredItem<BlockItem> DISPLAY_CASE_ITEM = ITEMS.registerSimpleBlockItem(DISPLAY_CASE_PATH, SCContent.DISPLAY_CASE, UnaryOperator.identity());
 	@HasManualPage(hasRecipeDescription = true)
-	public static final DeferredItem<FakeLiquidBucketItem> FAKE_LAVA_BUCKET = ITEMS.registerItem("bucket_f_lava", p -> new FakeLiquidBucketItem(SCContent.FAKE_LAVA.get(), p), p -> p.stacksTo(1));
+	public static final DeferredItem<BucketItem> FAKE_LAVA_BUCKET = ITEMS.registerItem("bucket_f_lava", p -> new BucketItem(SCContent.FAKE_LAVA.get(), p), p -> p.stacksTo(1).dispensed(DispenseBehaviorIds.FILLED_BUCKET));
 	@HasManualPage(hasRecipeDescription = true)
-	public static final DeferredItem<FakeLiquidBucketItem> FAKE_WATER_BUCKET = ITEMS.registerItem("bucket_f_water", p -> new FakeLiquidBucketItem(SCContent.FAKE_WATER.get(), p), p -> p.stacksTo(1));
+	public static final DeferredItem<BucketItem> FAKE_WATER_BUCKET = ITEMS.registerItem("bucket_f_water", p -> new BucketItem(SCContent.FAKE_WATER.get(), p), p -> p.stacksTo(1).dispensed(DispenseBehaviorIds.FILLED_BUCKET));
 	public static final DeferredItem<BlockItem> GLOW_DISPLAY_CASE_ITEM = ITEMS.registerSimpleBlockItem(GLOW_DISPLAY_CASE_PATH, SCContent.GLOW_DISPLAY_CASE, UnaryOperator.identity());
 	@HasManualPage
 	public static final DeferredItem<Item> INCOGNITO_MASK = ITEMS.registerSimpleItem("incognito_mask", p -> p.stacksTo(1).component(DataComponents.EQUIPPABLE, Equippable.builder(EquipmentSlot.HEAD).setDispensable(false).setAsset(ResourceKey.create(EquipmentAssets.ROOT_ID, SecurityCraft.resLoc("incognito_mask"))).build()));
@@ -2615,11 +2627,11 @@ public class SCContent {
 	@HasManualPage
 	public static final DeferredItem<UniversalBlockModifierItem> UNIVERSAL_BLOCK_MODIFIER = ITEMS.registerItem("universal_block_modifier", UniversalBlockModifierItem::new, p -> p.stacksTo(1));
 	@HasManualPage(PageGroup.BLOCK_REINFORCERS)
-	public static final DeferredItem<UniversalBlockReinforcerItem> UNIVERSAL_BLOCK_REINFORCER_LVL_1 = ITEMS.registerItem("universal_block_reinforcer_lvl1", UniversalBlockReinforcerItem::new, p -> p.durability(300));
+	public static final DeferredItem<UniversalBlockReinforcerItem> UNIVERSAL_BLOCK_REINFORCER_LVL_1 = ITEMS.registerItem("universal_block_reinforcer_lvl1", UniversalBlockReinforcerItem::new, p -> p.durability(300).dispensed(BLOCK_REINFORCER.key()));
 	@HasManualPage(PageGroup.BLOCK_REINFORCERS)
-	public static final DeferredItem<UniversalBlockReinforcerItem> UNIVERSAL_BLOCK_REINFORCER_LVL_2 = ITEMS.registerItem("universal_block_reinforcer_lvl2", UniversalBlockReinforcerItem::new, p -> p.durability(2700));
+	public static final DeferredItem<UniversalBlockReinforcerItem> UNIVERSAL_BLOCK_REINFORCER_LVL_2 = ITEMS.registerItem("universal_block_reinforcer_lvl2", UniversalBlockReinforcerItem::new, p -> p.durability(2700).dispensed(BLOCK_REINFORCER.key()));
 	@HasManualPage(PageGroup.BLOCK_REINFORCERS)
-	public static final DeferredItem<UniversalBlockReinforcerItem> UNIVERSAL_BLOCK_REINFORCER_LVL_3 = ITEMS.registerItem("universal_block_reinforcer_lvl3", UniversalBlockReinforcerItem::new, p -> p.stacksTo(1).rarity(Rarity.RARE));
+	public static final DeferredItem<UniversalBlockReinforcerItem> UNIVERSAL_BLOCK_REINFORCER_LVL_3 = ITEMS.registerItem("universal_block_reinforcer_lvl3", UniversalBlockReinforcerItem::new, p -> p.stacksTo(1).rarity(Rarity.RARE).dispensed(BLOCK_REINFORCER.key()));
 	@HasManualPage
 	public static final DeferredItem<UniversalBlockRemoverItem> UNIVERSAL_BLOCK_REMOVER = ITEMS.registerItem("universal_block_remover", UniversalBlockRemoverItem::new, p -> p.durability(476));
 	@HasManualPage

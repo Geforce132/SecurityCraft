@@ -2,6 +2,7 @@ package net.geforcemods.securitycraft.blocks.reinforced;
 
 import java.util.Optional;
 
+import net.geforcemods.securitycraft.SCContent;
 import net.geforcemods.securitycraft.api.IDisguisable;
 import net.geforcemods.securitycraft.api.IReinforcedBlock;
 import net.geforcemods.securitycraft.blockentities.ReinforcedDispenserBlockEntity;
@@ -11,10 +12,7 @@ import net.geforcemods.securitycraft.misc.OwnershipEvent;
 import net.geforcemods.securitycraft.util.BlockUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.dispenser.BlockSource;
-import net.minecraft.core.dispenser.DispenseItemBehavior;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
@@ -30,16 +28,16 @@ import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DispenserBlock;
-import net.minecraft.world.level.block.LevelEvent;
 import net.minecraft.world.level.block.SimpleWaterloggedBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.entity.DispenserBlockEntity;
 import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition.Builder;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
-import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.BlockHitResult;
@@ -81,28 +79,13 @@ public class ReinforcedDispenserBlock extends DispenserBlock implements IReinfor
 	}
 
 	@Override
-	protected void dispenseFrom(ServerLevel level, BlockState state, BlockPos pos) {
-		if (level.getBlockEntity(pos) instanceof ReinforcedDispenserBlockEntity be) {
-			BlockSource source = new BlockSource(level, pos, state, be);
-			int randomSlot = be.getRandomSlot(level.getRandom());
-
-			if (randomSlot < 0) {
-				level.levelEvent(LevelEvent.SOUND_DISPENSER_FAIL, pos, 0);
-				level.gameEvent(GameEvent.BLOCK_ACTIVATE, pos, GameEvent.Context.of(be.getBlockState()));
-			}
-			else {
-				ItemStack dispenseStack = be.getItem(randomSlot);
-				DispenseItemBehavior dispenseBehavior = getDispenseMethod(level, dispenseStack);
-
-				if (dispenseBehavior != DispenseItemBehavior.NOOP)
-					be.setItem(randomSlot, dispenseBehavior.dispense(source, dispenseStack));
-			}
-		}
+	public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+		return new ReinforcedDispenserBlockEntity(pos, state);
 	}
 
 	@Override
-	public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
-		return new ReinforcedDispenserBlockEntity(pos, state);
+	protected BlockEntityType<? extends DispenserBlockEntity> getBlockEntityType() {
+		return SCContent.REINFORCED_DISPENSER_BLOCK_ENTITY.get();
 	}
 
 	@Override

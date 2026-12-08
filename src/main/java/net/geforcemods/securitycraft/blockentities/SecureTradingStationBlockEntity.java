@@ -23,7 +23,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.NonNullList;
-import net.minecraft.core.dispenser.DefaultDispenseItemBehavior;
+import net.minecraft.core.dispenser.DropItemDispenseBehavior;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -134,7 +134,7 @@ public class SecureTradingStationBlockEntity extends DisguisableBlockEntity impl
 					int quantityPerTransaction = rewardEntry.getValue();
 					int totalQuantity = quantityPerTransaction * transactions;
 
-					InventoryUtils.checkInventoryForItem(ItemAccess.forList(inventoryContents), 12, 19, rewardStackToMatch, totalQuantity, hasSmartModule, true, stack -> DefaultDispenseItemBehavior.spawnItem(level, stack, 0, Direction.DOWN, itemSpawningPos), inventoryContents::set);
+					InventoryUtils.checkInventoryForItem(ItemAccess.forList(inventoryContents), 12, 19, rewardStackToMatch, totalQuantity, hasSmartModule, true, stack -> DropItemDispenseBehavior.spawnItem(level, stack, 0, Direction.DOWN, itemSpawningPos), inventoryContents::set);
 				}
 			}
 
@@ -157,7 +157,7 @@ public class SecureTradingStationBlockEntity extends DisguisableBlockEntity impl
 			remainder = InventoryUtils.addItemToStorage(ItemAccess.forContainer(this), 4, 11, paymentStack); //This operation will set paymentStack to be empty if the stack was successfully placed into the slots
 
 		if (!remainder.isEmpty())
-			DefaultDispenseItemBehavior.spawnItem(level, remainder, 0, Direction.DOWN, getBaseItemSpawnPos().relative(getBlockState().getValue(SecureTradingStationBlock.FACING).getOpposite(), 0.7));
+			DropItemDispenseBehavior.spawnItem(level, remainder, 0, Direction.DOWN, getBaseItemSpawnPos().relative(getBlockState().getValue(SecureTradingStationBlock.FACING).getOpposite(), 0.7));
 	}
 
 	public int getReferenceLimitedTransactions(Container slotsToSearch, int start, int endInclusive, Map<ItemStack, Integer> itemReference, boolean hasSmartModule) {
