@@ -14,10 +14,10 @@ import net.geforcemods.securitycraft.screen.components.ErrorMarkingEditBox;
 import net.geforcemods.securitycraft.util.Utils;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -99,7 +99,7 @@ public class SecureTradingStationScreen extends AbstractContainerScreen<SecureTr
 		super.extractRenderState(guiGraphics, mouseX, mouseY, partialTick);
 
 		if (be.hasRewardReferenceStacks() && getTransactionsOnConfirmation() > be.rewardLimitedTransactions) {
-			guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, WARNING_HIGHLIGHTED_SPRITE, leftPos + 148, topPos + 16, 24, 24);
+			guiGraphics.blitSprite(GuiPipeline.TEXTURED, WARNING_HIGHLIGHTED_SPRITE, leftPos + 148, topPos + 16, 24, 24);
 
 			if (mouseX >= leftPos + 148 && mouseX <= leftPos + 160 && mouseY >= topPos + 16 && mouseY <= topPos + 40) {
 				Component warning;
@@ -153,7 +153,7 @@ public class SecureTradingStationScreen extends AbstractContainerScreen<SecureTr
 		else
 			backgroundTexture = storageVisible ? GUI_TEXTURE_STORAGE : GUI_TEXTURE;
 
-		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, backgroundTexture, leftPos, topPos, 0.0F, 0.0F, imageWidth, imageHeight, 256, 256);
+		guiGraphics.blit(GuiPipeline.TEXTURED, backgroundTexture, leftPos, topPos, 0.0F, 0.0F, imageWidth, imageHeight, 256, 256);
 	}
 
 	private void sendTransactionRequest(Button button) {

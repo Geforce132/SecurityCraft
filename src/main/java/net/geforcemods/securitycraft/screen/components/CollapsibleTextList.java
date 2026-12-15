@@ -7,10 +7,10 @@ import java.util.function.BiPredicate;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.InputWithModifiers;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.util.Mth;
@@ -66,7 +66,7 @@ public class CollapsibleTextList extends Button.Plain {
 		Font font = Minecraft.getInstance().font;
 		int heightOffset = (height - 8) / 2;
 
-		guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, SPRITES.get(active, isHoveredOrFocused()), getX(), getY(), getWidth(), getHeight());
+		guiGraphics.blitSprite(GuiPipeline.TEXTURED, SPRITES.get(active, isHoveredOrFocused()), getX(), getY(), getWidth(), getHeight());
 		guiGraphics.centeredText(font, getMessage(), getX() + font.width(getMessage()) / 2 + 3, getY() + heightOffset, getLabelTextColor());
 
 		int renderedLines = 0;

@@ -129,7 +129,6 @@ import net.minecraft.client.model.HumanoidModel.ArmPose;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelLayers;
 import net.minecraft.client.model.geom.ModelPart;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.block.BlockAndTintGetter;
 import net.minecraft.client.renderer.block.FluidStateModelSet;
 import net.minecraft.client.renderer.block.dispatch.BlockModelRotation;
@@ -137,6 +136,9 @@ import net.minecraft.client.renderer.block.dispatch.BlockStateModel;
 import net.minecraft.client.renderer.blockentity.LecternRenderer;
 import net.minecraft.client.renderer.blockentity.ShelfRenderer;
 import net.minecraft.client.renderer.entity.NoopRenderer;
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
+import net.minecraft.client.renderer.pipeline.RenderPipelines.LinesParameters;
+import net.minecraft.client.renderer.pipeline.variant.LineRenderPipelineVariant;
 import net.minecraft.client.renderer.rendertype.LayeringTransform;
 import net.minecraft.client.renderer.rendertype.RenderSetup;
 import net.minecraft.client.renderer.rendertype.RenderType;
@@ -250,7 +252,8 @@ public class ClientHandler {
 	//@formatter:off
     public static final RenderType OVERLAY_LINES = RenderType.create(
 			"overlay_lines",
-			RenderSetup.builder(RenderPipelines.LINES)
+			//TODO: Correct?
+			RenderSetup.builder(stage -> RenderPipelines.lines(new LinesParameters(LineRenderPipelineVariant.SOLID_WITH_DEPTH_BIAS, stage)))
 					.setLayeringTransform(LayeringTransform.VIEW_OFFSET_Z_LAYERING)
 					.setOutline(RenderSetup.OutlineProperty.IS_OUTLINE)
 					.createRenderSetup());

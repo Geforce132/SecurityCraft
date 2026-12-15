@@ -9,7 +9,7 @@ import net.geforcemods.securitycraft.misc.ModuleType;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.SectionPos;
 import net.minecraft.network.chat.Component;
@@ -52,7 +52,7 @@ public class ClientUtils {
 	}
 
 	private static void drawTexture(GuiGraphicsExtractor guiGraphics, Identifier texture, int moduleLeft, int moduleTop, int color) {
-		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, texture, moduleLeft, moduleTop, 0.0F, 0.0F, 16, 16, 16, 16, color);
+		guiGraphics.blit(GuiPipeline.TEXTURED, texture, moduleLeft, moduleTop, 0.0F, 0.0F, 16, 16, 16, 16, color);
 	}
 
 	public static void recompileChunk(BlockPos pos) {

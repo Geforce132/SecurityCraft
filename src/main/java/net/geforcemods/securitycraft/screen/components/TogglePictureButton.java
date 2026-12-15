@@ -2,9 +2,9 @@ package net.geforcemods.securitycraft.screen.components;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.input.InputWithModifiers;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 
@@ -36,7 +36,7 @@ public class TogglePictureButton extends Button.Plain implements IToggleableButt
 		Identifier sprite = getCurrentSprite();
 
 		if (sprite != null)
-			guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, sprite, getX() + drawOffset, getY() + drawOffset, drawWidth, drawHeight);
+			guiGraphics.blitSprite(GuiPipeline.TEXTURED, sprite, getX() + drawOffset, getY() + drawOffset, drawWidth, drawHeight);
 	}
 
 	@Override

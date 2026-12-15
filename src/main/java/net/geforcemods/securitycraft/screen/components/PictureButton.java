@@ -3,8 +3,8 @@ package net.geforcemods.securitycraft.screen.components;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.Button;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.BlockItem;
@@ -59,7 +59,7 @@ public class PictureButton extends Button.Plain {
 			guiGraphics.itemDecorations(font, itemToRender, getX() + 2, getY() + 2, "");
 		}
 		else if (getSpriteLocation() != null)
-			guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, getSpriteLocation(), getX() + drawOffsetX, getY() + drawOffsetY, drawWidth, drawHeight);
+			guiGraphics.blitSprite(GuiPipeline.TEXTURED, getSpriteLocation(), getX() + drawOffsetX, getY() + drawOffsetY, drawWidth, drawHeight);
 	}
 
 	public Identifier getSpriteLocation() {
