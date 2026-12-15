@@ -16,7 +16,7 @@ public class ReinforcedLecternScreen extends LecternScreen {
 
 	public ReinforcedLecternScreen(LecternMenu menu, Inventory playerInventory, Component title) {
 		super(menu, playerInventory, title);
-		be = ((ReinforcedLecternMenu) getMenu()).be;
+		be = ((ReinforcedLecternMenu) menu).be;
 		canTurnPage = be.isOwnedBy(Minecraft.getInstance().player) || !be.isPageLocked();
 	}
 
