@@ -714,7 +714,7 @@ public class SCManualScreen extends Screen implements StillValid {
 
 		@Override
 		public void extractContents(GuiGraphicsExtractor guiGraphics) {
-			guiGraphics.blitSprite(GuiPipeline.TEXTURED, isHoveredOrFocused() ? highlightedSprite : normalSprite, getX(), getY(), 23, 13);
+			guiGraphics.blitSprite(GuiPipeline.TEXTURED, isHighlighted() ? highlightedSprite : normalSprite, getX(), getY(), 23, 13);
 		}
 	}
 
@@ -729,7 +729,7 @@ public class SCManualScreen extends Screen implements StillValid {
 			int mouseY = guiGraphics.mouseY();
 
 			isHovered = mouseX >= getX() && mouseY >= getY() && mouseX < getX() + width && mouseY < getY() + height;
-			guiGraphics.blitSprite(GuiPipeline.TEXTURED, isHoveredOrFocused() ? LINK_OUT_HIGHLIGHTED_SPRITE : LINK_OUT_SPRITE, getX(), getY(), 16, 16);
+			guiGraphics.blitSprite(GuiPipeline.TEXTURED, isHighlighted() ? LINK_OUT_HIGHLIGHTED_SPRITE : LINK_OUT_SPRITE, getX(), getY(), 16, 16);
 		}
 	}
 

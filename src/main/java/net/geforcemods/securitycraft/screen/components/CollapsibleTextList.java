@@ -69,7 +69,7 @@ public class CollapsibleTextList extends Button.Plain {
 		Font font = Minecraft.getInstance().font;
 		int heightOffset = (height - 8) / 2;
 
-		guiGraphics.blitSprite(GuiPipeline.TEXTURED, SPRITES.get(active, isHoveredOrFocused()), getX(), getY(), getWidth(), getHeight());
+		guiGraphics.blitSprite(GuiPipeline.TEXTURED, SPRITES.get(active, isHighlighted()), getX(), getY(), getWidth(), getHeight());
 		guiGraphics.centeredText(font, getMessage(), getX() + font.width(getMessage()) / 2 + 3, getY() + heightOffset, getLabelTextColor());
 
 		int renderedLines = 0;
@@ -99,7 +99,7 @@ public class CollapsibleTextList extends Button.Plain {
 	}
 
 	public void renderLongMessageTooltip(GuiGraphicsExtractor guiGraphics, Font font) {
-		if (isMessageTooLong && isHoveredOrFocused()) {
+		if (isMessageTooLong && isHighlighted()) {
 			Screen currentScreen = Minecraft.getInstance().gui.screen();
 
 			if (currentScreen != null)

@@ -320,7 +320,7 @@ public class ColorChooser extends Screen implements GuiEventListener, Narratable
 
 		@Override
 		public void extractWidgetRenderState(GuiGraphicsExtractor guiGraphics) {
-			guiGraphics.blitSprite(GuiPipeline.TEXTURED, isHoveredOrFocused() ? HUE_SLIDER_HIGHLIGHTED_SPRITE : HUE_SLIDER_SPRITE, getX() + (int) (value * (width - 8)), getY(), 6, height);
+			guiGraphics.blitSprite(GuiPipeline.TEXTURED, isHighlighted() ? HUE_SLIDER_HIGHLIGHTED_SPRITE : HUE_SLIDER_SPRITE, getX() + (int) (value * (width - 8)), getY(), 6, height);
 		}
 	}
 
