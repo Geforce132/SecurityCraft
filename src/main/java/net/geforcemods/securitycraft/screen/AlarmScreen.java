@@ -186,7 +186,7 @@ public class AlarmScreen extends Screen implements StillValid {
 
 			if (slotIndex >= 0 && slotIndex < filteredSoundEvents.size()) {
 				Minecraft mc = Minecraft.getInstance();
-				double relativeMouseY = mc.mouseHandler.ypos() * mc.getWindow().getGuiScaledHeight() / mc.getWindow().getScreenHeight();
+				double relativeMouseY = mouseY * mc.getWindow().getGuiScaledHeight() / mc.getWindow().getScreenHeight();
 
 				if (relativeMouseY < top || relativeMouseY > bottom)
 					return false;

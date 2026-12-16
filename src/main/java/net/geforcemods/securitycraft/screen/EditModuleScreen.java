@@ -389,7 +389,7 @@ public class EditModuleScreen extends Screen implements StillValid {
 
 				if (slotIndex >= 0 && slotIndex < listLength) {
 					Minecraft mc = Minecraft.getInstance();
-					double relativeMouseY = mc.mouseHandler.ypos() * mc.getWindow().getGuiScaledHeight() / mc.getWindow().getScreenHeight();
+					double relativeMouseY = mouseY * mc.getWindow().getGuiScaledHeight() / mc.getWindow().getScreenHeight();
 
 					if (relativeMouseY >= top && relativeMouseY <= bottom) {
 						toggleTeam(availableTeams.get(slotIndex));
