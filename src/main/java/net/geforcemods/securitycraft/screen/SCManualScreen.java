@@ -139,11 +139,11 @@ public class SCManualScreen extends Screen implements StillValid {
 
 		for (int i = 0; i < 3; i++) {
 			for (int j = 0; j < 3; j++) {
-				displays[(i * 3) + j] = addRenderableOnly(new ItemStacksDisplay((startX + 101) + (j * 19), 145 + (i * 19)));
+				displays[(i * 3) + j] = addRenderableWidget(new ItemStacksDisplay(minecraft, (startX + 101) + (j * 19), 145 + (i * 19), 18, 18));
 			}
 		}
 
-		pageIcon = addRenderableOnly(new ItemStacksDisplay(startX + 19, 22));
+		pageIcon = addRenderableWidget(new ItemStacksDisplay(minecraft, startX + 19, 22, 18, 18));
 		updateRecipeAndIcons();
 		SCManualItem.PAGES.sort((page1, page2) -> {
 			String key1 = page1.title().getString();

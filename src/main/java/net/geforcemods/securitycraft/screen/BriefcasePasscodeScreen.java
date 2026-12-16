@@ -1,5 +1,7 @@
 package net.geforcemods.securitycraft.screen;
 
+import org.jspecify.annotations.Nullable;
+
 import com.mojang.blaze3d.platform.InputConstants;
 
 import net.geforcemods.securitycraft.ClientHandler;
@@ -9,10 +11,12 @@ import net.geforcemods.securitycraft.misc.StillValid;
 import net.geforcemods.securitycraft.network.server.CheckBriefcasePasscode;
 import net.geforcemods.securitycraft.network.server.SetBriefcasePasscodeAndOwner;
 import net.geforcemods.securitycraft.util.PlayerUtils;
+import net.minecraft.client.gui.ComponentPath;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
+import net.minecraft.client.gui.navigation.FocusNavigationEvent;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.network.chat.Component;
@@ -54,8 +58,24 @@ public class BriefcasePasscodeScreen extends Screen implements StillValid {
 
 			addRenderableWidget(Button.builder(Component.literal(UP_ARROW), b -> keycodeButtonClicked(id)).pos(width / 2 - 40 + (i * 20), height / 2 - 52).size(20, 20).build());
 			addRenderableWidget(Button.builder(Component.literal(DOWN_ARROW), b -> keycodeButtonClicked(4 + id)).pos(width / 2 - 40 + (i * 20), height / 2).size(20, 20).build());
-			//text boxes are not added via addRenderableWidget because they should not be accessible by the player
-			keycodeTextboxes[i] = addRenderableOnly(new EditBox(font, (width / 2 - 37) + (i * 20), height / 2 - 22, 14, 12, Component.empty()));
+			//Should not be accessible by the player
+			//TODO: true? ^
+			keycodeTextboxes[i] = addRenderableWidget(new EditBox(font, (width / 2 - 37) + (i * 20), height / 2 - 22, 14, 12, Component.empty()) {
+				@Override
+				public @Nullable ComponentPath nextFocusPath(FocusNavigationEvent navigationEvent) {
+					return null;
+				}
+
+				@Override
+				public boolean isFocused() {
+					return false;
+				}
+
+				@Override
+				public boolean shouldTakeFocusAfterInteraction() {
+					return false;
+				}
+			});
 			keycodeTextboxes[i].setMaxLength(1);
 			keycodeTextboxes[i].setValue("0");
 		}
