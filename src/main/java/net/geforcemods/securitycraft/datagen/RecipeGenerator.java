@@ -117,7 +117,7 @@ public class RecipeGenerator extends RecipeProvider {
 		.define('C', SCContent.REINFORCED_CRYSTAL_QUARTZ_BLOCK)
 		.define('I', SCContent.REINFORCED_IRON_BLOCK)
 		.define('R', SCContent.REINFORCED_REDSTONE_BLOCK)
-		.unlockedBy("has_redstone_block", has(Tags.Items.STORAGE_BLOCKS_REDSTONE))
+		.unlockedBy("has_redstone_block", has(Tags.BlockItems.STORAGE_BLOCKS_REDSTONE.item()))
 		.save(output);
 		ShapedRecipeBuilder.shaped(items, RecipeCategory.MISC, SCContent.BOUNCING_BETTY)
 		.pattern(" P ")
@@ -258,7 +258,7 @@ public class RecipeGenerator extends RecipeProvider {
 		.pattern("SCS")
 		.define('S', SCTags.Items.REINFORCED_STONE_CRAFTING_MATERIALS)
 		.define('L', SCContent.LASER_BLOCK)
-		.define('C', Tags.Items.CHESTS_ENDER)
+		.define('C', Tags.BlockItems.CHESTS_ENDER.item())
 		.unlockedBy("has_stone", has(SCTags.Items.REINFORCED_STONE_CRAFTING_MATERIALS))
 		.save(output);
 		ShapedRecipeBuilder.shaped(items, RecipeCategory.REDSTONE, SCContent.KEYCARD_HOLDER)
@@ -310,8 +310,8 @@ public class RecipeGenerator extends RecipeProvider {
 		.pattern("GRG")
 		.pattern("SGS")
 		.define('S', ItemTags.STONE_CRAFTING_MATERIALS)
-		.define('R', Tags.Items.STORAGE_BLOCKS_REDSTONE)
-		.define('G', Tags.Items.GLASS_PANES_COLORLESS)
+		.define('R', Tags.BlockItems.STORAGE_BLOCKS_REDSTONE.item())
+		.define('G', Tags.BlockItems.GLASS_PANES_COLORLESS.item())
 		.unlockedBy("has_stone", has(ItemTags.STONE_CRAFTING_MATERIALS))
 		.save(output);
 		//k you can change again :)
@@ -419,7 +419,7 @@ public class RecipeGenerator extends RecipeProvider {
 		.pattern("QC")
 		.define('C', SCContent.REINFORCED_COBBLESTONE)
 		.define('Q', Tags.Items.GEMS_QUARTZ)
-		.unlockedBy("has_cobblestone", has(Tags.Items.COBBLESTONES))
+		.unlockedBy("has_cobblestone", has(Tags.BlockItems.COBBLESTONES.item()))
 		.save(output);
 		ShapedRecipeBuilder.shaped(items, RecipeCategory.REDSTONE, SCContent.REINFORCED_DISPENSER)
 		.pattern("CCC")
@@ -618,7 +618,7 @@ public class RecipeGenerator extends RecipeProvider {
 		.pattern(" DG")
 		.pattern("RLD")
 		.pattern("SR ")
-		.define('G', Tags.Items.GLASS_BLOCKS_COLORLESS)
+		.define('G', Tags.BlockItems.GLASS_BLOCKS_COLORLESS.item())
 		.define('D', Tags.Items.GEMS_DIAMOND)
 		.define('R', Tags.Items.DUSTS_REDSTONE)
 		.define('L', SCContent.LASER_BLOCK)
@@ -685,7 +685,7 @@ public class RecipeGenerator extends RecipeProvider {
 		.pattern("GGG")
 		.pattern("GGG")
 		.define('G', SCContent.REINFORCED_GLASS)
-		.unlockedBy("has_glass", has(Tags.Items.GLASS_BLOCKS))
+		.unlockedBy("has_glass", has(Tags.BlockItems.GLASS_BLOCKS.item()))
 		.save(output);
 		ShapedRecipeBuilder.shaped(items, RecipeCategory.MISC, SCContent.SONIC_SECURITY_SYSTEM_ITEM)
 		.pattern(" RD")
@@ -716,17 +716,17 @@ public class RecipeGenerator extends RecipeProvider {
 		ShapelessRecipeBuilder.shapeless(items, RecipeCategory.BUILDING_BLOCKS, SCContent.REINFORCED_ANDESITE, 2)
 		.requires(SCContent.REINFORCED_DIORITE)
 		.requires(SCContent.REINFORCED_COBBLESTONE)
-		.unlockedBy("has_cobblestone", has(Tags.Items.COBBLESTONES))
+		.unlockedBy("has_cobblestone", has(Tags.BlockItems.COBBLESTONES.item()))
 		.save(output);
 		ShapelessRecipeBuilder.shapeless(items, RecipeCategory.BUILDING_BLOCKS, SCContent.REINFORCED_ANDESITE, 2)
 		.requires(Blocks.DIORITE)
 		.requires(SCContent.REINFORCED_COBBLESTONE)
-		.unlockedBy("has_cobblestone", has(Tags.Items.COBBLESTONES))
+		.unlockedBy("has_cobblestone", has(Tags.BlockItems.COBBLESTONES.item()))
 		.save(output, "securitycraft:reinforced_andesite_with_vanilla_diorite");
 		ShapelessRecipeBuilder.shapeless(items, RecipeCategory.BUILDING_BLOCKS, SCContent.REINFORCED_ANDESITE, 2)
 		.requires(SCContent.REINFORCED_DIORITE)
 		.requires(Blocks.COBBLESTONE)
-		.unlockedBy("has_cobblestone", has(Tags.Items.COBBLESTONES))
+		.unlockedBy("has_cobblestone", has(Tags.BlockItems.COBBLESTONES.item()))
 		.save(output, "securitycraft:reinforced_andesite_with_vanilla_cobblestone");
 		ShapelessRecipeBuilder.shapeless(items, RecipeCategory.BUILDING_BLOCKS, SCContent.REINFORCED_CRYSTAL_QUARTZ_BLOCK)
 		.requires(SCContent.BLOCK_POCKET_WALL)
@@ -1849,7 +1849,7 @@ public class RecipeGenerator extends RecipeProvider {
 		.pattern("GGG")
 		.define('G', SCContent.REINFORCED_GLASS)
 		.define('D', dye)
-		.unlockedBy("has_glass", has(Tags.Items.GLASS_BLOCKS))
+		.unlockedBy("has_glass", has(Tags.BlockItems.GLASS_BLOCKS.item()))
 		.save(output);
 		//@formatter:on
 	}
@@ -1871,14 +1871,14 @@ public class RecipeGenerator extends RecipeProvider {
 		.pattern("GGG")
 		.define('G', SCContent.REINFORCED_GLASS_PANE)
 		.define('D', dye)
-		.unlockedBy("has_glass", has(Tags.Items.GLASS_BLOCKS))
+		.unlockedBy("has_glass", has(Tags.BlockItems.GLASS_BLOCKS.item()))
 		.save(output, scRecipeId(Utils.getRegistryName(result.asItem()).getPath() + "_from_dye"));
 		ShapedRecipeBuilder.shaped(items, RecipeCategory.DECORATIONS, result, 16)
 		.group("securitycraft:reinforced_glass_panes")
 		.pattern("GGG")
 		.pattern("GGG")
 		.define('G', glassAndPane.first)
-		.unlockedBy("has_glass", has(Tags.Items.GLASS_BLOCKS))
+		.unlockedBy("has_glass", has(Tags.BlockItems.GLASS_BLOCKS.item()))
 		.save(output);
 		//@formatter:on
 	}

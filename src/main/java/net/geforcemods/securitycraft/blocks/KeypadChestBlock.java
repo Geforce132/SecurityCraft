@@ -362,7 +362,7 @@ public class KeypadChestBlock extends ChestBlock implements IOverlayDisplay, IDi
 	public static class Convertible implements IPasscodeConvertible {
 		@Override
 		public boolean isUnprotectedBlock(BlockState state) {
-			return state.is(Tags.Blocks.CHESTS_WOODEN);
+			return state.is(Tags.BlockItems.CHESTS_WOODEN.block());
 		}
 
 		@Override

@@ -160,7 +160,7 @@ public class KeypadBarrelBlock extends DisguisableBlock {
 	public static class Convertible implements IPasscodeConvertible {
 		@Override
 		public boolean isUnprotectedBlock(BlockState state) {
-			return state.is(Tags.Blocks.BARRELS_WOODEN);
+			return state.is(Tags.BlockItems.BARRELS_WOODEN.block());
 		}
 
 		@Override

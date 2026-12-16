@@ -360,7 +360,7 @@ public class ItemTagGenerator extends BlockTagCopyingItemTagProvider {
 
 		//NeoForge tags
 		tag(Tags.Items.BUCKETS).add(SCContent.FAKE_LAVA_BUCKET.key(), SCContent.FAKE_WATER_BUCKET.key());
-		tag(Tags.Items.CONCRETES).addTag(SCTags.Items.REINFORCED_CONCRETE);
+		tag(Tags.BlockItems.CONCRETES.item()).addTag(SCTags.Items.REINFORCED_CONCRETE);
 
 		List<ColorCollection<? extends DeferredBlock<? extends Block>>> allColoredCollections =  List.of(
 				SCContent.REINFORCED_CARPET,
@@ -372,22 +372,22 @@ public class ItemTagGenerator extends BlockTagCopyingItemTagProvider {
 				SCContent.REINFORCED_WOOL
 		);
 		ColorCollection<TagKey<Item>> dyedTags = new ColorCollection<>(
-				Tags.Items.DYED_WHITE,
-				Tags.Items.DYED_ORANGE,
-				Tags.Items.DYED_MAGENTA,
-				Tags.Items.DYED_LIGHT_BLUE,
-				Tags.Items.DYED_YELLOW,
-				Tags.Items.DYED_LIME,
-				Tags.Items.DYED_PINK,
-				Tags.Items.DYED_GRAY,
-				Tags.Items.DYED_LIGHT_GRAY,
-				Tags.Items.DYED_CYAN,
-				Tags.Items.DYED_PURPLE,
-				Tags.Items.DYED_BLUE,
-				Tags.Items.DYED_BROWN,
-				Tags.Items.DYED_GREEN,
-				Tags.Items.DYED_RED,
-				Tags.Items.DYED_BLACK
+				Tags.BlockItems.DYED_WHITE.item(),
+				Tags.BlockItems.DYED_ORANGE.item(),
+				Tags.BlockItems.DYED_MAGENTA.item(),
+				Tags.BlockItems.DYED_LIGHT_BLUE.item(),
+				Tags.BlockItems.DYED_YELLOW.item(),
+				Tags.BlockItems.DYED_LIME.item(),
+				Tags.BlockItems.DYED_PINK.item(),
+				Tags.BlockItems.DYED_GRAY.item(),
+				Tags.BlockItems.DYED_LIGHT_GRAY.item(),
+				Tags.BlockItems.DYED_CYAN.item(),
+				Tags.BlockItems.DYED_PURPLE.item(),
+				Tags.BlockItems.DYED_BLUE.item(),
+				Tags.BlockItems.DYED_BROWN.item(),
+				Tags.BlockItems.DYED_GREEN.item(),
+				Tags.BlockItems.DYED_RED.item(),
+				Tags.BlockItems.DYED_BLACK.item()
 		);
 		ColorCollection<List<ResourceKey<Item>>> allColoredEntries = new ColorCollection<>(new ArrayList<>(), new ArrayList<>(), new ArrayList<>(), new ArrayList<>(), new ArrayList<>(), new ArrayList<>(), new ArrayList<>(), new ArrayList<>(), new ArrayList<>(), new ArrayList<>(), new ArrayList<>(), new ArrayList<>(), new ArrayList<>(), new ArrayList<>(), new ArrayList<>(), new ArrayList<>());
 
@@ -399,8 +399,8 @@ public class ItemTagGenerator extends BlockTagCopyingItemTagProvider {
 		}
 
 		ColorCollection.zipApply(dyedTags, allColoredEntries, (tag, blockList) -> tag(tag).addAll(blockList));
-		tag(Tags.Items.FENCE_GATES_WOODEN).addTag(SCTags.Items.REINFORCED_WOODEN_FENCE_GATES);
-		tag(Tags.Items.GLAZED_TERRACOTTAS).addTag(SCTags.Items.REINFORCED_GLAZED_TERRACOTTA);
+		tag(Tags.BlockItems.FENCE_GATES_WOODEN.item()).addTag(SCTags.Items.REINFORCED_WOODEN_FENCE_GATES);
+		tag(Tags.BlockItems.GLAZED_TERRACOTTAS.item()).addTag(SCTags.Items.REINFORCED_GLAZED_TERRACOTTA);
 		//@formatter:on
 	}
 

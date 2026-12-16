@@ -545,9 +545,9 @@ public class BlockTagGenerator extends BlockTagsProvider {
 		blocksMotion();
 
 		//NeoForge tags
-		tag(Tags.Blocks.CONCRETES).addTag(SCTags.Blocks.REINFORCED_CONCRETE);
-		tag(Tags.Blocks.FENCE_GATES_WOODEN).addTag(SCTags.Blocks.REINFORCED_WOODEN_FENCE_GATES);
-		tag(Tags.Blocks.GLAZED_TERRACOTTAS).addTag(SCTags.Blocks.REINFORCED_GLAZED_TERRACOTTA);
+		tag(Tags.BlockItems.CONCRETES.block()).addTag(SCTags.Blocks.REINFORCED_CONCRETE);
+		tag(Tags.BlockItems.FENCE_GATES_WOODEN.block()).addTag(SCTags.Blocks.REINFORCED_WOODEN_FENCE_GATES);
+		tag(Tags.BlockItems.GLAZED_TERRACOTTAS.block()).addTag(SCTags.Blocks.REINFORCED_GLAZED_TERRACOTTA);
 
 		//automatic
 		TagAppender<Block> dragonImmune = tag(BlockTags.DRAGON_IMMUNE);
