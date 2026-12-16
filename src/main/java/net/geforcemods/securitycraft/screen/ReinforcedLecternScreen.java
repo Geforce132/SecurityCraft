@@ -31,8 +31,8 @@ public class ReinforcedLecternScreen extends LecternScreen {
 	@Override
 	public void updateButtonVisibility() {
 		super.updateButtonVisibility();
-		forwardButton.visible &= canTurnPage;
-		backButton.visible &= canTurnPage;
+		forwardButton.setVisible(forwardButton.isVisible() && canTurnPage);
+		backButton.setVisible(backButton.isVisible() && canTurnPage);
 	}
 
 	@Override

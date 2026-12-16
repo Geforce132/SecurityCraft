@@ -238,8 +238,8 @@ public class SCManualScreen extends Screen implements StillValid {
 	}
 
 	private void hideSubpageButtonsOnMainPage() {
-		nextSubpage.visible = currentPage != -1 && subpages.size() > 1;
-		previousSubpage.visible = currentPage != -1 && subpages.size() > 1;
+		nextSubpage.setVisible(currentPage != -1 && subpages.size() > 1);
+		previousSubpage.setVisible(currentPage != -1 && subpages.size() > 1);
 	}
 
 	@Override
@@ -284,8 +284,8 @@ public class SCManualScreen extends Screen implements StillValid {
 		}
 
 		//hide subpage buttons on main page
-		nextSubpage.visible = currentPage != -1 && subpages.size() > 1;
-		previousSubpage.visible = currentPage != -1 && subpages.size() > 1;
+		nextSubpage.setVisible(currentPage != -1 && subpages.size() > 1);
+		previousSubpage.setVisible(currentPage != -1 && subpages.size() > 1);
 		return true;
 	}
 
@@ -326,7 +326,7 @@ public class SCManualScreen extends Screen implements StillValid {
 	private void updateRecipeAndIcons() {
 		currentSubpage = 0;
 		hoverCheckers.clear();
-		patreonLinkButton.visible = currentPage == -1;
+		patreonLinkButton.setVisible(currentPage == -1);
 
 		if (currentPage < 0) {
 			for (ItemStacksDisplay display : displays) {
@@ -335,8 +335,8 @@ public class SCManualScreen extends Screen implements StillValid {
 
 			pageIcon.setStacks(null);
 			recipe = null;
-			nextSubpage.visible = false;
-			previousSubpage.visible = false;
+			nextSubpage.setVisible(false);
+			previousSubpage.setVisible(false);
 
 			if (Language.getInstance().has("gui.securitycraft:scManual.author"))
 				author = font.split(Utils.localize("gui.securitycraft:scManual.author"), 180);
@@ -549,8 +549,8 @@ public class SCManualScreen extends Screen implements StillValid {
 
 		//set up subpages
 		subpages = font.getSplitter().splitLines(page.helpInfo(), SUBPAGE_LENGTH, Style.EMPTY);
-		nextSubpage.visible = currentPage != -1 && subpages.size() > 1;
-		previousSubpage.visible = currentPage != -1 && subpages.size() > 1;
+		nextSubpage.setVisible(currentPage != -1 && subpages.size() > 1);
+		previousSubpage.setVisible(currentPage != -1 && subpages.size() > 1);
 	}
 
 	private void resetBlockEntityInfo() {

@@ -196,7 +196,9 @@ public class EditModuleScreen extends Screen implements StillValid {
 	private void editTeamsButtonClicked(Button button) {
 		boolean buttonState = ((ToggleComponentButton) button).getCurrentIndex() == 0;
 
-		copyButton.visible = pasteButton.visible = clearButton.visible = buttonState;
+		copyButton.setVisible(buttonState);
+		pasteButton.setVisible(buttonState);
+		clearButton.setVisible(buttonState);
 		teamList.active = !buttonState;
 	}
 

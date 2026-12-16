@@ -247,7 +247,7 @@ public class BlockChangeDetectorScreen extends AbstractContainerScreen<BlockChan
 				ContentSavingCollapsileTextList entry = filteredEntries.get(i);
 
 				entry.setY(top + height - (int) scrollDistance);
-				entry.visible = entry.getY() + entry.getHeight() > top && entry.getY() < bottom;
+				entry.setVisible(entry.getY() + entry.getHeight() > top && entry.getY() < bottom);
 				height += entry.getHeight();
 			}
 
