@@ -12,6 +12,7 @@ import net.geforcemods.securitycraft.blocks.reinforced.ReinforcedPistonBaseBlock
 import net.geforcemods.securitycraft.util.IPistonMoveListener;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
@@ -88,7 +89,7 @@ public class ReinforcedPistonMovingBlockEntity extends BlockEntity implements IO
 	}
 
 	@Override
-	public CompoundTag getUpdateTag(HolderLookup.Provider lookupProvider) {
+	public CompoundTag getUpdateTag(HolderGetter.Provider lookupProvider) {
 		return saveCustomOnly(lookupProvider);
 	}
 
