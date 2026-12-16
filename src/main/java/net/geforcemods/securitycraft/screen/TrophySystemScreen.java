@@ -72,8 +72,8 @@ public class TrophySystemScreen extends AbstractContainerScreen<TrophySystemMenu
 	}
 
 	@Override
-	public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float a) {
-		super.extractBackground(guiGraphics, mouseX, mouseY, a);
+	public void extractBackground(GuiGraphicsExtractor guiGraphics) {
+		super.extractBackground(guiGraphics);
 		guiGraphics.blit(GuiPipeline.TEXTURED, GUI_TEXTURE, leftPos, topPos, 0.0F, 0.0F, imageWidth, imageHeight, 256, 256);
 
 		if (be.getLensContainer().getItem(0).isEmpty())
@@ -81,15 +81,14 @@ public class TrophySystemScreen extends AbstractContainerScreen<TrophySystemMenu
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
-		super.extractRenderState(guiGraphics, mouseX, mouseY, partialTick);
-		extractTooltip(guiGraphics, mouseX, mouseY);
-		ClientUtils.renderModuleInfo(guiGraphics, font, ModuleType.SMART, smartModuleTooltip, hasSmartModule, leftPos + 5, topPos + 5, mouseX, mouseY);
+	public void extractRenderState(GuiGraphicsExtractor guiGraphics) {
+		super.extractRenderState(guiGraphics);
+		ClientUtils.renderModuleInfo(guiGraphics, font, ModuleType.SMART, smartModuleTooltip, hasSmartModule, leftPos + 5, topPos + 5);
 	}
 
 	@Override
-	public void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
-		super.extractLabels(guiGraphics, mouseX, mouseY);
+	public void extractLabels(GuiGraphicsExtractor guiGraphics) {
+		super.extractLabels(guiGraphics);
 		guiGraphics.text(font, scrollListTitle, imageWidth / 2 - font.width(scrollListTitle) / 2, 31, CommonColors.DARK_GRAY, false);
 	}
 

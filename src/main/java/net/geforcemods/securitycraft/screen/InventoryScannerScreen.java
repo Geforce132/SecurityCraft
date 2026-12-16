@@ -53,18 +53,7 @@ public class InventoryScannerScreen extends AbstractContainerScreen<InventorySca
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
-		super.extractRenderState(guiGraphics, mouseX, mouseY, partialTicks);
-
-		guiGraphics.textWithWordWrap(font, infoStringRedstone, leftPos + 28, topPos + 45, 150, CommonColors.DARK_GRAY, false);
-		guiGraphics.textWithWordWrap(font, infoStringStorage, leftPos + 28, topPos + 75, 150, CommonColors.DARK_GRAY, false);
-		ClientUtils.renderModuleInfo(guiGraphics, font, ModuleType.REDSTONE, redstoneModuleTooltip, hasRedstoneModule, leftPos + 8, topPos + 45, mouseX, mouseY);
-		ClientUtils.renderModuleInfo(guiGraphics, font, ModuleType.STORAGE, storageModuleTooltip, hasStorageModule, leftPos + 8, topPos + 75, mouseX, mouseY);
-		extractTooltip(guiGraphics, mouseX, mouseY);
-	}
-
-	@Override
-	protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
+	protected void extractLabels(GuiGraphicsExtractor guiGraphics) {
 		guiGraphics.text(font, prohibitedItems, 8, 6, CommonColors.DARK_GRAY, false);
 		guiGraphics.text(font, be.isOwnedBy(minecraft.player) ? adminMode : viewMode, 112, 6, CommonColors.DARK_GRAY, false);
 
@@ -72,11 +61,15 @@ public class InventoryScannerScreen extends AbstractContainerScreen<InventorySca
 			guiGraphics.text(font, storage, 188, 18, CommonColors.DARK_GRAY, false);
 
 		guiGraphics.text(font, Utils.INVENTORY_TEXT, 15, imageHeight - 93, CommonColors.DARK_GRAY, false);
+		guiGraphics.textWithWordWrap(font, infoStringRedstone, leftPos + 28, topPos + 45, 150, CommonColors.DARK_GRAY, false);
+		guiGraphics.textWithWordWrap(font, infoStringStorage, leftPos + 28, topPos + 75, 150, CommonColors.DARK_GRAY, false);
+		ClientUtils.renderModuleInfo(guiGraphics, font, ModuleType.REDSTONE, redstoneModuleTooltip, hasRedstoneModule, leftPos + 8, topPos + 45);
+		ClientUtils.renderModuleInfo(guiGraphics, font, ModuleType.STORAGE, storageModuleTooltip, hasStorageModule, leftPos + 8, topPos + 75);
 	}
 
 	@Override
-	public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float a) {
-		super.extractBackground(guiGraphics, mouseX, mouseY, a);
+	public void extractBackground(GuiGraphicsExtractor guiGraphics) {
+		super.extractBackground(guiGraphics);
 		guiGraphics.blit(GuiPipeline.TEXTURED, hasStorageModule && owns ? ENHANCED_INVENTORY : REGULAR_INVENTORY, leftPos, topPos, 0.0F, 0.0F, imageWidth, imageHeight + 30, 256, 256);
 
 		if (be.getLensContainer().getItem(0).isEmpty())

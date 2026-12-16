@@ -72,12 +72,14 @@ public class SSSConnectionList<T extends Screen & ConnectionAccessor> extends Sc
 	}
 
 	@Override
-	protected void drawBackground(GuiGraphicsExtractor guiGraphics, float partialTick) {
+	protected void drawBackground(GuiGraphicsExtractor guiGraphics) {
 		drawGradientRect(guiGraphics, left, top, right, bottom, 0xC0101010, 0xD0101010);
 	}
 
 	@Override
-	protected void drawPanel(GuiGraphicsExtractor guiGraphics, int entryRight, int relativeY, int mouseX, int mouseY) {
+	protected void drawPanel(GuiGraphicsExtractor guiGraphics, int entryRight, int relativeY) {
+		int mouseX = guiGraphics.mouseX();
+		int mouseY = guiGraphics.mouseY();
 		int baseY = top + border - (int) scrollDistance;
 		int slotBuffer = SLOT_HEIGHT - 4;
 		int mouseListY = (int) (mouseY - top + scrollDistance - (border / 2));
@@ -104,9 +106,11 @@ public class SSSConnectionList<T extends Screen & ConnectionAccessor> extends Sc
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
-		super.extractRenderState(guiGraphics, mouseX, mouseY, partialTicks);
+	public void extractRenderState(GuiGraphicsExtractor guiGraphics) {
+		super.extractRenderState(guiGraphics);
 
+		int mouseX = guiGraphics.mouseX();
+		int mouseY = guiGraphics.mouseY();
 		//draw tooltip for long block names
 		int mouseListY = (int) (mouseY - top + scrollDistance - (border / 2));
 		int slotIndex = mouseListY / SLOT_HEIGHT;

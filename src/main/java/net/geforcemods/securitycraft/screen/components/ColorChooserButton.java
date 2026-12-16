@@ -16,10 +16,10 @@ public class ColorChooserButton extends Button.Plain {
 	}
 
 	@Override
-	public void extractContents(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
+	public void extractContents(GuiGraphicsExtractor guiGraphics) {
 		int color = colorChooser.getARGBColor();
 
-		super.extractContents(guiGraphics, mouseX, mouseY, partialTick);
+		super.extractContents(guiGraphics);
 		guiGraphics.fillGradient(getX() + 2, getY() + 2, getX() + width - 2, getY() + height - 2, color, color);
 	}
 

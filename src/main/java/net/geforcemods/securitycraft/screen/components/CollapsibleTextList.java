@@ -60,7 +60,10 @@ public class CollapsibleTextList extends Button.Plain {
 	}
 
 	@Override
-	public void extractContents(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
+	public void extractContents(GuiGraphicsExtractor guiGraphics) {
+		int mouseX = guiGraphics.mouseX();
+		int mouseY = guiGraphics.mouseY();
+
 		isHovered &= extraHoverCheck.test(mouseX, mouseY);
 
 		Font font = Minecraft.getInstance().font;
@@ -70,7 +73,7 @@ public class CollapsibleTextList extends Button.Plain {
 		guiGraphics.centeredText(font, getMessage(), getX() + font.width(getMessage()) / 2 + 3, getY() + heightOffset, getLabelTextColor());
 
 		int renderedLines = 0;
-		int interpolatedHeight = (int) Mth.lerp(partialTick, previousHeight, currentHeight);
+		int interpolatedHeight = (int) Mth.lerp(guiGraphics.partialTicks(), previousHeight, currentHeight);
 
 		guiGraphics.fillGradient(getX(), getY() + height, getX() + width, getY() + interpolatedHeight, 0xC0101010, 0xD0101010);
 

@@ -187,8 +187,11 @@ public class SentryRemoteAccessToolScreen extends Screen implements StillValid {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
-		super.extractRenderState(guiGraphics, mouseX, mouseY, partialTicks);
+	public void extractRenderState(GuiGraphicsExtractor guiGraphics) {
+		super.extractRenderState(guiGraphics);
+
+		int mouseX = guiGraphics.mouseX();
+		int mouseY = guiGraphics.mouseY();
 
 		guiGraphics.text(font, title, leftPos + xSize / 2 - font.width(title) / 2, topPos + 6, CommonColors.DARK_GRAY, false);
 
@@ -207,7 +210,7 @@ public class SentryRemoteAccessToolScreen extends Screen implements StillValid {
 	}
 
 	@Override
-	public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
+	public void extractBackground(GuiGraphicsExtractor guiGraphics) {
 		extractTransparentBackground(guiGraphics);
 		guiGraphics.blit(GuiPipeline.TEXTURED, TEXTURE, leftPos, topPos, 0.0F, 0.0F, xSize, ySize, 512, 256);
 	}

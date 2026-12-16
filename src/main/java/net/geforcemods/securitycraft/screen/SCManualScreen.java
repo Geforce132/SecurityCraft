@@ -153,15 +153,17 @@ public class SCManualScreen extends Screen implements StillValid {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
+	public void extractRenderState(GuiGraphicsExtractor guiGraphics) {
 		extractTransparentBackground(guiGraphics);
 		guiGraphics.blit(GuiPipeline.TEXTURED, currentPage == -1 ? TITLE_PAGE : (recipe != null && !recipe.isEmpty() ? PAGE : PAGE_WITH_SCROLL), startX, 5, 0.0F, 0.0F, 256, 250, 256, 256);
 
 		for (Renderable renderable : renderables) {
-			renderable.extractRenderState(guiGraphics, mouseX, mouseY, partialTicks);
+			renderable.extractRenderState(guiGraphics);
 		}
 
 		if (currentPage > -1) {
+			int mouseX = guiGraphics.mouseX();
+			int mouseY = guiGraphics.mouseY();
 			String pageNumberText = (currentPage + 2) + "/" + (SCManualItem.PAGES.size() + 1); //+1 because the "welcome" page is not included
 
 			if (subpages.size() > 1)
@@ -608,10 +610,13 @@ public class SCManualScreen extends Screen implements StillValid {
 		}
 
 		@Override
-		public void extractRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
+		public void extractRenderState(GuiGraphicsExtractor guiGraphics) {
 			if (currentPage == -1) {
 				if (patronsAvailable) {
-					super.extractRenderState(guiGraphics, mouseX, mouseY, partialTicks);
+					int mouseX = guiGraphics.mouseX();
+					int mouseY = guiGraphics.mouseY();
+
+					super.extractRenderState(guiGraphics);
 
 					//draw tooltip for long patron names
 					int mouseListY = (int) (mouseY - top + scrollDistance - border);
@@ -657,7 +662,7 @@ public class SCManualScreen extends Screen implements StillValid {
 		}
 
 		@Override
-		protected void drawPanel(GuiGraphicsExtractor guiGraphics, int entryRight, int relativeY, int mouseX, int mouseY) {
+		protected void drawPanel(GuiGraphicsExtractor guiGraphics, int entryRight, int relativeY) {
 			//draw entry strings
 			for (int i = 0; i < patrons.size(); i++) {
 				String patron = patrons.get(i);
@@ -707,7 +712,7 @@ public class SCManualScreen extends Screen implements StillValid {
 		}
 
 		@Override
-		public void extractContents(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
+		public void extractContents(GuiGraphicsExtractor guiGraphics) {
 			guiGraphics.blitSprite(GuiPipeline.TEXTURED, isHoveredOrFocused() ? highlightedSprite : normalSprite, getX(), getY(), 23, 13);
 		}
 	}
@@ -718,7 +723,10 @@ public class SCManualScreen extends Screen implements StillValid {
 		}
 
 		@Override
-		public void extractContents(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partial) {
+		public void extractContents(GuiGraphicsExtractor guiGraphics) {
+			int mouseX = guiGraphics.mouseX();
+			int mouseY = guiGraphics.mouseY();
+
 			isHovered = mouseX >= getX() && mouseY >= getY() && mouseX < getX() + width && mouseY < getY() + height;
 			guiGraphics.blitSprite(GuiPipeline.TEXTURED, isHoveredOrFocused() ? LINK_OUT_HIGHLIGHTED_SPRITE : LINK_OUT_SPRITE, getX(), getY(), 16, 16);
 		}

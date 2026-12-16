@@ -148,8 +148,8 @@ public class CustomizeBlockScreen extends AbstractContainerScreen<CustomizeBlock
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
-		super.extractRenderState(guiGraphics, mouseX, mouseY, partialTicks);
+	public void extractContents(GuiGraphicsExtractor guiGraphics) {
+		super.extractContents(guiGraphics);
 
 		for (int i = 36; i < menu.getMaxSlots(); i++) {
 			Slot slot = menu.slots.get(i);
@@ -161,19 +161,17 @@ public class CustomizeBlockScreen extends AbstractContainerScreen<CustomizeBlock
 					guiGraphics.blitSprite(GuiPipeline.TEXTURED, indicators.get(type) ? CONFIRM_SPRITE : CANCEL_SPRITE, leftPos + slot.x, topPos + slot.y + 16, 18, 18);
 			}
 		}
-
-		extractTooltip(guiGraphics, mouseX, mouseY);
 	}
 
 	@Override
-	protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
+	protected void extractLabels(GuiGraphicsExtractor guiGraphics) {
 		guiGraphics.text(font, title, imageWidth / 2 - font.width(title) / 2, 6, CommonColors.DARK_GRAY, false);
 		guiGraphics.text(font, Utils.INVENTORY_TEXT, 8, imageHeight - 96 + 2, CommonColors.DARK_GRAY, false);
 	}
 
 	@Override
-	public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float a) {
-		super.extractBackground(guiGraphics, mouseX, mouseY, a);
+	public void extractBackground(GuiGraphicsExtractor guiGraphics) {
+		super.extractBackground(guiGraphics);
 		guiGraphics.blit(GuiPipeline.TEXTURED, texture, leftPos, topPos, 0.0F, 0.0F, imageWidth, imageHeight, 256, 256);
 	}
 

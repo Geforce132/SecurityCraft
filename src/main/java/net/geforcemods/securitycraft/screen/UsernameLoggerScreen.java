@@ -63,13 +63,13 @@ public class UsernameLoggerScreen extends Screen implements StillValid {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
-		super.extractRenderState(guiGraphics, mouseX, mouseY, partialTick);
+	public void extractRenderState(GuiGraphicsExtractor guiGraphics) {
+		super.extractRenderState(guiGraphics);
 		guiGraphics.text(font, logged, width / 2 - font.width(logged) / 2, topPos + 6, CommonColors.DARK_GRAY, false);
 	}
 
 	@Override
-	public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
+	public void extractBackground(GuiGraphicsExtractor guiGraphics) {
 		extractTransparentBackground(guiGraphics);
 		guiGraphics.blit(GuiPipeline.TEXTURED, TEXTURE, leftPos, topPos, 0.0F, 0.0F, imageWidth, imageHeight, 256, 256);
 	}
@@ -129,15 +129,17 @@ public class UsernameLoggerScreen extends Screen implements StillValid {
 		}
 
 		@Override
-		protected void drawBackground(GuiGraphicsExtractor guiGraphics, float partialTick) {
+		protected void drawBackground(GuiGraphicsExtractor guiGraphics) {
 			drawGradientRect(guiGraphics, left, top, right, bottom, 0xC0101010, 0xD0101010);
 		}
 
 		@Override
-		public void extractRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
-			super.extractRenderState(guiGraphics, mouseX, mouseY, partialTicks);
+		public void extractRenderState(GuiGraphicsExtractor guiGraphics) {
+			super.extractRenderState(guiGraphics);
 
 			if (be.isOwnedBy(minecraft.player)) {
+				int mouseX = guiGraphics.mouseX();
+				int mouseY = guiGraphics.mouseY();
 				int mouseListY = (int) (mouseY - top + scrollDistance - border);
 				int slotIndex = mouseListY / SLOT_HEIGHT;
 
@@ -155,7 +157,9 @@ public class UsernameLoggerScreen extends Screen implements StillValid {
 		}
 
 		@Override
-		protected void drawPanel(GuiGraphicsExtractor guiGraphics, int entryRight, int relativeY, int mouseX, int mouseY) {
+		protected void drawPanel(GuiGraphicsExtractor guiGraphics, int entryRight, int relativeY) {
+			int mouseX = guiGraphics.mouseX();
+			int mouseY = guiGraphics.mouseY();
 			int baseY = top + border - (int) scrollDistance;
 			int slotBuffer = SLOT_HEIGHT - 4;
 			int mouseListY = (int) (mouseY - top + scrollDistance - border);

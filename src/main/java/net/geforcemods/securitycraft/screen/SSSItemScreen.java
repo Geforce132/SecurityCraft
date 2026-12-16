@@ -54,15 +54,15 @@ public class SSSItemScreen extends Screen implements ConnectionAccessor, StillVa
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
+	public void extractRenderState(GuiGraphicsExtractor guiGraphics) {
 		int textWidth = font.width(title);
 
-		super.extractRenderState(guiGraphics, mouseX, mouseY, partialTicks);
+		super.extractRenderState(guiGraphics);
 		guiGraphics.text(font, title, leftPos + imageWidth / 2 - textWidth / 2, topPos + 6, CommonColors.DARK_GRAY, false);
 	}
 
 	@Override
-	public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
+	public void extractBackground(GuiGraphicsExtractor guiGraphics) {
 		extractTransparentBackground(guiGraphics);
 		guiGraphics.blit(GuiPipeline.TEXTURED, TEXTURE, leftPos, topPos, 0.0F, 0.0F, imageWidth, imageHeight, 256, 256);
 	}

@@ -34,7 +34,9 @@ public class ClientUtils {
 
 	private ClientUtils() {}
 
-	public static void renderModuleInfo(GuiGraphicsExtractor guiGraphics, Font font, ModuleType module, Component moduleTooltip, boolean isModuleInstalled, int moduleLeft, int moduleTop, int mouseX, int mouseY) {
+	public static void renderModuleInfo(GuiGraphicsExtractor guiGraphics, Font font, ModuleType module, Component moduleTooltip, boolean isModuleInstalled, int moduleLeft, int moduleTop) {
+		int mouseX = guiGraphics.mouseX();
+		int mouseY = guiGraphics.mouseY();
 		Minecraft mc = Minecraft.getInstance();
 		int color = isModuleInstalled ? 0xFFFFFFFF : 0x7FFFFFFF;
 		int moduleRight = moduleLeft + 16;

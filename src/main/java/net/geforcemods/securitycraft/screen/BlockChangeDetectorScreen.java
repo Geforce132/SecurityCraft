@@ -129,23 +129,24 @@ public class BlockChangeDetectorScreen extends AbstractContainerScreen<BlockChan
 	}
 
 	@Override
-	protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
+	protected void extractLabels(GuiGraphicsExtractor guiGraphics) {
 		guiGraphics.text(font, title, imageWidth / 2 - font.width(title) / 2, 6, CommonColors.DARK_GRAY, false);
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
-		super.extractRenderState(guiGraphics, mouseX, mouseY, partialTick);
+	public void extractRenderState(GuiGraphicsExtractor guiGraphics) {
+		super.extractRenderState(guiGraphics);
+
+		int mouseX = guiGraphics.mouseX();
+		int mouseY = guiGraphics.mouseY();
 
 		if (smartModuleHoverChecker != null && smartModuleHoverChecker.checkHover(mouseX, mouseY) && !be.isModuleEnabled(ModuleType.SMART))
 			guiGraphics.setComponentTooltipForNextFrame(font, smartModuleHoverChecker.getLines(), mouseX, mouseY);
-
-		extractTooltip(guiGraphics, mouseX, mouseY);
 	}
 
 	@Override
-	public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float a) {
-		super.extractBackground(guiGraphics, mouseX, mouseY, a);
+	public void extractBackground(GuiGraphicsExtractor guiGraphics) {
+		super.extractBackground(guiGraphics);
 		guiGraphics.blit(GuiPipeline.TEXTURED, TEXTURE, leftPos, topPos, 0.0F, 0.0F, imageWidth, imageHeight, 256, 256);
 	}
 
@@ -239,7 +240,7 @@ public class BlockChangeDetectorScreen extends AbstractContainerScreen<BlockChan
 		}
 
 		@Override
-		public void extractRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
+		public void extractRenderState(GuiGraphicsExtractor guiGraphics) {
 			int height = 0;
 
 			for (int i = 0; i < filteredEntries.size(); i++) {
@@ -251,7 +252,7 @@ public class BlockChangeDetectorScreen extends AbstractContainerScreen<BlockChan
 			}
 
 			applyScrollLimits();
-			super.extractRenderState(guiGraphics, mouseX, mouseY, partialTicks);
+			super.extractRenderState(guiGraphics);
 
 			for (int i = 0; i < filteredEntries.size(); i++) {
 				filteredEntries.get(i).renderLongMessageTooltip(guiGraphics, font);
@@ -259,9 +260,9 @@ public class BlockChangeDetectorScreen extends AbstractContainerScreen<BlockChan
 		}
 
 		@Override
-		protected void drawPanel(GuiGraphicsExtractor guiGraphics, int entryRight, int relativeY, int mouseX, int mouseY) {
+		protected void drawPanel(GuiGraphicsExtractor guiGraphics, int entryRight, int relativeY) {
 			for (int i = 0; i < filteredEntries.size(); i++) {
-				filteredEntries.get(i).extractRenderState(guiGraphics, mouseX, mouseY, 0.0F);
+				filteredEntries.get(i).extractRenderState(guiGraphics);
 			}
 		}
 
@@ -394,8 +395,8 @@ public class BlockChangeDetectorScreen extends AbstractContainerScreen<BlockChan
 		}
 
 		@Override
-		public void extractContents(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
-			super.extractContents(guiGraphics, mouseX, mouseY, partialTick);
+		public void extractContents(GuiGraphicsExtractor guiGraphics) {
+			super.extractContents(guiGraphics);
 
 			if (currentIndex == DetectionMode.BREAK.ordinal())
 				guiGraphics.item(ironPickaxe, getX() + 2, getY() + 2);

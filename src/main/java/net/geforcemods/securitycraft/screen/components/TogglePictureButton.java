@@ -30,8 +30,8 @@ public class TogglePictureButton extends Button.Plain implements IToggleableButt
 	}
 
 	@Override
-	public void extractContents(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
-		super.extractContents(guiGraphics, mouseX, mouseX, partialTicks);
+	public void extractContents(GuiGraphicsExtractor guiGraphics) {
+		super.extractContents(guiGraphics);
 
 		Identifier sprite = getCurrentSprite();
 

@@ -22,7 +22,7 @@ public class ItemStacksDisplay implements Renderable {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
+	public void extractRenderState(GuiGraphicsExtractor guiGraphics) {
 		if (stacks == null)
 			return;
 

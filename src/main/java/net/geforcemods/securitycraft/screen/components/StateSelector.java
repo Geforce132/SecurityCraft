@@ -115,14 +115,16 @@ public class StateSelector extends Screen implements GuiEventListener, Narratabl
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
+	public void extractRenderState(GuiGraphicsExtractor guiGraphics) {
+		int mouseX = guiGraphics.mouseX();
+		int mouseY = guiGraphics.mouseY();
 		int x = xStart + previewXTranslation;
 		int y = yStart + previewYTranslation;
 		int wh = 120;
 
-		super.extractRenderState(guiGraphics, mouseX, mouseY, partialTick);
-		previousPageButton.extractRenderState(guiGraphics, mouseX, mouseY, partialTick);
-		nextPageButton.extractRenderState(guiGraphics, mouseX, mouseY, partialTick);
+		super.extractRenderState(guiGraphics);
+		previousPageButton.extractRenderState(guiGraphics);
+		nextPageButton.extractRenderState(guiGraphics);
 		guiGraphics.submitPictureInPictureRenderState(new GuiBlockModelRenderState(state, be, beRenderer, dragRotation, x, y, x + wh, y + wh, 1.0F, guiGraphics.peekScissorStack()));
 
 		for (int i = 0; i < propertyButtons.size(); i++) {
@@ -140,7 +142,7 @@ public class StateSelector extends Screen implements GuiEventListener, Narratabl
 	}
 
 	@Override
-	public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
+	public void extractBackground(GuiGraphicsExtractor guiGraphics) {
 		guiGraphics.blit(GuiPipeline.TEXTURED, TEXTURE, xStart, yStart, 0.0F, 0.0F, 193, 150, 256, 256);
 	}
 

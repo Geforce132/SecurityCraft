@@ -44,11 +44,11 @@ public class PictureButton extends Button.Plain {
 	}
 
 	@Override
-	public void extractContents(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
+	public void extractContents(GuiGraphicsExtractor guiGraphics) {
 		Minecraft mc = Minecraft.getInstance();
 		Font font = mc.font;
 
-		super.extractContents(guiGraphics, mouseX, mouseX, partialTicks);
+		super.extractContents(guiGraphics);
 
 		if (!blockToRender.isEmpty()) {
 			guiGraphics.item(blockToRender, getX() + 2, getY() + 3);

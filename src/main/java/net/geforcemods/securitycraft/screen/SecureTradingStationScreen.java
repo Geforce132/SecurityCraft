@@ -95,8 +95,11 @@ public class SecureTradingStationScreen extends AbstractContainerScreen<SecureTr
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
-		super.extractRenderState(guiGraphics, mouseX, mouseY, partialTick);
+	public void extractRenderState(GuiGraphicsExtractor guiGraphics) {
+		super.extractRenderState(guiGraphics);
+
+		int mouseX = guiGraphics.mouseX();
+		int mouseY = guiGraphics.mouseY();
 
 		if (be.hasRewardReferenceStacks() && getTransactionsOnConfirmation() > be.rewardLimitedTransactions) {
 			guiGraphics.blitSprite(GuiPipeline.TEXTURED, WARNING_HIGHLIGHTED_SPRITE, leftPos + 148, topPos + 16, 24, 24);
@@ -127,13 +130,11 @@ public class SecureTradingStationScreen extends AbstractContainerScreen<SecureTr
 
 			guiGraphics.setComponentTooltipForNextFrame(font, buttonTooltip, mouseX, mouseY);
 		}
-
-		extractTooltip(guiGraphics, mouseX, mouseY);
 	}
 
 	@Override
-	protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
-		super.extractLabels(guiGraphics, mouseX, mouseY);
+	protected void extractLabels(GuiGraphicsExtractor guiGraphics) {
+		super.extractLabels(guiGraphics);
 		guiGraphics.text(font, paymentText, 12, 24, 0xFF404040, false);
 		guiGraphics.text(font, rewardText, 12, 64, 0xFF404040, false);
 		guiGraphics.text(font, be.getSignalLength() == 0 ? rewardToggleText : rewardActivateText, 12, 76, 0xFF404040, false);
@@ -143,8 +144,8 @@ public class SecureTradingStationScreen extends AbstractContainerScreen<SecureTr
 	}
 
 	@Override
-	public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
-		super.extractBackground(guiGraphics, mouseX, mouseY, partialTick);
+	public void extractBackground(GuiGraphicsExtractor guiGraphics) {
+		super.extractBackground(guiGraphics);
 
 		Identifier backgroundTexture;
 
