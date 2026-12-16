@@ -38,19 +38,19 @@ public class CopyPositionComponentItemRecipe extends CombineRecipe {
 	}
 
 	public static CopyPositionComponentItemRecipe cameraMonitor() {
-		return new CopyPositionComponentItemRecipe(Ingredient.of(SCContent.CAMERA_MONITOR), SCContent.CAMERA_MONITOR, SCContent.BOUND_CAMERAS.get());
+		return new CopyPositionComponentItemRecipe(Ingredient.of(SCContent.CAMERA_MONITOR.get()), SCContent.CAMERA_MONITOR, SCContent.BOUND_CAMERAS.get());
 	}
 
 	public static CopyPositionComponentItemRecipe mineRemoteAccessTool() {
-		return new CopyPositionComponentItemRecipe(Ingredient.of(SCContent.MINE_REMOTE_ACCESS_TOOL), SCContent.MINE_REMOTE_ACCESS_TOOL, SCContent.BOUND_MINES.get());
+		return new CopyPositionComponentItemRecipe(Ingredient.of(SCContent.MINE_REMOTE_ACCESS_TOOL.get()), SCContent.MINE_REMOTE_ACCESS_TOOL, SCContent.BOUND_MINES.get());
 	}
 
 	public static CopyPositionComponentItemRecipe sentryRemoteAccessTool() {
-		return new CopyPositionComponentItemRecipe(Ingredient.of(SCContent.SENTRY_REMOTE_ACCESS_TOOL), SCContent.SENTRY_REMOTE_ACCESS_TOOL, SCContent.BOUND_SENTRIES.get());
+		return new CopyPositionComponentItemRecipe(Ingredient.of(SCContent.SENTRY_REMOTE_ACCESS_TOOL.get()), SCContent.SENTRY_REMOTE_ACCESS_TOOL, SCContent.BOUND_SENTRIES.get());
 	}
 
 	public static CopyPositionComponentItemRecipe sonicSecuritySystem() {
-		return new CopyPositionComponentItemRecipe(Ingredient.of(SCContent.SONIC_SECURITY_SYSTEM_ITEM), SCContent.SONIC_SECURITY_SYSTEM_ITEM, SCContent.SSS_LINKED_BLOCKS.get());
+		return new CopyPositionComponentItemRecipe(Ingredient.of(SCContent.SONIC_SECURITY_SYSTEM_ITEM.get()), SCContent.SONIC_SECURITY_SYSTEM_ITEM, SCContent.SSS_LINKED_BLOCKS.get());
 	}
 
 	@Override

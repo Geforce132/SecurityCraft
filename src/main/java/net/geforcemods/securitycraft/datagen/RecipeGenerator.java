@@ -76,8 +76,8 @@ public class RecipeGenerator extends RecipeProvider {
 	@Override
 	protected final void buildRecipes() {
 		//Combine block with universal block reinforcer to unreinforce/reinforce it (depending on the reinforcer's mode), reducing the reinforcer's durability
-		SpecialRecipeBuilder.special(() -> new BlockReinforcingRecipe(Ingredient.of(SCContent.UNIVERSAL_BLOCK_REINFORCER_LVL_1, SCContent.UNIVERSAL_BLOCK_REINFORCER_LVL_2, SCContent.UNIVERSAL_BLOCK_REINFORCER_LVL_3))).save(output, scRecipeId("block_reinforcing"));
-		SpecialRecipeBuilder.special(() -> new BlockUnreinforcingRecipe(Ingredient.of(SCContent.UNIVERSAL_BLOCK_REINFORCER_LVL_2, SCContent.UNIVERSAL_BLOCK_REINFORCER_LVL_3))).save(output, scRecipeId("block_unreinforcing"));
+		SpecialRecipeBuilder.special(() -> new BlockReinforcingRecipe(Ingredient.of(SCContent.UNIVERSAL_BLOCK_REINFORCER_LVL_1.get(), SCContent.UNIVERSAL_BLOCK_REINFORCER_LVL_2, SCContent.UNIVERSAL_BLOCK_REINFORCER_LVL_3))).save(output, scRecipeId("block_reinforcing"));
+		SpecialRecipeBuilder.special(() -> new BlockUnreinforcingRecipe(Ingredient.of(SCContent.UNIVERSAL_BLOCK_REINFORCER_LVL_2.get(), SCContent.UNIVERSAL_BLOCK_REINFORCER_LVL_3))).save(output, scRecipeId("block_unreinforcing"));
 		//tool copying
 		SpecialRecipeBuilder.special(CopyPositionComponentItemRecipe::cameraMonitor).save(output, scRecipeId("copy_camera_monitor"));
 		SpecialRecipeBuilder.special(CopyPositionComponentItemRecipe::mineRemoteAccessTool).save(output, scRecipeId("copy_mine_remote_access_tool"));
@@ -189,7 +189,7 @@ public class RecipeGenerator extends RecipeProvider {
 		.pattern("CC")
 		.pattern("CC")
 		.define('C', SCContent.CRYSTAL_QUARTZ_ITEM)
-		.unlockedBy("has_crystal_quartz_item", has(SCContent.CRYSTAL_QUARTZ_ITEM))
+		.unlockedBy("has_crystal_quartz_item", has(SCContent.CRYSTAL_QUARTZ_ITEM.get()))
 		.save(output);
 		ShapedRecipeBuilder.shaped(items, RecipeCategory.DECORATIONS, SCContent.DISPLAY_CASE)
 		.pattern("III")
@@ -513,7 +513,7 @@ public class RecipeGenerator extends RecipeProvider {
 		.define('T', Items.REDSTONE_TORCH)
 		.define('D', Tags.Items.GEMS_DIAMOND)
 		.define('S', Tags.Items.RODS_WOODEN)
-		.unlockedBy("has_sentry", has(SCContent.SENTRY))
+		.unlockedBy("has_sentry", has(SCContent.SENTRY.get()))
 		.save(output);
 		ShapedRecipeBuilder.shaped(items, RecipeCategory.MISC, SCContent.RETINAL_SCANNER)
 		.pattern("SSS")
@@ -706,7 +706,7 @@ public class RecipeGenerator extends RecipeProvider {
 		ShapelessRecipeBuilder.shapeless(items, RecipeCategory.REDSTONE, SCContent.KEYPAD_DOOR_ITEM)
 		.requires(SCContent.REINFORCED_DOOR_ITEM)
 		.requires(SCContent.KEYPAD)
-		.unlockedBy("has_reinforced_door", has(SCContent.REINFORCED_DOOR_ITEM))
+		.unlockedBy("has_reinforced_door", has(SCContent.REINFORCED_DOOR_ITEM.get()))
 		.save(output);
 		ShapelessRecipeBuilder.shapeless(items, RecipeCategory.BUILDING_BLOCKS, SCContent.REINFORCED_PACKED_MUD)
 		.requires(SCContent.REINFORCED_MUD)
@@ -745,7 +745,7 @@ public class RecipeGenerator extends RecipeProvider {
 		ShapelessRecipeBuilder.shapeless(items, RecipeCategory.MISC, SCContent.SCANNER_DOOR_ITEM)
 		.requires(SCContent.REINFORCED_DOOR_ITEM)
 		.requires(SCContent.RETINAL_SCANNER)
-		.unlockedBy("has_reinforced_door", has(SCContent.REINFORCED_DOOR_ITEM))
+		.unlockedBy("has_reinforced_door", has(SCContent.REINFORCED_DOOR_ITEM.get()))
 		.save(output);
 		ShapelessRecipeBuilder.shapeless(items, RecipeCategory.MISC, SCContent.SCANNER_TRAPDOOR)
 		.requires(SCContent.REINFORCED_IRON_TRAPDOOR)
@@ -1559,7 +1559,7 @@ public class RecipeGenerator extends RecipeProvider {
 		.pattern("P ")
 		.pattern(" P")
 		.define('P', pane)
-		.unlockedBy("has_lens", has(SCContent.LENS))
+		.unlockedBy("has_lens", has(SCContent.LENS.get()))
 		.save(output, scRecipeId(dyeColor.getName() + "_lens"));
 		//@formatter:on
 	}
