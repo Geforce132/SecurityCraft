@@ -20,6 +20,7 @@ import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.narration.NarratableEntry;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
+import net.minecraft.client.gui.narration.NarrationTrigger;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.InputWithModifiers;
 import net.minecraft.client.input.MouseButtonEvent;
@@ -330,7 +331,7 @@ public class StateSelector extends Screen implements GuiEventListener, Narratabl
 	public void updateNarration(NarrationElementOutput narrationElementOutput) {}
 
 	@Override
-	public NarrationPriority narrationPriority() {
+	public NarrationPriority narrationPriority(NarrationTrigger narrationTrigger) {
 		return NarrationPriority.NONE;
 	}
 

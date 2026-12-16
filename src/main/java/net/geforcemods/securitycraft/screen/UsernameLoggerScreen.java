@@ -19,6 +19,7 @@ import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
+import net.minecraft.client.gui.narration.NarrationTrigger;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
@@ -189,7 +190,7 @@ public class UsernameLoggerScreen extends Screen implements StillValid {
 		}
 
 		@Override
-		public NarrationPriority narrationPriority() {
+		public NarrationPriority narrationPriority(NarrationTrigger narrationTrigger) {
 			return NarrationPriority.NONE;
 		}
 

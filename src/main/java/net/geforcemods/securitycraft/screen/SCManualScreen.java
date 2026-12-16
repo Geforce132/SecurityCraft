@@ -42,6 +42,7 @@ import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Renderable;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
+import net.minecraft.client.gui.narration.NarrationTrigger;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.locale.Language;
@@ -694,7 +695,7 @@ public class SCManualScreen extends Screen implements StillValid {
 		}
 
 		@Override
-		public NarrationPriority narrationPriority() {
+		public NarrationPriority narrationPriority(NarrationTrigger narrationTrigger) {
 			return NarrationPriority.NONE;
 		}
 
