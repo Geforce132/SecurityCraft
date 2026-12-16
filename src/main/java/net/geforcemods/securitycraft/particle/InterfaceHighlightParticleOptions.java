@@ -45,6 +45,6 @@ public class InterfaceHighlightParticleOptions extends ScalableParticleOptionsBa
 
 	@Override
 	public InterfaceHighlightParticleType getType() {
-		return SCContent.INTERFACE_HIGHLIGHT.get();
+		return (InterfaceHighlightParticleType) SCContent.INTERFACE_HIGHLIGHT.get();
 	}
 }

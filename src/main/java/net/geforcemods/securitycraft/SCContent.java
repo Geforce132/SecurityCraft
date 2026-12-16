@@ -272,6 +272,7 @@ import net.geforcemods.securitycraft.misc.OwnerDataSerializer;
 import net.geforcemods.securitycraft.misc.PageGroup;
 import net.geforcemods.securitycraft.misc.ReinforceBlockDispenseBehavior;
 import net.geforcemods.securitycraft.misc.ReinforcedCauldronInteractions;
+import net.geforcemods.securitycraft.particle.InterfaceHighlightParticleOptions;
 import net.geforcemods.securitycraft.particle.InterfaceHighlightParticleType;
 import net.geforcemods.securitycraft.recipe.BlockReinforcingRecipe;
 import net.geforcemods.securitycraft.recipe.BlockUnreinforcingRecipe;
@@ -424,8 +425,8 @@ public class SCContent {
 	public static final DeferredHolder<List<DispenseBehavior>, List<DispenseBehavior>> BLOCK_REINFORCER = DISPENSE_BEHAVIORS.register("block_reinforcer", () -> List.of(ReinforceBlockDispenseBehavior.INSTANCE, DropItemDispenseBehavior.INSTANCE));
 
 	//particle types
-	public static final DeferredHolder<ParticleType<?>, SimpleParticleType> FLOOR_TRAP_CLOUD = PARTICLE_TYPES.register("floor_trap_cloud", () -> new SimpleParticleType(false));
-	public static final DeferredHolder<ParticleType<?>, InterfaceHighlightParticleType> INTERFACE_HIGHLIGHT = PARTICLE_TYPES.register("interface_highlight", () -> new InterfaceHighlightParticleType(false));
+	public static final DeferredHolder<ParticleType<?>, ParticleType<SimpleParticleType>> FLOOR_TRAP_CLOUD = PARTICLE_TYPES.register("floor_trap_cloud", () -> new SimpleParticleType(false));
+	public static final DeferredHolder<ParticleType<?>, ParticleType<InterfaceHighlightParticleOptions>> INTERFACE_HIGHLIGHT = PARTICLE_TYPES.register("interface_highlight", () -> new InterfaceHighlightParticleType(false));
 
 	//fluids
 	public static final DeferredHolder<Fluid, FakeWaterFluid.Flowing> FLOWING_FAKE_WATER = FLUIDS.register("flowing_fake_water", () -> new FakeWaterFluid.Flowing(fakeWaterProperties()));

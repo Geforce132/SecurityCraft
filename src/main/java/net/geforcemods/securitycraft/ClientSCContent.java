@@ -252,6 +252,6 @@ public class ClientSCContent {
 	public static final DeferredHolder<BlockEntityRendererProvider<?, ?>, BlockEntityRendererProvider<ScannerTrapdoorBlockEntity, DisguisableBlockEntityRenderState>> SCANNER_TRAPDOOR_BLOCK_ENTITY_RENDERER = BLOCK_ENTITY_RENDERERS.registerRenderer(SCContent.SCANNER_TRAPDOOR_BLOCK_ENTITY, DisguisableBlockEntityRenderer::new);
 	public static final DeferredHolder<BlockEntityRendererProvider<?, ?>, BlockEntityRendererProvider<UsernameLoggerBlockEntity, DisguisableBlockEntityRenderState>> USERNAME_LOGGER_BLOCK_ENTITY_RENDERER = BLOCK_ENTITY_RENDERERS.registerRenderer(SCContent.USERNAME_LOGGER_BLOCK_ENTITY, DisguisableBlockEntityRenderer::new);
 
-	public static final DeferredHolder<ParticleProvider<?>, ParticleProvider<SimpleParticleType>> FLOOR_TRAP_CLOUD = PARTICLE_PROVIDERS.registerProvider(SCContent.FLOOR_TRAP_CLOUD, FloorTrapCloudParticle.Provider::new);
-	public static final DeferredHolder<ParticleProvider<?>, ParticleProvider<InterfaceHighlightParticleOptions>> INTERFACE_HIGHLIGHT = PARTICLE_PROVIDERS.registerProvider(SCContent.INTERFACE_HIGHLIGHT, InterfaceHighlightParticle.Provider::new);
+	public static final DeferredHolder<ParticleProvider<?>, ParticleProvider<SimpleParticleType>> FLOOR_TRAP_CLOUD = PARTICLE_PROVIDERS.registerSpriteRegistration(SCContent.FLOOR_TRAP_CLOUD, () -> FloorTrapCloudParticle.Provider::new);
+	public static final DeferredHolder<ParticleProvider<?>, ParticleProvider<InterfaceHighlightParticleOptions>> INTERFACE_HIGHLIGHT = PARTICLE_PROVIDERS.registerSpriteRegistration(SCContent.INTERFACE_HIGHLIGHT, () -> InterfaceHighlightParticle.Provider::new);
 }
