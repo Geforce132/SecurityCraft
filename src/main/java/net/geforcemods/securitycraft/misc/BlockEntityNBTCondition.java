@@ -2,6 +2,8 @@ package net.geforcemods.securitycraft.misc;
 
 import java.util.Set;
 
+import org.jspecify.annotations.Nullable;
+
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -10,10 +12,11 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.util.context.ContextKey;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.storage.loot.LootContext;
+import net.minecraft.world.level.storage.loot.LootContextUser;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 
-public record BlockEntityNBTCondition(String key, boolean value) implements LootItemCondition {
+public record BlockEntityNBTCondition(String key, boolean value) implements LootItemCondition, LootContextUser {
 	//@formatter:off
 	public static final MapCodec<BlockEntityNBTCondition> CODEC = RecordCodecBuilder.mapCodec(
 			instance -> instance.group(
@@ -23,7 +26,7 @@ public record BlockEntityNBTCondition(String key, boolean value) implements Loot
 	//@formatter:on
 
 	@Override
-	public Set<ContextKey<?>> getReferencedContextParams() {
+	public Set<ContextKey<?>> getRequiredParams() {
 		return Set.of(LootContextParams.ORIGIN);
 	}
 
@@ -43,6 +46,11 @@ public record BlockEntityNBTCondition(String key, boolean value) implements Loot
 	@Override
 	public MapCodec<BlockEntityNBTCondition> codec() {
 		return CODEC;
+	}
+
+	@Override
+	public @Nullable Boolean constantValue(ConstantConditionEvaluationContext context) {
+		return null;
 	}
 
 	public static LootItemCondition.Builder nbt(String key, boolean value) {

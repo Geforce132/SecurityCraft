@@ -161,7 +161,7 @@ public class FrameBlockEntityRenderer implements BlockEntityRenderer<FrameBlockE
 			StagedVertexBuffer buffer = context.stagedVertexBuffer();
 
 			pass.pushDebugGroup(() -> "SecurityCraft camera frames");
-			pass.setPipeline(RenderSystem.getCompiledPipeline(FRAME_PIPELINE));
+			pass.setPipeline(RenderSystem.getCompiledPipeline(FRAME_PIPELINE, pass.activeSubpass()));
 			RenderSystem.bindDefaultUniforms(pass);
 
 			for (Frame frame : groups.get(groupIndex)) {
