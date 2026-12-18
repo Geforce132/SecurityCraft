@@ -66,7 +66,7 @@ public class SecureTradingStationBlock extends DisguisableBlock {
 				else if (be.isDenied(player))
 					PlayerUtils.sendMessageToPlayer(player, Utils.localize(getDescriptionId()), Utils.localize("messages.securitycraft:module.onDenylist"), ChatFormatting.RED);
 				else
-					serverPlayer.openMenu(be, pos);
+					serverPlayer.openMenu(be);
 			}
 
 			return InteractionResult.SUCCESS;

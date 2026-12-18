@@ -92,6 +92,9 @@ public class AlarmBlock extends OwnableBlock implements SimpleWaterloggedBlock {
 	public void neighborChanged(BlockState state, Level level, BlockPos pos, Block block, Orientation orientation, boolean flag) {
 		if (!canSurvive(state, level, pos))
 			level.destroyBlock(pos, true);
+
+		if (!level.isClientSide())
+			playSoundAndUpdate(level, pos);
 	}
 
 	@Override
@@ -128,19 +131,6 @@ public class AlarmBlock extends OwnableBlock implements SimpleWaterloggedBlock {
 			playSoundAndUpdate(level, pos);
 			level.scheduleTick(pos, state.getBlock(), 5);
 		}
-	}
-
-	@Override
-	public void onNeighborChange(BlockState state, LevelReader levelReader, BlockPos pos, BlockPos neighbor) {
-		if (levelReader.isClientSide() || !(levelReader instanceof Level level))
-			return;
-
-		playSoundAndUpdate(level, pos);
-
-		Direction facing = state.getValue(FACING);
-
-		if (!BlockUtils.isSideSolid(level, pos.relative(facing.getOpposite()), facing))
-			level.destroyBlock(pos, true);
 	}
 
 	@Override
