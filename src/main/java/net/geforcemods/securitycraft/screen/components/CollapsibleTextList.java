@@ -115,7 +115,7 @@ public class CollapsibleTextList extends Button.Plain {
 
 		if (stringWidth > cutoff && stringWidth > threeDotsWidth) {
 			isMessageTooLong = true;
-			message = Component.literal(font.substrByWidth(message, cutoff - threeDotsWidth).getString() + "...");
+			message = Component.literal(font.substrByWidth(message, cutoff - threeDotsWidth).getString(Component.STRING_SIZE_LIMIT) + "...");
 		}
 
 		super.setMessage(message);

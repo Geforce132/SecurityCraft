@@ -8,6 +8,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerInput;
 import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.inventory.Slot.Section;
 import net.minecraft.world.item.ItemStack;
 
 public class BriefcaseMenu extends AbstractContainerMenu {
@@ -21,7 +22,7 @@ public class BriefcaseMenu extends AbstractContainerMenu {
 
 		for (int i = 0; i < 3; i++) {
 			for (int j = 0; j < 4; j++) {
-				addSlot(new Slot(briefcaseInventory, j + (i * 4), 53 + (j * 18), 17 + (i * 18)) {
+				addSlot(new Slot(briefcaseInventory, j + (i * 4), 53 + (j * 18), 17 + (i * 18), Section.CONTAINER) {
 					@Override
 					public boolean mayPlace(ItemStack stack) {
 						return stack.getItem() != SCContent.BRIEFCASE.get();
@@ -32,12 +33,12 @@ public class BriefcaseMenu extends AbstractContainerMenu {
 
 		for (int i = 0; i < 3; i++) {
 			for (int j = 0; j < 9; j++) {
-				addSlot(new Slot(playerInventory, j + i * 9 + 9, 8 + j * 18, 84 + i * 18));
+				addSlot(new Slot(playerInventory, j + i * 9 + 9, 8 + j * 18, 84 + i * 18, Section.INVENTORY));
 			}
 		}
 
 		for (int i = 0; i < 9; i++) {
-			addSlot(new Slot(playerInventory, i, 8 + i * 18, 142));
+			addSlot(new Slot(playerInventory, i, 8 + i * 18, 142, Section.HOTBAR));
 		}
 	}
 

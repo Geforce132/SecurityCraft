@@ -16,6 +16,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.inventory.Slot.Section;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
@@ -34,16 +35,16 @@ public class KeycardReaderMenu extends AbstractContainerMenu {
 		//main player inventory
 		for (int i = 0; i < 3; i++) {
 			for (int j = 0; j < 9; j++) {
-				addSlot(new Slot(inventory, 9 + j + i * 9, 8 + j * 18, 167 + i * 18));
+				addSlot(new Slot(inventory, 9 + j + i * 9, 8 + j * 18, 167 + i * 18, Section.INVENTORY));
 			}
 		}
 
 		//player hotbar
 		for (int i = 0; i < 9; i++) {
-			addSlot(new Slot(inventory, i, 8 + i * 18, 225));
+			addSlot(new Slot(inventory, i, 8 + i * 18, 225, Section.HOTBAR));
 		}
 
-		keycardSlot = addSlot(new Slot(itemInventory, 0, 35, 86) {
+		keycardSlot = addSlot(new Slot(itemInventory, 0, 35, 86, Section.INPUT) {
 			@Override
 			public boolean mayPlace(ItemStack stack) {
 				//only allow keycards

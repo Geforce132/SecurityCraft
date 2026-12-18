@@ -9,6 +9,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.inventory.Slot.Section;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -24,16 +25,16 @@ public class SingleLensMenu extends AbstractContainerMenu {
 		be = level.getBlockEntity(pos);
 
 		if (((IOwnable) be).isOwnedBy(inventory.player))
-			addSlot(new LensSlot(((SingleLensContainer) be).getLensContainer(), 0, 80, 20));
+			addSlot(new LensSlot(((SingleLensContainer) be).getLensContainer(), 0, 80, 20, Section.EQUIPMENT));
 
 		for (int y = 0; y < 3; y++) {
 			for (int x = 0; x < 9; ++x) {
-				addSlot(new Slot(inventory, x + y * 9 + 9, 8 + x * 18, 84 + y * 18));
+				addSlot(new Slot(inventory, x + y * 9 + 9, 8 + x * 18, 84 + y * 18, Section.INVENTORY));
 			}
 		}
 
 		for (int x = 0; x < 9; x++) {
-			addSlot(new Slot(inventory, x, 8 + x * 18, 142));
+			addSlot(new Slot(inventory, x, 8 + x * 18, 142, Section.HOTBAR));
 		}
 	}
 

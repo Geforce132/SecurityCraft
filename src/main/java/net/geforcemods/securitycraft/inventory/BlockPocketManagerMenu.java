@@ -10,6 +10,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.inventory.Slot.Section;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
@@ -30,19 +31,19 @@ public class BlockPocketManagerMenu extends AbstractContainerMenu {
 		if (hasStorageModule) {
 			for (int y = 0; y < 3; y++) {
 				for (int x = 0; x < 9; ++x) {
-					addSlot(new Slot(inventory, x + y * 9 + 9, 8 + x * 18, 84 + y * 18 + 74));
+					addSlot(new Slot(inventory, x + y * 9 + 9, 8 + x * 18, 84 + y * 18 + 74, Section.INVENTORY));
 				}
 			}
 
 			for (int x = 0; x < 9; x++) {
-				addSlot(new Slot(inventory, x, 8 + x * 18, 142 + 74));
+				addSlot(new Slot(inventory, x, 8 + x * 18, 142 + 74, Section.HOTBAR));
 			}
 
 			int slotId = 0;
 
 			for (int y = 0; y < 8; y++) {
 				for (int x = 0; x < 7; x++) {
-					addSlot(new Slot(Utils.createContainerFromList(be.getStorage()), slotId++, 124 + x * 18, 8 + y * 18) {
+					addSlot(new Slot(Utils.createContainerFromList(be.getStorage()), slotId++, 124 + x * 18, 8 + y * 18, Section.CONTAINER) {
 						@Override
 						public boolean mayPlace(ItemStack stack) {
 							return BlockPocketManagerBlockEntity.isItemValid(stack);

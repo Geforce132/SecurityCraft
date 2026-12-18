@@ -9,6 +9,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerInput;
 import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.inventory.Slot.Section;
 import net.minecraft.world.item.ItemStack;
 
 public class KeycardHolderMenu extends AbstractContainerMenu {
@@ -21,7 +22,7 @@ public class KeycardHolderMenu extends AbstractContainerMenu {
 		this.keycardHolderInv = keycardHolderInv;
 
 		for (int i = 0; i < CONTAINER_SIZE; i++) {
-			addSlot(new Slot(keycardHolderInv, i, 44 + (i * 18), 20) {
+			addSlot(new Slot(keycardHolderInv, i, 44 + (i * 18), 20, Section.CONTAINER) {
 				@Override
 				public boolean mayPlace(ItemStack stack) {
 					return stack.is(SCTags.Items.KEYCARD_HOLDER_CAN_HOLD);
@@ -31,12 +32,12 @@ public class KeycardHolderMenu extends AbstractContainerMenu {
 
 		for (int i = 0; i < 3; i++) {
 			for (int j = 0; j < 9; j++) {
-				addSlot(new Slot(playerInventory, j + i * 9 + 9, 8 + j * 18, i * 18 + 51));
+				addSlot(new Slot(playerInventory, j + i * 9 + 9, 8 + j * 18, i * 18 + 51, Section.INVENTORY));
 			}
 		}
 
 		for (int i = 0; i < 9; i++) {
-			addSlot(new Slot(playerInventory, i, 8 + i * 18, 109));
+			addSlot(new Slot(playerInventory, i, 8 + i * 18, 109, Section.HOTBAR));
 		}
 	}
 

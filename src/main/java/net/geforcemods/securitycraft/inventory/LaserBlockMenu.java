@@ -12,6 +12,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.inventory.Slot.Section;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
@@ -31,18 +32,18 @@ public class LaserBlockMenu extends AbstractContainerMenu {
 			SimpleContainer container = be.getLensContainer();
 
 			for (int i = 0; i < 6; i++) {
-				addSlot(new LensSlot(container, i, 15, i * 22 + 27));
+				addSlot(new LensSlot(container, i, 15, i * 22 + 27, Section.EQUIPMENT));
 			}
 		}
 
 		for (int y = 0; y < 3; y++) {
 			for (int x = 0; x < 9; ++x) {
-				addSlot(new Slot(inventory, x + y * 9 + 9, 8 + x * 18, 174 + y * 18));
+				addSlot(new Slot(inventory, x + y * 9 + 9, 8 + x * 18, 174 + y * 18, Section.INVENTORY));
 			}
 		}
 
 		for (int x = 0; x < 9; x++) {
-			addSlot(new Slot(inventory, x, 8 + x * 18, 232));
+			addSlot(new Slot(inventory, x, 8 + x * 18, 232, Section.HOTBAR));
 		}
 	}
 

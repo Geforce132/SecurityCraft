@@ -8,6 +8,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.inventory.Slot.Section;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
@@ -22,16 +23,16 @@ public class TrophySystemMenu extends AbstractContainerMenu {
 		be = (TrophySystemBlockEntity) level.getBlockEntity(pos);
 
 		if (be.isOwnedBy(inventory.player))
-			addSlot(new LensSlot(be.getLensContainer(), 0, 154, 6));
+			addSlot(new LensSlot(be.getLensContainer(), 0, 154, 6, Section.EQUIPMENT));
 
 		for (int y = 0; y < 3; y++) {
 			for (int x = 0; x < 9; ++x) {
-				addSlot(new Slot(inventory, x + y * 9 + 9, 8 + x * 18, 167 + y * 18));
+				addSlot(new Slot(inventory, x + y * 9 + 9, 8 + x * 18, 167 + y * 18, Section.INVENTORY));
 			}
 		}
 
 		for (int x = 0; x < 9; x++) {
-			addSlot(new Slot(inventory, x, 8 + x * 18, 225));
+			addSlot(new Slot(inventory, x, 8 + x * 18, 225, Section.HOTBAR));
 		}
 	}
 

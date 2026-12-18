@@ -11,6 +11,7 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerInput;
 import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.inventory.Slot.Section;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
@@ -39,31 +40,31 @@ public class SecureTradingStationMenu extends AbstractContainerMenu {
 
 		//payment item ghost slots: 0-1
 		for (int i = 0; i < 2; i++) {
-			addSlot(new OwnerRestrictedSlot(this, be, be, i, 67 + i * 18, 20, isOwner, true));
+			addSlot(new OwnerRestrictedSlot(this, be, be, i, 67 + i * 18, 20, isOwner, true, Section.EQUIPMENT));
 		}
 
 		//payment input slots: 2-6
 		for (int i = 0; i < 5; i++) {
-			addSlot(new Slot(paymentInput, i, 13 + i * 18, 42));
+			addSlot(new Slot(paymentInput, i, 13 + i * 18, 42, Section.INPUT));
 		}
 
 		//reward item ghost slots: 7-8
 		for (int i = 0; i < 2; i++) {
-			addSlot(new OwnerRestrictedSlot(this, be, be, 2 + i, 111 + i * 18, 92, withStorageAccess, true));
+			addSlot(new OwnerRestrictedSlot(this, be, be, 2 + i, 111 + i * 18, 92, withStorageAccess, true, Section.EQUIPMENT));
 		}
 
 		if (withStorageAccess) {
 			//payment storage slots: 9-16
 			for (int i = 0; i < 2; i++) {
 				for (int j = 0; j < 4; j++) {
-					addSlot(new Slot(be, 4 + j + i * 4, 13 + j * 18, 115 + i * 18));
+					addSlot(new Slot(be, 4 + j + i * 4, 13 + j * 18, 115 + i * 18, Section.CONTAINER));
 				}
 			}
 
 			//reward storage slots: 17-24
 			for (int i = 0; i < 2; i++) {
 				for (int j = 0; j < 4; j++) {
-					addSlot(new Slot(be, 12 + j + i * 4, 93 + j * 18, 115 + i * 18));
+					addSlot(new Slot(be, 12 + j + i * 4, 93 + j * 18, 115 + i * 18, Section.CONTAINER));
 				}
 			}
 		}
@@ -73,13 +74,13 @@ public class SecureTradingStationMenu extends AbstractContainerMenu {
 		//main player inventory: 25-51 in storage version, 9-35 otherwise
 		for (int i = 0; i < 3; i++) {
 			for (int j = 0; j < 9; j++) {
-				addSlot(new Slot(playerInventory, 9 + j + i * 9, 8 + j * 18, inventoryTop + i * 18));
+				addSlot(new Slot(playerInventory, 9 + j + i * 9, 8 + j * 18, inventoryTop + i * 18, Section.INVENTORY));
 			}
 		}
 
 		//player hotbar: 52-60 in storage version, 36-43 otherwise
 		for (int i = 0; i < 9; i++) {
-			addSlot(new Slot(playerInventory, i, 8 + i * 18, inventoryTop + 58));
+			addSlot(new Slot(playerInventory, i, 8 + i * 18, inventoryTop + 58, Section.HOTBAR));
 		}
 	}
 

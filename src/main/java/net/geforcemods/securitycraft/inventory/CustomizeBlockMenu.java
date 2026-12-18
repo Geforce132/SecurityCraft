@@ -12,6 +12,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.inventory.Slot.Section;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -43,47 +44,47 @@ public class CustomizeBlockMenu extends AbstractContainerMenu {
 
 		for (int i = 0; i < 3; i++) {
 			for (int j = 0; j < 9; ++j) {
-				addSlot(new Slot(inventory, j + i * 9 + 9, 8 + j * 18, 84 + i * 18));
+				addSlot(new Slot(inventory, j + i * 9 + 9, 8 + j * 18, 84 + i * 18, Section.INVENTORY));
 			}
 		}
 
 		for (int i = 0; i < 9; i++) {
-			addSlot(new Slot(inventory, i, 8 + i * 18, 142));
+			addSlot(new Slot(inventory, i, 8 + i * 18, 142, Section.HOTBAR));
 		}
 
 		Container moduleContainer = new ModuleContainer(moduleInv);
 
 		if (moduleInv.getMaxNumberOfModules() == 1)
-			addSlot(new CustomSlot(moduleContainer, slotId, 80, 20));
+			addSlot(new CustomSlot(moduleContainer, slotId, 80, 20, Section.CONTAINER));
 		else if (moduleInv.getMaxNumberOfModules() == 2) {
-			addSlot(new CustomSlot(moduleContainer, slotId++, 70, 20));
-			addSlot(new CustomSlot(moduleContainer, slotId++, 88, 20));
+			addSlot(new CustomSlot(moduleContainer, slotId++, 70, 20, Section.CONTAINER));
+			addSlot(new CustomSlot(moduleContainer, slotId++, 88, 20, Section.CONTAINER));
 		}
 		else if (moduleInv.getMaxNumberOfModules() == 3) {
-			addSlot(new CustomSlot(moduleContainer, slotId++, 62, 20));
-			addSlot(new CustomSlot(moduleContainer, slotId++, 80, 20));
-			addSlot(new CustomSlot(moduleContainer, slotId++, 98, 20));
+			addSlot(new CustomSlot(moduleContainer, slotId++, 62, 20, Section.CONTAINER));
+			addSlot(new CustomSlot(moduleContainer, slotId++, 80, 20, Section.CONTAINER));
+			addSlot(new CustomSlot(moduleContainer, slotId++, 98, 20, Section.CONTAINER));
 		}
 		else if (moduleInv.getMaxNumberOfModules() == 4) {
-			addSlot(new CustomSlot(moduleContainer, slotId++, 52, 20));
-			addSlot(new CustomSlot(moduleContainer, slotId++, 70, 20));
-			addSlot(new CustomSlot(moduleContainer, slotId++, 88, 20));
-			addSlot(new CustomSlot(moduleContainer, slotId++, 106, 20));
+			addSlot(new CustomSlot(moduleContainer, slotId++, 52, 20, Section.CONTAINER));
+			addSlot(new CustomSlot(moduleContainer, slotId++, 70, 20, Section.CONTAINER));
+			addSlot(new CustomSlot(moduleContainer, slotId++, 88, 20, Section.CONTAINER));
+			addSlot(new CustomSlot(moduleContainer, slotId++, 106, 20, Section.CONTAINER));
 		}
 		else if (moduleInv.getMaxNumberOfModules() == 5) {
-			addSlot(new CustomSlot(moduleContainer, slotId++, 34, 20));
-			addSlot(new CustomSlot(moduleContainer, slotId++, 52, 20));
-			addSlot(new CustomSlot(moduleContainer, slotId++, 70, 20));
-			addSlot(new CustomSlot(moduleContainer, slotId++, 88, 20));
-			addSlot(new CustomSlot(moduleContainer, slotId++, 106, 20));
+			addSlot(new CustomSlot(moduleContainer, slotId++, 34, 20, Section.CONTAINER));
+			addSlot(new CustomSlot(moduleContainer, slotId++, 52, 20, Section.CONTAINER));
+			addSlot(new CustomSlot(moduleContainer, slotId++, 70, 20, Section.CONTAINER));
+			addSlot(new CustomSlot(moduleContainer, slotId++, 88, 20, Section.CONTAINER));
+			addSlot(new CustomSlot(moduleContainer, slotId++, 106, 20, Section.CONTAINER));
 		}
 		else if (moduleInv.getMaxNumberOfModules() == 6) {
-			addSlot(new CustomSlot(moduleContainer, slotId++, 16, 20));
-			addSlot(new CustomSlot(moduleContainer, slotId++, 34, 20));
-			addSlot(new CustomSlot(moduleContainer, slotId++, 52, 20));
-			addSlot(new CustomSlot(moduleContainer, slotId++, 70, 20));
-			addSlot(new CustomSlot(moduleContainer, slotId++, 88, 20));
-			addSlot(new CustomSlot(moduleContainer, slotId++, 106, 20));
+			addSlot(new CustomSlot(moduleContainer, slotId++, 16, 20, Section.CONTAINER));
+			addSlot(new CustomSlot(moduleContainer, slotId++, 34, 20, Section.CONTAINER));
+			addSlot(new CustomSlot(moduleContainer, slotId++, 52, 20, Section.CONTAINER));
+			addSlot(new CustomSlot(moduleContainer, slotId++, 70, 20, Section.CONTAINER));
+			addSlot(new CustomSlot(moduleContainer, slotId++, 88, 20, Section.CONTAINER));
+			addSlot(new CustomSlot(moduleContainer, slotId++, 106, 20, Section.CONTAINER));
 		}
 
 		maxSlots = 36 + moduleInv.getMaxNumberOfModules();
@@ -140,8 +141,8 @@ public class CustomizeBlockMenu extends AbstractContainerMenu {
 	private class CustomSlot extends Slot {
 		private final int index;
 
-		public CustomSlot(Container container, int index, int xPosition, int yPosition) {
-			super(container, index, xPosition, yPosition);
+		public CustomSlot(Container container, int index, int xPosition, int yPosition, Slot.Section section) {
+			super(container, index, xPosition, yPosition, section);
 			this.index = index;
 		}
 

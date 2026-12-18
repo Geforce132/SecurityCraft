@@ -68,7 +68,7 @@ public class ToggleScrollList<T> extends ScrollPanel {
 			int slotIndex = (int) (mouseY + (border / 2)) / SLOT_HEIGHT;
 
 			if (slotIndex >= 0 && slotIndex < listLength) {
-				double relativeMouseY = mc.mouseHandler.ypos() * mc.getWindow().getGuiScaledHeight() / mc.getWindow().getScreenHeight();
+				double relativeMouseY = mouseY * mc.getWindow().getGuiScaledHeight() / mc.getWindow().getScreenHeight();
 
 				if (relativeMouseY >= top && relativeMouseY <= bottom) {
 					be.toggleFilter(orderedFilterList.get(slotIndex));

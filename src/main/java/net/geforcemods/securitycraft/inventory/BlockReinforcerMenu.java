@@ -11,6 +11,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerInput;
 import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.inventory.Slot.Section;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 
@@ -31,8 +32,8 @@ public class BlockReinforcerMenu extends AbstractContainerMenu {
 		this.isReinforcing = UniversalBlockReinforcerItem.isReinforcing(blockReinforcer);
 
 		addStandardInventorySlots(inventory, 8, 104);
-		addSlot(inputSlot = new ReinforcerInputSlot(itemInventory, 0, 26, 20));
-		addSlot(resultSlot = new ReinforcerResultSlot(itemInventory, 1, 134, 20));
+		addSlot(inputSlot = new ReinforcerInputSlot(itemInventory, 0, 26, 20, Section.INPUT));
+		addSlot(resultSlot = new ReinforcerResultSlot(itemInventory, 1, 134, 20, Section.RESULT));
 	}
 
 	@Override
@@ -94,8 +95,8 @@ public class BlockReinforcerMenu extends AbstractContainerMenu {
 	}
 
 	public class ReinforcerInputSlot extends Slot {
-		public ReinforcerInputSlot(Container inventory, int index, int x, int y) {
-			super(inventory, index, x, y);
+		public ReinforcerInputSlot(Container inventory, int index, int x, int y, Slot.Section section) {
+			super(inventory, index, x, y, section);
 		}
 
 		@Override
@@ -124,8 +125,8 @@ public class BlockReinforcerMenu extends AbstractContainerMenu {
 	}
 
 	public class ReinforcerResultSlot extends Slot {
-		public ReinforcerResultSlot(Container inventory, int index, int x, int y) {
-			super(inventory, index, x, y);
+		public ReinforcerResultSlot(Container inventory, int index, int x, int y, Slot.Section section) {
+			super(inventory, index, x, y, section);
 		}
 
 		@Override

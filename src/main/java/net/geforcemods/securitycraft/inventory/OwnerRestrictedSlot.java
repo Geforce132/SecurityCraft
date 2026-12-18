@@ -13,8 +13,8 @@ public class OwnerRestrictedSlot extends Slot {
 	private final boolean isHighlightable;
 	private final boolean isGhostSlot;
 
-	public OwnerRestrictedSlot(AbstractContainerMenu menu, Container inventory, IOwnable ownable, int index, int xPos, int yPos, boolean highlightable, boolean ghostSlot) {
-		super(inventory, index, xPos, yPos);
+	public OwnerRestrictedSlot(AbstractContainerMenu menu, Container inventory, IOwnable ownable, int index, int xPos, int yPos, boolean highlightable, boolean ghostSlot, Slot.Section section) {
+		super(inventory, index, xPos, yPos, section);
 		this.menu = menu;
 		this.ownable = ownable;
 		isHighlightable = highlightable;
