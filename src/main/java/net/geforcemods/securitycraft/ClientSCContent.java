@@ -147,19 +147,19 @@ import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import net.minecraft.world.level.block.entity.LecternBlockEntity;
 import net.minecraft.world.level.block.entity.ShelfBlockEntity;
 import net.minecraft.world.level.block.entity.SignBlockEntity;
-import net.neoforged.neoforge.client.registries.DeferredClientRegister;
+import net.neoforged.neoforge.client.registries.DependentDeferredRegister;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 public class ClientSCContent {
-	public static final DeferredRegister<MapCodec<? extends RangeSelectItemModelProperty>> RANGE_SELECT_ITEM_MODEL_PROPERTY_TYPES = DeferredClientRegister.create(ClientRegistries.RANGE_SELECT_ITEM_MODEL_PROPERTY_TYPE, SecurityCraft.MODID);
-	public static final DeferredRegister<SelectItemModelProperty.Type<?, ?>> SELECT_ITEM_MODEL_PROPERTY_TYPES = DeferredClientRegister.create(ClientRegistries.SELECT_ITEM_MODEL_PROPERTY_TYPE, SecurityCraft.MODID);
-	public static final DeferredRegister<MapCodec<? extends Unbaked<?>>> SPECIAL_MODEL_RENDERER_TYPES = DeferredClientRegister.create(ClientRegistries.SPECIAL_MODEL_RENDERER_TYPE, SecurityCraft.MODID);
-	public static final DeferredRegister<MapCodec<? extends ItemTintSource>> ITEM_TINT_SOURCE_TYPES = DeferredClientRegister.create(ClientRegistries.ITEM_TINT_SOURCE_TYPE, SecurityCraft.MODID);
-	public static final DeferredClientRegister.MenuScreen MENU_SCREENS = new DeferredClientRegister.MenuScreen(SecurityCraft.MODID);
-	public static final DeferredClientRegister.EntityRenderers ENTITY_RENDERERS = new DeferredClientRegister.EntityRenderers(SecurityCraft.MODID);
-	public static final DeferredClientRegister.BlockEntityRenderers BLOCK_ENTITY_RENDERERS = new DeferredClientRegister.BlockEntityRenderers(SecurityCraft.MODID);
-	public static final DeferredClientRegister.ParticleProviders PARTICLE_PROVIDERS = new DeferredClientRegister.ParticleProviders(SecurityCraft.MODID);
+	public static final DeferredRegister<MapCodec<? extends RangeSelectItemModelProperty>> RANGE_SELECT_ITEM_MODEL_PROPERTY_TYPES = DependentDeferredRegister.create(ClientRegistries.RANGE_SELECT_ITEM_MODEL_PROPERTY_TYPE, SecurityCraft.MODID);
+	public static final DeferredRegister<SelectItemModelProperty.Type<?, ?>> SELECT_ITEM_MODEL_PROPERTY_TYPES = DependentDeferredRegister.create(ClientRegistries.SELECT_ITEM_MODEL_PROPERTY_TYPE, SecurityCraft.MODID);
+	public static final DeferredRegister<MapCodec<? extends Unbaked<?>>> SPECIAL_MODEL_RENDERER_TYPES = DependentDeferredRegister.create(ClientRegistries.SPECIAL_MODEL_RENDERER_TYPE, SecurityCraft.MODID);
+	public static final DeferredRegister<MapCodec<? extends ItemTintSource>> ITEM_TINT_SOURCE_TYPES = DependentDeferredRegister.create(ClientRegistries.ITEM_TINT_SOURCE_TYPE, SecurityCraft.MODID);
+	public static final DependentDeferredRegister.MenuScreen MENU_SCREENS = DependentDeferredRegister.createMenuScreens(SecurityCraft.MODID);
+	public static final DependentDeferredRegister.EntityRenderers ENTITY_RENDERERS = DependentDeferredRegister.createEntityRenderers(SecurityCraft.MODID);
+	public static final DependentDeferredRegister.BlockEntityRenderers BLOCK_ENTITY_RENDERERS = DependentDeferredRegister.createBlockEntityRenderers(SecurityCraft.MODID);
+	public static final DependentDeferredRegister.ParticleProviders PARTICLE_PROVIDERS = DependentDeferredRegister.createParticleProviders(SecurityCraft.MODID);
 
 	public static final DeferredHolder<MapCodec<? extends RangeSelectItemModelProperty>, MapCodec<KeycardCount>> KEYCARD_COUNT = RANGE_SELECT_ITEM_MODEL_PROPERTY_TYPES.register("keycard_count", () -> KeycardCount.MAP_CODEC);
 
@@ -252,6 +252,6 @@ public class ClientSCContent {
 	public static final DeferredHolder<BlockEntityRendererProvider<?, ?>, BlockEntityRendererProvider<ScannerTrapdoorBlockEntity, DisguisableBlockEntityRenderState>> SCANNER_TRAPDOOR_BLOCK_ENTITY_RENDERER = BLOCK_ENTITY_RENDERERS.registerRenderer(SCContent.SCANNER_TRAPDOOR_BLOCK_ENTITY, DisguisableBlockEntityRenderer::new);
 	public static final DeferredHolder<BlockEntityRendererProvider<?, ?>, BlockEntityRendererProvider<UsernameLoggerBlockEntity, DisguisableBlockEntityRenderState>> USERNAME_LOGGER_BLOCK_ENTITY_RENDERER = BLOCK_ENTITY_RENDERERS.registerRenderer(SCContent.USERNAME_LOGGER_BLOCK_ENTITY, DisguisableBlockEntityRenderer::new);
 
-	public static final DeferredHolder<ParticleProvider<?>, ParticleProvider<SimpleParticleType>> FLOOR_TRAP_CLOUD = PARTICLE_PROVIDERS.registerSpriteRegistration(SCContent.FLOOR_TRAP_CLOUD, () -> FloorTrapCloudParticle.Provider::new);
-	public static final DeferredHolder<ParticleProvider<?>, ParticleProvider<InterfaceHighlightParticleOptions>> INTERFACE_HIGHLIGHT = PARTICLE_PROVIDERS.registerSpriteRegistration(SCContent.INTERFACE_HIGHLIGHT, () -> InterfaceHighlightParticle.Provider::new);
+	public static final DeferredHolder<ParticleProvider<?>, ParticleProvider<SimpleParticleType>> FLOOR_TRAP_CLOUD = PARTICLE_PROVIDERS.registerSpriteRegistration(SCContent.FLOOR_TRAP_CLOUD, FloorTrapCloudParticle.Provider::new);
+	public static final DeferredHolder<ParticleProvider<?>, ParticleProvider<InterfaceHighlightParticleOptions>> INTERFACE_HIGHLIGHT = PARTICLE_PROVIDERS.registerSpriteRegistration(SCContent.INTERFACE_HIGHLIGHT, InterfaceHighlightParticle.Provider::new);
 }
