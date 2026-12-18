@@ -3,17 +3,28 @@ package net.geforcemods.securitycraft.commands;
 import java.util.Collection;
 
 import com.mojang.brigadier.StringReader;
+import com.mojang.brigadier.arguments.ArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 
 import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.ParseContext;
 import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.commands.arguments.GameProfileArgument;
+import net.minecraft.commands.arguments.SerializableArgument;
 import net.minecraft.server.players.NameAndId;
 
 public class SingleGameProfileArgument extends GameProfileArgument {
-	public static SingleGameProfileArgument singleGameProfile() {
-		return new SingleGameProfileArgument();
+	private static final SingleGameProfileArgument INSTANCE = new SingleGameProfileArgument();
+	public static final SerializableArgument.Type<GameProfileArgument> TYPE = SerializableArgument.singletonType(INSTANCE);
+
+	public static ArgumentType<Result> singleGameProfile() {
+		return INSTANCE.toBrigadier();
+	}
+
+	@Override
+	public SerializableArgument.Type<GameProfileArgument> type() {
+		return TYPE;
 	}
 
 	public static NameAndId getGameProfile(CommandContext<CommandSourceStack> ctx, String name) throws CommandSyntaxException {
@@ -21,8 +32,8 @@ public class SingleGameProfileArgument extends GameProfileArgument {
 	}
 
 	@Override
-	public GameProfileArgument.Result parse(StringReader reader) throws CommandSyntaxException {
-		GameProfileArgument.Result result = super.parse(reader);
+	public Result parse(StringReader reader, ParseContext context) throws CommandSyntaxException {
+		GameProfileArgument.Result result = super.parse(reader, context);
 
 		if (result instanceof SelectorResult) {
 			return source -> {

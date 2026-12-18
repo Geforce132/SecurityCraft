@@ -13,7 +13,7 @@ import net.geforcemods.securitycraft.SCContent;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
-import net.minecraft.commands.SharedSuggestionProvider;
+import net.minecraft.commands.suggestions.SuggestionContext;
 import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.HoverEvent;
@@ -49,7 +49,7 @@ public class DumpCommand {
 		//@formatter:off
 		return Commands.literal("dump")
 				.then(Commands.argument("registry", StringArgumentType.word())
-						.suggests((ctx, builder) -> SharedSuggestionProvider.suggest(REGISTRIES.keySet(), builder))
+						.suggests((ctx, builder) -> SuggestionContext.suggest(REGISTRIES.keySet(), builder))
 						.executes(ctx -> { //@formatter:on
 							String registry = ctx.getArgument("registry", String.class);
 

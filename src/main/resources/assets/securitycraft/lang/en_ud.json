@@ -713,6 +713,7 @@
 	"commands.securitycraft.connect": "¡pɹoɔsᴉᗡ s,ʇɟɐɹƆʎʇᴉɹnɔǝS uo ꞁǝuuɐɥɔ dꞁǝɥ# ǝɥʇ oʇ ɹǝɟǝɹ ǝsɐǝꞁd 'dꞁǝɥ pǝǝu noʎ ɟI ˙ʇɟɐɹƆʎʇᴉɹnɔǝS ɟo Ɛ˙8˙⥝ʌ ɟo sɐ pǝʇɹoddns ɹǝᵷuoꞁ ou sᴉ ʇɐɥɔ ƆᴚI",
 	"commands.securitycraft.convert.fill.failed": "ɐǝɹɐ uǝʌᴉᵷ ǝɥʇ uᴉ sʞɔoꞁq ǝꞁqᴉʇɹǝʌuoɔ ou ǝɹɐ ǝɹǝɥ⟘",
 	"commands.securitycraft.convert.fill.success": "(s)ʞɔoꞁq %s pǝʇɹǝʌuoɔ ʎꞁꞁnɟssǝɔɔnS",
+	"commands.securitycraft.convert.invalid_mode": ",%s, :ǝpoɯ uoᴉsɹǝʌuoɔ pᴉꞁɐʌuI",
 	"commands.securitycraft.convert.set.failed": "uoᴉʇᴉsod uǝʌᴉᵷ ǝɥʇ ʇɐ ʞɔoꞁq ǝꞁqᴉʇɹǝʌuoɔ ou sᴉ ǝɹǝɥ⟘",
 	"commands.securitycraft.convert.set.success": "%3$s '%2$s '%1$s ʇɐ ʞɔoꞁq ǝɥʇ pǝʇɹǝʌuoƆ",
 	"commands.securitycraft.dump.notFound": "˙,,%s,, oʇ pǝɹǝʇsᴉᵷǝɹ ᵷuᴉɥʇou sɐɥ ʇɟɐɹƆʎʇᴉɹnɔǝS",

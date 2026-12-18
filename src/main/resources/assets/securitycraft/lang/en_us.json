@@ -713,6 +713,7 @@
 	"commands.securitycraft.connect": "IRC chat is no longer supported as of v1.8.3 of SecurityCraft. If you need help, please refer to the #help channel on SecurityCraft's Discord!",
 	"commands.securitycraft.convert.fill.failed": "There are no convertible blocks in the given area",
 	"commands.securitycraft.convert.fill.success": "Successfully converted %s block(s)",
+	"commands.securitycraft.convert.invalid_mode": "Invalid conversion mode: '%s'",
 	"commands.securitycraft.convert.set.failed": "There is no convertible block at the given position",
 	"commands.securitycraft.convert.set.success": "Converted the block at %s, %s, %s",
 	"commands.securitycraft.dump.notFound": "SecurityCraft has nothing registered to \"%s\".",
