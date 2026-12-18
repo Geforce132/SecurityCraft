@@ -25,17 +25,18 @@ public class DataGenRegistrar {
 	@SubscribeEvent
 	public static void onGatherData(GatherDataEvent.Client event) {
 		SecurityCraft.collectSCContentData(false);
-		event.createProvider(DamageTypeTagGenerator::new);
-		event.createProvider(EntityTypeTagGenerator::new);
-		event.createProvider(FluidTagGenerator::new);
-		event.createProvider(output -> new ModelProvider(output, SecurityCraft.MODID) {
+		event.addProvider(DamageTypeTagGenerator::new);
+		event.addProvider(EntityTypeTagGenerator::new);
+		event.addProvider(FluidTagGenerator::new);
+		event.addProvider(output -> new ModelProvider(output) {
 			@Override
 			protected void registerModels(BlockModelGenerators blockModels, ItemModelGenerators itemModels) {
 				BlockModelAndStateGenerator.run(blockModels);
 				ItemModelGenerator.run(itemModels);
 			}
 		});
-		event.createBlockAndItemTags(BlockTagGenerator::new, ItemTagGenerator::new);
+		event.addProvider(BlockTagGenerator::new);
+		event.addProvider(ItemTagGenerator::new);
 
 		//		if (ModList.get().isLoaded("projecte"))
 		//			generator.addProvider(event.includeServer(), new ProjectECompatConversionProvider(generator));

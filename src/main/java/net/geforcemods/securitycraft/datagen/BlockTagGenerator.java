@@ -10,17 +10,17 @@ import com.google.common.collect.ImmutableList.Builder;
 
 import net.geforcemods.securitycraft.SCContent;
 import net.geforcemods.securitycraft.SCTags;
-import net.geforcemods.securitycraft.SecurityCraft;
 import net.geforcemods.securitycraft.blocks.reinforced.ReinforcedSlabBlock;
 import net.geforcemods.securitycraft.blocks.reinforced.ReinforcedStairsBlock;
 import net.geforcemods.securitycraft.blocks.reinforced.ReinforcedWallBlock;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
+import net.minecraft.data.tags.BlockItemTagsProvider;
 import net.minecraft.data.tags.TagAppender;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.ColorCollection;
+import net.minecraft.world.level.block.Group;
 import net.minecraft.world.level.block.WeatheringCopperCollection;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.data.BlockTagsProvider;
@@ -29,261 +29,57 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 
 @SuppressWarnings("unchecked")
 public class BlockTagGenerator extends BlockTagsProvider {
+	//@formatter:off
+	public static final List<ResourceKey<Block>> WOODEN_SLABS = Arrays.asList(
+			SCContent.REINFORCED_OAK_SLAB.key(),
+			SCContent.REINFORCED_SPRUCE_SLAB.key(),
+			SCContent.REINFORCED_BIRCH_SLAB.key(),
+			SCContent.REINFORCED_JUNGLE_SLAB.key(),
+			SCContent.REINFORCED_ACACIA_SLAB.key(),
+			SCContent.REINFORCED_DARK_OAK_SLAB.key(),
+			SCContent.REINFORCED_MANGROVE_SLAB.key(),
+			SCContent.REINFORCED_CHERRY_SLAB.key(),
+			SCContent.REINFORCED_PALE_OAK_SLAB.key(),
+			SCContent.REINFORCED_BAMBOO_SLAB.key(),
+			SCContent.REINFORCED_BAMBOO_MOSAIC_SLAB.key(),
+			SCContent.REINFORCED_CRIMSON_SLAB.key(),
+			SCContent.REINFORCED_WARPED_SLAB.key());
+	public static final List<ResourceKey<Block>> WOODEN_STAIRS = Arrays.asList(
+			SCContent.REINFORCED_OAK_STAIRS.key(),
+			SCContent.REINFORCED_SPRUCE_STAIRS.key(),
+			SCContent.REINFORCED_BIRCH_STAIRS.key(),
+			SCContent.REINFORCED_JUNGLE_STAIRS.key(),
+			SCContent.REINFORCED_ACACIA_STAIRS.key(),
+			SCContent.REINFORCED_DARK_OAK_STAIRS.key(),
+			SCContent.REINFORCED_MANGROVE_STAIRS.key(),
+			SCContent.REINFORCED_CHERRY_STAIRS.key(),
+			SCContent.REINFORCED_PALE_OAK_STAIRS.key(),
+			SCContent.REINFORCED_BAMBOO_STAIRS.key(),
+			SCContent.REINFORCED_BAMBOO_MOSAIC_STAIRS.key(),
+			SCContent.REINFORCED_CRIMSON_STAIRS.key(),
+			SCContent.REINFORCED_WARPED_STAIRS.key());
+	//@formatter:on
+
 	public BlockTagGenerator(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
-		super(output, lookupProvider, SecurityCraft.MODID);
+		super(output, lookupProvider);
 	}
 
 	@Override
 	protected void addTags(HolderLookup.Provider provider) {
-		//@formatter:off
-		List<ResourceKey<Block>> woodenSlabs = Arrays.asList(
-				SCContent.REINFORCED_OAK_SLAB.key(),
-				SCContent.REINFORCED_SPRUCE_SLAB.key(),
-				SCContent.REINFORCED_BIRCH_SLAB.key(),
-				SCContent.REINFORCED_JUNGLE_SLAB.key(),
-				SCContent.REINFORCED_ACACIA_SLAB.key(),
-				SCContent.REINFORCED_DARK_OAK_SLAB.key(),
-				SCContent.REINFORCED_MANGROVE_SLAB.key(),
-				SCContent.REINFORCED_CHERRY_SLAB.key(),
-				SCContent.REINFORCED_PALE_OAK_SLAB.key(),
-				SCContent.REINFORCED_BAMBOO_SLAB.key(),
-				SCContent.REINFORCED_BAMBOO_MOSAIC_SLAB.key(),
-				SCContent.REINFORCED_CRIMSON_SLAB.key(),
-				SCContent.REINFORCED_WARPED_SLAB.key());
-		List<ResourceKey<Block>> woodenStairs = Arrays.asList(
-				SCContent.REINFORCED_OAK_STAIRS.key(),
-				SCContent.REINFORCED_SPRUCE_STAIRS.key(),
-				SCContent.REINFORCED_BIRCH_STAIRS.key(),
-				SCContent.REINFORCED_JUNGLE_STAIRS.key(),
-				SCContent.REINFORCED_ACACIA_STAIRS.key(),
-				SCContent.REINFORCED_DARK_OAK_STAIRS.key(),
-				SCContent.REINFORCED_MANGROVE_STAIRS.key(),
-				SCContent.REINFORCED_CHERRY_STAIRS.key(),
-				SCContent.REINFORCED_PALE_OAK_STAIRS.key(),
-				SCContent.REINFORCED_BAMBOO_STAIRS.key(),
-				SCContent.REINFORCED_BAMBOO_MOSAIC_STAIRS.key(),
-				SCContent.REINFORCED_CRIMSON_STAIRS.key(),
-				SCContent.REINFORCED_WARPED_STAIRS.key());
+		new BlockItemTagGenerator(tagId -> BlockItemTagsProvider.wrapForBlocks(tag(tagId.block()))).run();
 
+		//@formatter:off
 		//securitycraft tags
 		tag(SCTags.Blocks.ALL_SECRET_SIGNS).addTag(SCTags.Blocks.SECRET_HANGING_SIGNS).addTag(SCTags.Blocks.SECRET_SIGNS);
-		tag(SCTags.Blocks.REINFORCED_ACACIA_LOGS).add(
-				SCContent.REINFORCED_ACACIA_LOG.key(),
-				SCContent.REINFORCED_ACACIA_WOOD.key(),
-				SCContent.REINFORCED_STRIPPED_ACACIA_LOG.key(),
-				SCContent.REINFORCED_STRIPPED_ACACIA_WOOD.key());
-		tag(SCTags.Blocks.REINFORCED_BAMBOO_BLOCKS).add(
-				SCContent.REINFORCED_BAMBOO_BLOCK.key(),
-				SCContent.REINFORCED_STRIPPED_BAMBOO_BLOCK.key());
-		tag(SCTags.Blocks.REINFORCED_BARS)
-				.add(SCContent.REINFORCED_IRON_BARS.key())
-				.addAll(keysFromCollection(SCContent.REINFORCED_COPPER_BARS));
-		tag(SCTags.Blocks.REINFORCED_BIRCH_LOGS).add(
-				SCContent.REINFORCED_BIRCH_LOG.key(),
-				SCContent.REINFORCED_BIRCH_WOOD.key(),
-				SCContent.REINFORCED_STRIPPED_BIRCH_LOG.key(),
-				SCContent.REINFORCED_STRIPPED_BIRCH_WOOD.key());
-		tag(SCTags.Blocks.REINFORCED_BUTTONS).addTag(SCTags.Blocks.REINFORCED_WOODEN_BUTTONS).add(
-				SCContent.REINFORCED_STONE_BUTTON.key(),
-				SCContent.REINFORCED_POLISHED_BLACKSTONE_BUTTON.key());
 		tag(SCTags.Blocks.REINFORCED_CAULDRONS).add(
 				SCContent.REINFORCED_CAULDRON.key(),
 				SCContent.REINFORCED_LAVA_CAULDRON.key(),
 				SCContent.REINFORCED_POWDER_SNOW_CAULDRON.key(),
 				SCContent.REINFORCED_WATER_CAULDRON.key());
 		tag(SCTags.Blocks.REINFORCED_CHAINS).add(SCContent.REINFORCED_IRON_CHAIN.key()).addAll(keysFromCollection(SCContent.REINFORCED_COPPER_CHAIN));
-		tag(SCTags.Blocks.REINFORCED_CHERRY_LOGS).add(
-				SCContent.REINFORCED_CHERRY_LOG.key(),
-				SCContent.REINFORCED_CHERRY_WOOD.key(),
-				SCContent.REINFORCED_STRIPPED_CHERRY_LOG.key(),
-				SCContent.REINFORCED_STRIPPED_CHERRY_WOOD.key());
-		tag(SCTags.Blocks.REINFORCED_COBBLESTONE).add(
-				SCContent.REINFORCED_COBBLESTONE.key(),
-				SCContent.REINFORCED_MOSSY_COBBLESTONE.key());
-		tag(SCTags.Blocks.REINFORCED_CONCRETE).addAll(keysFromCollection(SCContent.REINFORCED_CONCRETE));
-		tag(SCTags.Blocks.REINFORCED_CRIMSON_STEMS).add(
-				SCContent.REINFORCED_CRIMSON_STEM.key(),
-				SCContent.REINFORCED_CRIMSON_HYPHAE.key(),
-				SCContent.REINFORCED_STRIPPED_CRIMSON_STEM.key(),
-				SCContent.REINFORCED_STRIPPED_CRIMSON_HYPHAE.key());
-		tag(SCTags.Blocks.REINFORCED_DARK_OAK_LOGS).add(
-				SCContent.REINFORCED_DARK_OAK_LOG.key(),
-				SCContent.REINFORCED_DARK_OAK_WOOD.key(),
-				SCContent.REINFORCED_STRIPPED_DARK_OAK_LOG.key(),
-				SCContent.REINFORCED_STRIPPED_DARK_OAK_WOOD.key());
-		tag(SCTags.Blocks.REINFORCED_DIRT).add(
-				SCContent.REINFORCED_DIRT.key(),
-				SCContent.REINFORCED_COARSE_DIRT.key(),
-				SCContent.REINFORCED_ROOTED_DIRT.key());
-		tag(SCTags.Blocks.REINFORCED_END_STONES).add(
-				SCContent.REINFORCED_END_STONE.key());
-		tag(SCTags.Blocks.REINFORCED_FENCES).addTag(SCTags.Blocks.REINFORCED_WOODEN_FENCES).add(
-				SCContent.REINFORCED_NETHER_BRICK_FENCE.key());
-		tag(SCTags.Blocks.REINFORCED_GLASS_PANES)
-				.add(SCContent.REINFORCED_GLASS_PANE.key())
-				.addAll(keysFromCollection(SCContent.REINFORCED_STAINED_GLASS_PANE));
-		tag(SCTags.Blocks.REINFORCED_GLAZED_TERRACOTTA).addAll(keysFromCollection(SCContent.REINFORCED_GLAZED_TERRACOTTA));
-		tag(SCTags.Blocks.REINFORCED_GRASS_BLOCKS).add(
-				SCContent.REINFORCED_GRASS_BLOCK.key(),
-				SCContent.REINFORCED_PODZOL.key(),
-				SCContent.REINFORCED_MYCELIUM.key());
-		tag(SCTags.Blocks.REINFORCED_ICE).add(
-				SCContent.REINFORCED_ICE.key(),
-				SCContent.REINFORCED_PACKED_ICE.key(),
-				SCContent.REINFORCED_BLUE_ICE.key());
-		tag(SCTags.Blocks.REINFORCED_JUNGLE_LOGS).add(
-				SCContent.REINFORCED_JUNGLE_LOG.key(),
-				SCContent.REINFORCED_JUNGLE_WOOD.key(),
-				SCContent.REINFORCED_STRIPPED_JUNGLE_LOG.key(),
-				SCContent.REINFORCED_STRIPPED_JUNGLE_WOOD.key());
-		tag(SCTags.Blocks.REINFORCED_LOGS)
-				.addTag(SCTags.Blocks.REINFORCED_ACACIA_LOGS)
-				.addTag(SCTags.Blocks.REINFORCED_BIRCH_LOGS)
-				.addTag(SCTags.Blocks.REINFORCED_CHERRY_LOGS)
-				.addTag(SCTags.Blocks.REINFORCED_CRIMSON_STEMS)
-				.addTag(SCTags.Blocks.REINFORCED_DARK_OAK_LOGS)
-				.addTag(SCTags.Blocks.REINFORCED_JUNGLE_LOGS)
-				.addTag(SCTags.Blocks.REINFORCED_MANGROVE_LOGS)
-				.addTag(SCTags.Blocks.REINFORCED_OAK_LOGS)
-				.addTag(SCTags.Blocks.REINFORCED_PALE_OAK_LOGS)
-				.addTag(SCTags.Blocks.REINFORCED_SPRUCE_LOGS)
-				.addTag(SCTags.Blocks.REINFORCED_WARPED_STEMS);
-		tag(SCTags.Blocks.REINFORCED_MANGROVE_LOGS).add(
-				SCContent.REINFORCED_MANGROVE_LOG.key(),
-				SCContent.REINFORCED_MANGROVE_WOOD.key(),
-				SCContent.REINFORCED_STRIPPED_MANGROVE_LOG.key(),
-				SCContent.REINFORCED_STRIPPED_MANGROVE_WOOD.key());
-		tag(SCTags.Blocks.REINFORCED_MOSS_BLOCKS).add(SCContent.REINFORCED_MOSS_BLOCK.key(), SCContent.REINFORCED_PALE_MOSS_BLOCK.key());
-		tag(SCTags.Blocks.REINFORCED_MUD).add(SCContent.REINFORCED_MUD.key());
-		tag(SCTags.Blocks.REINFORCED_NYLIUM).add(
-				SCContent.REINFORCED_CRIMSON_NYLIUM.key(),
-				SCContent.REINFORCED_WARPED_NYLIUM.key());
-		tag(SCTags.Blocks.REINFORCED_OAK_LOGS).add(
-				SCContent.REINFORCED_OAK_LOG.key(),
-				SCContent.REINFORCED_OAK_WOOD.key(),
-				SCContent.REINFORCED_STRIPPED_OAK_LOG.key(),
-				SCContent.REINFORCED_STRIPPED_OAK_WOOD.key());
-		tag(SCTags.Blocks.REINFORCED_PALE_OAK_LOGS).add(
-				SCContent.REINFORCED_PALE_OAK_LOG.key(),
-				SCContent.REINFORCED_PALE_OAK_WOOD.key(),
-				SCContent.REINFORCED_STRIPPED_PALE_OAK_LOG.key(),
-				SCContent.REINFORCED_STRIPPED_PALE_OAK_WOOD.key());
-		tag(SCTags.Blocks.REINFORCED_PLANKS).add(
-				SCContent.REINFORCED_ACACIA_PLANKS.key(),
-				SCContent.REINFORCED_BAMBOO_PLANKS.key(),
-				SCContent.REINFORCED_BIRCH_PLANKS.key(),
-				SCContent.REINFORCED_CHERRY_PLANKS.key(),
-				SCContent.REINFORCED_CRIMSON_PLANKS.key(),
-				SCContent.REINFORCED_DARK_OAK_PLANKS.key(),
-				SCContent.REINFORCED_JUNGLE_PLANKS.key(),
-				SCContent.REINFORCED_MANGROVE_PLANKS.key(),
-				SCContent.REINFORCED_OAK_PLANKS.key(),
-				SCContent.REINFORCED_PALE_OAK_PLANKS.key(),
-				SCContent.REINFORCED_SPRUCE_PLANKS.key(),
-				SCContent.REINFORCED_WARPED_PLANKS.key());
-		tag(SCTags.Blocks.REINFORCED_PRESSURE_PLATES).addTag(SCTags.Blocks.REINFORCED_WOODEN_PRESSURE_PLATES).addTag(SCTags.Blocks.REINFORCED_STONE_PRESSURE_PLATES);
-		tag(SCTags.Blocks.REINFORCED_SAND).add(
-				SCContent.REINFORCED_RED_SAND.key(),
-				SCContent.REINFORCED_SAND.key(),
-				SCContent.SUSPICIOUS_SAND_MINE.key());
-		tag(SCTags.Blocks.REINFORCED_SLABS).addTag(SCTags.Blocks.REINFORCED_WOODEN_SLABS);
-		tag(SCTags.Blocks.REINFORCED_SPRUCE_LOGS).add(
-				SCContent.REINFORCED_SPRUCE_LOG.key(),
-				SCContent.REINFORCED_SPRUCE_WOOD.key(),
-				SCContent.REINFORCED_STRIPPED_SPRUCE_LOG.key(),
-				SCContent.REINFORCED_STRIPPED_SPRUCE_WOOD.key());
-		tag(SCTags.Blocks.REINFORCED_STAIRS).addTag(SCTags.Blocks.REINFORCED_WOODEN_STAIRS);
-		tag(SCTags.Blocks.REINFORCED_STONE).add(
-				SCContent.REINFORCED_ANDESITE.key(),
-				SCContent.REINFORCED_DIORITE.key(),
-				SCContent.REINFORCED_GRANITE.key(),
-				SCContent.REINFORCED_STONE.key(),
-				SCContent.REINFORCED_POLISHED_ANDESITE.key(),
-				SCContent.REINFORCED_POLISHED_DIORITE.key(),
-				SCContent.REINFORCED_POLISHED_GRANITE.key());
-		tag(SCTags.Blocks.REINFORCED_STONE_BRICKS).add(
-				SCContent.REINFORCED_STONE_BRICKS.key(),
-				SCContent.REINFORCED_MOSSY_STONE_BRICKS.key(),
-				SCContent.REINFORCED_CRACKED_STONE_BRICKS.key(),
-				SCContent.REINFORCED_CHISELED_STONE_BRICKS.key());
-		tag(SCTags.Blocks.REINFORCED_STONE_PRESSURE_PLATES).add(
-				SCContent.REINFORCED_STONE_PRESSURE_PLATE.key(),
-				SCContent.REINFORCED_POLISHED_BLACKSTONE_PRESSURE_PLATE.key());
-		tag(SCTags.Blocks.REINFORCED_TERRACOTTA).addAll(keysFromCollection(SCContent.REINFORCED_DYED_TERRACOTTA));
-		tag(SCTags.Blocks.REINFORCED_WARPED_STEMS).add(
-				SCContent.REINFORCED_WARPED_STEM.key(),
-				SCContent.REINFORCED_WARPED_HYPHAE.key(),
-				SCContent.REINFORCED_STRIPPED_WARPED_STEM.key(),
-				SCContent.REINFORCED_STRIPPED_WARPED_HYPHAE.key());
-		tag(SCTags.Blocks.REINFORCED_WOODEN_BUTTONS).add(
-				SCContent.REINFORCED_OAK_BUTTON.key(),
-				SCContent.REINFORCED_SPRUCE_BUTTON.key(),
-				SCContent.REINFORCED_BIRCH_BUTTON.key(),
-				SCContent.REINFORCED_JUNGLE_BUTTON.key(),
-				SCContent.REINFORCED_ACACIA_BUTTON.key(),
-				SCContent.REINFORCED_DARK_OAK_BUTTON.key(),
-				SCContent.REINFORCED_MANGROVE_BUTTON.key(),
-				SCContent.REINFORCED_CHERRY_BUTTON.key(),
-				SCContent.REINFORCED_PALE_OAK_BUTTON.key(),
-				SCContent.REINFORCED_BAMBOO_BUTTON.key(),
-				SCContent.REINFORCED_CRIMSON_BUTTON.key(),
-				SCContent.REINFORCED_WARPED_BUTTON.key());
-		tag(SCTags.Blocks.REINFORCED_WOODEN_FENCES).add(
-				SCContent.REINFORCED_OAK_FENCE.key(),
-				SCContent.REINFORCED_SPRUCE_FENCE.key(),
-				SCContent.REINFORCED_BIRCH_FENCE.key(),
-				SCContent.REINFORCED_JUNGLE_FENCE.key(),
-				SCContent.REINFORCED_ACACIA_FENCE.key(),
-				SCContent.REINFORCED_DARK_OAK_FENCE.key(),
-				SCContent.REINFORCED_MANGROVE_FENCE.key(),
-				SCContent.REINFORCED_CHERRY_FENCE.key(),
-				SCContent.REINFORCED_PALE_OAK_FENCE.key(),
-				SCContent.REINFORCED_BAMBOO_FENCE.key(),
-				SCContent.REINFORCED_CRIMSON_FENCE.key(),
-				SCContent.REINFORCED_WARPED_FENCE.key());
-		tag(SCTags.Blocks.REINFORCED_WOODEN_FENCE_GATES).add(
-				SCContent.REINFORCED_OAK_FENCE_GATE.key(),
-				SCContent.REINFORCED_SPRUCE_FENCE_GATE.key(),
-				SCContent.REINFORCED_BIRCH_FENCE_GATE.key(),
-				SCContent.REINFORCED_JUNGLE_FENCE_GATE.key(),
-				SCContent.REINFORCED_ACACIA_FENCE_GATE.key(),
-				SCContent.REINFORCED_DARK_OAK_FENCE_GATE.key(),
-				SCContent.REINFORCED_MANGROVE_FENCE_GATE.key(),
-				SCContent.REINFORCED_CHERRY_FENCE_GATE.key(),
-				SCContent.REINFORCED_PALE_OAK_FENCE_GATE.key(),
-				SCContent.REINFORCED_BAMBOO_FENCE_GATE.key(),
-				SCContent.REINFORCED_CRIMSON_FENCE_GATE.key(),
-				SCContent.REINFORCED_WARPED_FENCE_GATE.key());
-		tag(SCTags.Blocks.REINFORCED_WOODEN_PRESSURE_PLATES).add(
-				SCContent.REINFORCED_OAK_PRESSURE_PLATE.key(),
-				SCContent.REINFORCED_SPRUCE_PRESSURE_PLATE.key(),
-				SCContent.REINFORCED_BIRCH_PRESSURE_PLATE.key(),
-				SCContent.REINFORCED_JUNGLE_PRESSURE_PLATE.key(),
-				SCContent.REINFORCED_ACACIA_PRESSURE_PLATE.key(),
-				SCContent.REINFORCED_DARK_OAK_PRESSURE_PLATE.key(),
-				SCContent.REINFORCED_MANGROVE_PRESSURE_PLATE.key(),
-				SCContent.REINFORCED_CHERRY_PRESSURE_PLATE.key(),
-				SCContent.REINFORCED_PALE_OAK_PRESSURE_PLATE.key(),
-				SCContent.REINFORCED_BAMBOO_PRESSURE_PLATE.key(),
-				SCContent.REINFORCED_CRIMSON_PRESSURE_PLATE.key(),
-				SCContent.REINFORCED_WARPED_PRESSURE_PLATE.key());
-		tag(SCTags.Blocks.REINFORCED_WOODEN_SHELVES).add(
-				SCContent.REINFORCED_OAK_SHELF.key(),
-				SCContent.REINFORCED_SPRUCE_SHELF.key(),
-				SCContent.REINFORCED_BIRCH_SHELF.key(),
-				SCContent.REINFORCED_JUNGLE_SHELF.key(),
-				SCContent.REINFORCED_ACACIA_SHELF.key(),
-				SCContent.REINFORCED_DARK_OAK_SHELF.key(),
-				SCContent.REINFORCED_MANGROVE_SHELF.key(),
-				SCContent.REINFORCED_CHERRY_SHELF.key(),
-				SCContent.REINFORCED_PALE_OAK_SHELF.key(),
-				SCContent.REINFORCED_BAMBOO_SHELF.key(),
-				SCContent.REINFORCED_CRIMSON_SHELF.key(),
-				SCContent.REINFORCED_WARPED_SHELF.key());
-		tag(SCTags.Blocks.REINFORCED_WOODEN_SLABS).add(woodenSlabs.toArray(new ResourceKey[0]));
-		tag(SCTags.Blocks.REINFORCED_WOODEN_STAIRS).add(woodenStairs.toArray(new ResourceKey[0]));
-		tag(SCTags.Blocks.REINFORCED_WOOL).addAll(keysFromCollection(SCContent.REINFORCED_WOOL));
-		tag(SCTags.Blocks.REINFORCED_WOOL_CARPETS).addAll(keysFromCollection(SCContent.REINFORCED_CARPET));
+		tag(SCTags.Blocks.REINFORCED_BARS)
+				.add(SCContent.REINFORCED_IRON_BARS.key())
+				.addAll(keysFromCollection(SCContent.REINFORCED_COPPER_BARS));
 		tag(SCTags.Blocks.SECRET_HANGING_SIGNS).addTag(SCTags.Blocks.SECRET_CEILING_HANGING_SIGNS).addTag(SCTags.Blocks.SECRET_WALL_HANGING_SIGNS);
 		tag(SCTags.Blocks.SECRET_SIGNS).addTag(SCTags.Blocks.SECRET_STANDING_SIGNS).addTag(SCTags.Blocks.SECRET_WALL_SIGNS);
 		tag(SCTags.Blocks.SECRET_CEILING_HANGING_SIGNS).add(
@@ -565,8 +361,8 @@ public class BlockTagGenerator extends BlockTagsProvider {
 			}
 
 			switch (block) {
-				case ReinforcedSlabBlock _ when !woodenSlabs.contains(key) -> tag(SCTags.Blocks.REINFORCED_SLABS).add(key);
-				case ReinforcedStairsBlock _ when !woodenStairs.contains(key) ->
+				case ReinforcedSlabBlock _ when !WOODEN_SLABS.contains(key) -> tag(SCTags.Blocks.REINFORCED_SLABS).add(key);
+				case ReinforcedStairsBlock _ when !WOODEN_STAIRS.contains(key) ->
 						tag(SCTags.Blocks.REINFORCED_STAIRS).add(key);
 				case ReinforcedWallBlock _ -> tag(SCTags.Blocks.REINFORCED_WALLS).add(key);
 				default -> {
@@ -1240,8 +1036,8 @@ public class BlockTagGenerator extends BlockTagsProvider {
 		return "SecurityCraft Block Tags";
 	}
 
-	private static Stream<ResourceKey<Block>> keysFromCollection(ColorCollection<? extends DeferredBlock<? extends Block>> collection) {
-		return collection.asList().stream().map(DeferredHolder::key);
+	public static Stream<ResourceKey<Block>> keysFromCollection(Group<? extends DeferredBlock<? extends Block>> group) {
+		return group.asList().stream().map(DeferredHolder::key);
 	}
 
 	private static Stream<ResourceKey<Block>> keysFromCollection(WeatheringCopperCollection.ByState<? extends DeferredBlock<? extends Block>> collection) {

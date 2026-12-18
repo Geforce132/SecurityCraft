@@ -3,7 +3,6 @@ package net.geforcemods.securitycraft.datagen;
 import java.util.concurrent.CompletableFuture;
 
 import net.geforcemods.securitycraft.SCTags;
-import net.geforcemods.securitycraft.SecurityCraft;
 import net.geforcemods.securitycraft.misc.CustomDamageSources;
 import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.data.PackOutput;
@@ -14,7 +13,7 @@ import net.neoforged.neoforge.common.Tags;
 
 public class DamageTypeTagGenerator extends DamageTypeTagsProvider {
 	protected DamageTypeTagGenerator(PackOutput output, CompletableFuture<Provider> lookupProvider) {
-		super(output, lookupProvider, SecurityCraft.MODID);
+		super(output, lookupProvider);
 	}
 
 	@Override
