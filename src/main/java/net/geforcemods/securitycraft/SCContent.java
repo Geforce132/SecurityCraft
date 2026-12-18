@@ -200,6 +200,7 @@ import net.geforcemods.securitycraft.blocks.reinforced.ReinforcedStairsBlock;
 import net.geforcemods.securitycraft.blocks.reinforced.ReinforcedTintedGlassBlock;
 import net.geforcemods.securitycraft.blocks.reinforced.ReinforcedWallBlock;
 import net.geforcemods.securitycraft.commands.LowercasedEnumArgument;
+import net.geforcemods.securitycraft.commands.LowercasedEnumArgument.Info;
 import net.geforcemods.securitycraft.commands.SingleGameProfileArgument;
 import net.geforcemods.securitycraft.components.CodebreakerData;
 import net.geforcemods.securitycraft.components.GlobalPositions;
@@ -218,7 +219,8 @@ import net.geforcemods.securitycraft.entity.camera.SecurityCamera;
 import net.geforcemods.securitycraft.entity.sentry.Bullet;
 import net.geforcemods.securitycraft.entity.sentry.Sentry;
 import net.geforcemods.securitycraft.fluids.FakeLavaFluid;
-import net.geforcemods.securitycraft.fluids.FakeWaterFluid;
+import net.geforcemods.securitycraft.fluids.FakeWaterFluid.Flowing;
+import net.geforcemods.securitycraft.fluids.FakeWaterFluid.Source;
 import net.geforcemods.securitycraft.inventory.BlockChangeDetectorMenu;
 import net.geforcemods.securitycraft.inventory.BlockPocketManagerMenu;
 import net.geforcemods.securitycraft.inventory.BlockReinforcerMenu;
@@ -306,6 +308,7 @@ import net.minecraft.references.BlockItemIds;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.Unit;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityType.Builder;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.flag.FeatureFlagSet;
@@ -324,7 +327,7 @@ import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.equipment.EquipmentAssets;
 import net.minecraft.world.item.equipment.Equippable;
 import net.minecraft.world.level.BlockGetter;
-import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.biome.Biome.Precipitation;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.ButtonBlock;
@@ -334,10 +337,10 @@ import net.minecraft.world.level.block.SignBlock;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.WeatheringCopperCollection;
+import net.minecraft.world.level.block.WeatheringCopperCollection.ByState;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import net.minecraft.world.level.block.sounds.BlockSoundSets;
-import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
@@ -357,6 +360,7 @@ import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
+import net.neoforged.neoforge.registries.DeferredRegister.Items;
 import net.neoforged.neoforge.registries.NeoForgeRegistries.Keys;
 
 public class SCContent {
@@ -370,7 +374,7 @@ public class SCContent {
 	public static final DeferredRegister<EntityType<?>> ENTITY_TYPES = DeferredRegister.create(Registries.ENTITY_TYPE, SecurityCraft.MODID);
 	public static final DeferredRegister<Fluid> FLUIDS = DeferredRegister.create(Registries.FLUID, SecurityCraft.MODID);
 	public static final DeferredRegister<GameRule<?>> GAME_RULES = DeferredRegister.create(Registries.GAME_RULE, SecurityCraft.MODID);
-	public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(SecurityCraft.MODID);
+	public static final Items ITEMS = DeferredRegister.createItems(SecurityCraft.MODID);
 	public static final DeferredRegister<MapCodec<? extends LootItemCondition>> LOOT_ITEM_CONDITION_TYPES = DeferredRegister.create(Registries.LOOT_CONDITION_TYPE, SecurityCraft.MODID);
 	public static final DeferredRegister<MenuType<?>> MENU_TYPES = DeferredRegister.create(Registries.MENU, SecurityCraft.MODID);
 	public static final DeferredRegister<ParticleType<?>> PARTICLE_TYPES = DeferredRegister.create(Registries.PARTICLE_TYPE, SecurityCraft.MODID);
@@ -383,7 +387,7 @@ public class SCContent {
 	//command argument types
 	public static final DeferredHolder<ArgumentTypeInfo<?, ?>, SingletonArgumentInfo<SingleGameProfileArgument>> SINGLE_GAME_PROFILE_COMMAND_ARGUMENT_TYPE = COMMAND_ARGUMENT_TYPES.register("single_game_profile", () -> ArgumentTypeInfos.registerByClass(SingleGameProfileArgument.class, SingletonArgumentInfo.contextFree(SingleGameProfileArgument::singleGameProfile)));
 	@SuppressWarnings("rawtypes")
-	public static final Holder<ArgumentTypeInfo<?, ?>> LOWERCASED_ENUM_COMMAND_ARGUMENT_TYPE = COMMAND_ARGUMENT_TYPES.register("lowercased_enum", () -> ArgumentTypeInfos.registerByClass(LowercasedEnumArgument.class, new LowercasedEnumArgument.Info()));
+	public static final Holder<ArgumentTypeInfo<?, ?>> LOWERCASED_ENUM_COMMAND_ARGUMENT_TYPE = COMMAND_ARGUMENT_TYPES.register("lowercased_enum", () -> ArgumentTypeInfos.registerByClass(LowercasedEnumArgument.class, new Info()));
 
 	//loot item condition types
 	public static final DeferredHolder<MapCodec<? extends LootItemCondition>, MapCodec<BlockEntityNBTCondition>> BLOCK_ENTITY_NBT = LOOT_ITEM_CONDITION_TYPES.register("tile_entity_nbt", () -> BlockEntityNBTCondition.CODEC);
@@ -429,8 +433,8 @@ public class SCContent {
 	public static final DeferredHolder<ParticleType<?>, ParticleType<InterfaceHighlightParticleOptions>> INTERFACE_HIGHLIGHT = PARTICLE_TYPES.register("interface_highlight", () -> new InterfaceHighlightParticleType(false));
 
 	//fluids
-	public static final DeferredHolder<Fluid, FakeWaterFluid.Flowing> FLOWING_FAKE_WATER = FLUIDS.register("flowing_fake_water", () -> new FakeWaterFluid.Flowing(fakeWaterProperties()));
-	public static final DeferredHolder<Fluid, FakeWaterFluid.Source> FAKE_WATER = FLUIDS.register("fake_water", () -> new FakeWaterFluid.Source(fakeWaterProperties()));
+	public static final DeferredHolder<Fluid, Flowing> FLOWING_FAKE_WATER = FLUIDS.register("flowing_fake_water", () -> new Flowing(fakeWaterProperties()));
+	public static final DeferredHolder<Fluid, Source> FAKE_WATER = FLUIDS.register("fake_water", () -> new Source(fakeWaterProperties()));
 	public static final DeferredHolder<Fluid, FakeLavaFluid.Flowing> FLOWING_FAKE_LAVA = FLUIDS.register("flowing_fake_lava", () -> new FakeLavaFluid.Flowing(fakeLavaProperties()));
 	public static final DeferredHolder<Fluid, FakeLavaFluid.Source> FAKE_LAVA = FLUIDS.register("fake_lava", () -> new FakeLavaFluid.Source(fakeLavaProperties()));
 
@@ -854,7 +858,7 @@ public class SCContent {
 	@HasManualPage(PageGroup.REINFORCED)
 	@OwnableBE
 	@Reinforced
-	public static final WeatheringCopperCollection.ByState<DeferredBlock<BaseReinforcedBlock>> REINFORCED_COPPER_BLOCK = reinforcedWeatheringCopperCollection(BlockItemIds.COPPER_BLOCK.weathering(), Blocks.COPPER_BLOCK.weathering());
+	public static final ByState<DeferredBlock<BaseReinforcedBlock>> REINFORCED_COPPER_BLOCK = reinforcedWeatheringCopperCollection(BlockItemIds.COPPER_BLOCK.weathering(), Blocks.COPPER_BLOCK.weathering());
 	@HasManualPage(PageGroup.REINFORCED)
 	@OwnableBE
 	@Reinforced
@@ -870,15 +874,15 @@ public class SCContent {
 	@HasManualPage(PageGroup.REINFORCED)
 	@OwnableBE
 	@Reinforced
-	public static final WeatheringCopperCollection.ByState<DeferredBlock<BaseReinforcedBlock>> REINFORCED_CUT_COPPER = reinforcedWeatheringCopperCollection(BlockItemIds.CUT_COPPER.weathering(), Blocks.CUT_COPPER.weathering());
+	public static final ByState<DeferredBlock<BaseReinforcedBlock>> REINFORCED_CUT_COPPER = reinforcedWeatheringCopperCollection(BlockItemIds.CUT_COPPER.weathering(), Blocks.CUT_COPPER.weathering());
 	@HasManualPage(PageGroup.REINFORCED)
 	@OwnableBE
 	@Reinforced
-	public static final WeatheringCopperCollection.ByState<DeferredBlock<ReinforcedStairsBlock>> REINFORCED_CUT_COPPER_STAIRS = reinforcedWeatheringCopperCollection(BlockItemIds.CUT_COPPER_STAIRS.weathering(), Blocks.CUT_COPPER_STAIRS.weathering(), ReinforcedStairsBlock::new);
+	public static final ByState<DeferredBlock<ReinforcedStairsBlock>> REINFORCED_CUT_COPPER_STAIRS = reinforcedWeatheringCopperCollection(BlockItemIds.CUT_COPPER_STAIRS.weathering(), Blocks.CUT_COPPER_STAIRS.weathering(), ReinforcedStairsBlock::new);
 	@HasManualPage(PageGroup.REINFORCED)
 	@OwnableBE
 	@Reinforced
-	public static final WeatheringCopperCollection.ByState<DeferredBlock<ReinforcedSlabBlock>> REINFORCED_CUT_COPPER_SLAB = reinforcedWeatheringCopperCollection(BlockItemIds.CUT_COPPER_SLAB.weathering(), Blocks.CUT_COPPER_SLAB.weathering(), ReinforcedSlabBlock::new);
+	public static final ByState<DeferredBlock<ReinforcedSlabBlock>> REINFORCED_CUT_COPPER_SLAB = reinforcedWeatheringCopperCollection(BlockItemIds.CUT_COPPER_SLAB.weathering(), Blocks.CUT_COPPER_SLAB.weathering(), ReinforcedSlabBlock::new);
 	@HasManualPage(PageGroup.REINFORCED)
 	@OwnableBE
 	@Reinforced
@@ -1857,7 +1861,7 @@ public class SCContent {
 	@HasManualPage(PageGroup.REINFORCED)
 	@OwnableBE
 	@Reinforced
-	public static final WeatheringCopperCollection.ByState<DeferredBlock<ReinforcedLightningRodBlock>> REINFORCED_LIGHTNING_ROD = reinforcedWeatheringCopperCollection(BlockItemIds.LIGHTNING_ROD.weathering(), Blocks.LIGHTNING_ROD.weathering(), ReinforcedLightningRodBlock::new);
+	public static final ByState<DeferredBlock<ReinforcedLightningRodBlock>> REINFORCED_LIGHTNING_ROD = reinforcedWeatheringCopperCollection(BlockItemIds.LIGHTNING_ROD.weathering(), Blocks.LIGHTNING_ROD.weathering(), ReinforcedLightningRodBlock::new);
 	@HasManualPage(PageGroup.REINFORCED)
 	@OwnableBE
 	@Reinforced
@@ -1937,11 +1941,11 @@ public class SCContent {
 	@Reinforced
 	public static final DeferredBlock<ReinforcedCauldronBlock> REINFORCED_CAULDRON = reinforcedBlock("reinforced_cauldron", Blocks.CAULDRON, (p, b) -> new ReinforcedCauldronBlock(p, ReinforcedCauldronInteractions.EMPTY));
 	@Reinforced(registerBlockItem = false)
-	public static final DeferredBlock<ReinforcedLayeredCauldronBlock> REINFORCED_WATER_CAULDRON = reinforcedBlock("reinforced_water_cauldron", Blocks.WATER_CAULDRON, (p, b) -> new ReinforcedLayeredCauldronBlock(Biome.Precipitation.RAIN, ReinforcedCauldronInteractions.WATER, p, b));
+	public static final DeferredBlock<ReinforcedLayeredCauldronBlock> REINFORCED_WATER_CAULDRON = reinforcedBlock("reinforced_water_cauldron", Blocks.WATER_CAULDRON, (p, b) -> new ReinforcedLayeredCauldronBlock(Precipitation.RAIN, ReinforcedCauldronInteractions.WATER, p, b));
 	@Reinforced(registerBlockItem = false)
 	public static final DeferredBlock<ReinforcedLavaCauldronBlock> REINFORCED_LAVA_CAULDRON = reinforcedBlock("reinforced_lava_cauldron", Blocks.LAVA_CAULDRON, (p, b) -> new ReinforcedLavaCauldronBlock(p));
 	@Reinforced(registerBlockItem = false)
-	public static final DeferredBlock<ReinforcedLayeredCauldronBlock> REINFORCED_POWDER_SNOW_CAULDRON = reinforcedBlock("reinforced_powder_snow_cauldron", Blocks.POWDER_SNOW_CAULDRON, (p, b) -> new ReinforcedLayeredCauldronBlock(Biome.Precipitation.SNOW, ReinforcedCauldronInteractions.POWDER_SNOW, p, b));
+	public static final DeferredBlock<ReinforcedLayeredCauldronBlock> REINFORCED_POWDER_SNOW_CAULDRON = reinforcedBlock("reinforced_powder_snow_cauldron", Blocks.POWDER_SNOW_CAULDRON, (p, b) -> new ReinforcedLayeredCauldronBlock(Precipitation.SNOW, ReinforcedCauldronInteractions.POWDER_SNOW, p, b));
 
 	//1.19.3+ content
 	@HasManualPage(PageGroup.REINFORCED)
@@ -2140,15 +2144,15 @@ public class SCContent {
 	@HasManualPage(PageGroup.REINFORCED)
 	@OwnableBE
 	@Reinforced
-	public static final WeatheringCopperCollection.ByState<DeferredBlock<BaseReinforcedBlock>> REINFORCED_CHISELED_COPPER = reinforcedWeatheringCopperCollection(BlockItemIds.CHISELED_COPPER.weathering(), Blocks.CHISELED_COPPER.weathering());
+	public static final ByState<DeferredBlock<BaseReinforcedBlock>> REINFORCED_CHISELED_COPPER = reinforcedWeatheringCopperCollection(BlockItemIds.CHISELED_COPPER.weathering(), Blocks.CHISELED_COPPER.weathering());
 	@HasManualPage(PageGroup.REINFORCED)
 	@OwnableBE
 	@Reinforced
-	public static final WeatheringCopperCollection.ByState<DeferredBlock<ReinforcedCopperGrateBlock>> REINFORCED_COPPER_GRATE = reinforcedWeatheringCopperCollection(BlockItemIds.COPPER_GRATE.weathering(), Blocks.COPPER_GRATE.weathering(), ReinforcedCopperGrateBlock::new);
+	public static final ByState<DeferredBlock<ReinforcedCopperGrateBlock>> REINFORCED_COPPER_GRATE = reinforcedWeatheringCopperCollection(BlockItemIds.COPPER_GRATE.weathering(), Blocks.COPPER_GRATE.weathering(), ReinforcedCopperGrateBlock::new);
 	@HasManualPage(PageGroup.REINFORCED)
 	@OwnableBE
 	@Reinforced
-	public static final WeatheringCopperCollection.ByState<DeferredBlock<ReinforcedCopperBulbBlock>> REINFORCED_COPPER_BULB = reinforcedWeatheringCopperCollection(BlockItemIds.COPPER_BULB.weathering(), Blocks.COPPER_BULB.weathering(), ReinforcedCopperBulbBlock::new);
+	public static final ByState<DeferredBlock<ReinforcedCopperBulbBlock>> REINFORCED_COPPER_BULB = reinforcedWeatheringCopperCollection(BlockItemIds.COPPER_BULB.weathering(), Blocks.COPPER_BULB.weathering(), ReinforcedCopperBulbBlock::new);
 	@HasManualPage(PageGroup.REINFORCED)
 	@OwnableBE
 	@Reinforced
@@ -2272,15 +2276,15 @@ public class SCContent {
 	@HasManualPage(PageGroup.REINFORCED)
 	@OwnableBE
 	@Reinforced
-	public static final WeatheringCopperCollection.ByState<DeferredBlock<ReinforcedChainBlock>> REINFORCED_COPPER_CHAIN = reinforcedWeatheringCopperCollection(BlockItemIds.COPPER_CHAIN.weathering(), Blocks.COPPER_CHAIN.weathering(), ReinforcedChainBlock::new);
+	public static final ByState<DeferredBlock<ReinforcedChainBlock>> REINFORCED_COPPER_CHAIN = reinforcedWeatheringCopperCollection(BlockItemIds.COPPER_CHAIN.weathering(), Blocks.COPPER_CHAIN.weathering(), ReinforcedChainBlock::new);
 	@HasManualPage(PageGroup.REINFORCED)
 	@OwnableBE
 	@Reinforced
-	public static final WeatheringCopperCollection.ByState<DeferredBlock<ReinforcedPaneBlock>> REINFORCED_COPPER_BARS = reinforcedWeatheringCopperCollection(BlockItemIds.COPPER_BARS.weathering(), Blocks.COPPER_BARS.weathering(), ReinforcedPaneBlock::new);
+	public static final ByState<DeferredBlock<ReinforcedPaneBlock>> REINFORCED_COPPER_BARS = reinforcedWeatheringCopperCollection(BlockItemIds.COPPER_BARS.weathering(), Blocks.COPPER_BARS.weathering(), ReinforcedPaneBlock::new);
 	@HasManualPage(PageGroup.REINFORCED)
 	@OwnableBE
 	@Reinforced
-	public static final WeatheringCopperCollection.ByState<DeferredBlock<ReinforcedLanternBlock>> REINFORCED_COPPER_LANTERN = reinforcedWeatheringCopperCollection(BlockItemIds.COPPER_LANTERN.weathering(), Blocks.COPPER_LANTERN.weathering(), ReinforcedLanternBlock::new, p -> p.pushReaction(PushReaction.IMMOVEABLE));
+	public static final ByState<DeferredBlock<ReinforcedLanternBlock>> REINFORCED_COPPER_LANTERN = reinforcedWeatheringCopperCollection(BlockItemIds.COPPER_LANTERN.weathering(), Blocks.COPPER_LANTERN.weathering(), ReinforcedLanternBlock::new, p -> p.pushReaction(PushReaction.IMMOVEABLE));
 	@HasManualPage(PageGroup.REINFORCED)
 	@Reinforced
 	public static final DeferredBlock<ReinforcedShelfBlock> REINFORCED_OAK_SHELF = reinforcedBlock("reinforced_oak_shelf", Blocks.OAK_SHELF, ReinforcedShelfBlock::new);
@@ -2427,24 +2431,24 @@ public class SCContent {
 
 	//misc
 	@RegisterItemBlock
-	public static final DeferredBlock<SlabBlock> CRYSTAL_QUARTZ_SLAB = BLOCKS.registerBlock("crystal_quartz_slab", SlabBlock::new, () -> BlockBehaviour.Properties.ofFullCopy(Blocks.QUARTZ_SLAB).mapColor(MapColor.COLOR_CYAN));
+	public static final DeferredBlock<SlabBlock> CRYSTAL_QUARTZ_SLAB = BLOCKS.registerBlock("crystal_quartz_slab", SlabBlock::new, () -> Properties.ofFullCopy(Blocks.QUARTZ_SLAB).mapColor(MapColor.COLOR_CYAN));
 	@RegisterItemBlock
-	public static final DeferredBlock<Block> SMOOTH_CRYSTAL_QUARTZ = BLOCKS.registerSimpleBlock("smooth_crystal_quartz", () -> BlockBehaviour.Properties.ofFullCopy(Blocks.SMOOTH_QUARTZ).mapColor(MapColor.COLOR_CYAN));
+	public static final DeferredBlock<Block> SMOOTH_CRYSTAL_QUARTZ = BLOCKS.registerSimpleBlock("smooth_crystal_quartz", () -> Properties.ofFullCopy(Blocks.SMOOTH_QUARTZ).mapColor(MapColor.COLOR_CYAN));
 	@RegisterItemBlock
-	public static final DeferredBlock<Block> CHISELED_CRYSTAL_QUARTZ = BLOCKS.registerSimpleBlock("chiseled_crystal_quartz", () -> BlockBehaviour.Properties.ofFullCopy(Blocks.CHISELED_QUARTZ_BLOCK).mapColor(MapColor.COLOR_CYAN));
+	public static final DeferredBlock<Block> CHISELED_CRYSTAL_QUARTZ = BLOCKS.registerSimpleBlock("chiseled_crystal_quartz", () -> Properties.ofFullCopy(Blocks.CHISELED_QUARTZ_BLOCK).mapColor(MapColor.COLOR_CYAN));
 	@HasManualPage
 	@RegisterItemBlock
-	public static final DeferredBlock<Block> CRYSTAL_QUARTZ_BLOCK = BLOCKS.registerSimpleBlock("crystal_quartz", () -> BlockBehaviour.Properties.ofFullCopy(Blocks.QUARTZ_BLOCK).mapColor(MapColor.COLOR_CYAN));
+	public static final DeferredBlock<Block> CRYSTAL_QUARTZ_BLOCK = BLOCKS.registerSimpleBlock("crystal_quartz", () -> Properties.ofFullCopy(Blocks.QUARTZ_BLOCK).mapColor(MapColor.COLOR_CYAN));
 	@RegisterItemBlock
-	public static final DeferredBlock<Block> CRYSTAL_QUARTZ_BRICKS = BLOCKS.registerSimpleBlock("crystal_quartz_bricks", () -> BlockBehaviour.Properties.ofFullCopy(Blocks.QUARTZ_BRICKS).mapColor(MapColor.COLOR_CYAN));
+	public static final DeferredBlock<Block> CRYSTAL_QUARTZ_BRICKS = BLOCKS.registerSimpleBlock("crystal_quartz_bricks", () -> Properties.ofFullCopy(Blocks.QUARTZ_BRICKS).mapColor(MapColor.COLOR_CYAN));
 	@RegisterItemBlock
-	public static final DeferredBlock<RotatedPillarBlock> CRYSTAL_QUARTZ_PILLAR = BLOCKS.registerBlock("crystal_quartz_pillar", RotatedPillarBlock::new, () -> BlockBehaviour.Properties.ofFullCopy(Blocks.QUARTZ_PILLAR).mapColor(MapColor.COLOR_CYAN));
+	public static final DeferredBlock<RotatedPillarBlock> CRYSTAL_QUARTZ_PILLAR = BLOCKS.registerBlock("crystal_quartz_pillar", RotatedPillarBlock::new, () -> Properties.ofFullCopy(Blocks.QUARTZ_PILLAR).mapColor(MapColor.COLOR_CYAN));
 	@RegisterItemBlock
-	public static final DeferredBlock<StairBlock> CRYSTAL_QUARTZ_STAIRS = BLOCKS.registerBlock("crystal_quartz_stairs", p -> new StairBlock(CRYSTAL_QUARTZ_BLOCK.get().defaultBlockState(), p), () -> BlockBehaviour.Properties.ofFullCopy(Blocks.QUARTZ_STAIRS).mapColor(MapColor.COLOR_CYAN));
+	public static final DeferredBlock<StairBlock> CRYSTAL_QUARTZ_STAIRS = BLOCKS.registerBlock("crystal_quartz_stairs", p -> new StairBlock(CRYSTAL_QUARTZ_BLOCK.get().defaultBlockState(), p), () -> Properties.ofFullCopy(Blocks.QUARTZ_STAIRS).mapColor(MapColor.COLOR_CYAN));
 	@RegisterItemBlock
-	public static final DeferredBlock<StairBlock> SMOOTH_CRYSTAL_QUARTZ_STAIRS = BLOCKS.registerBlock("smooth_crystal_quartz_stairs", p -> new StairBlock(SMOOTH_CRYSTAL_QUARTZ.get().defaultBlockState(), p), () -> BlockBehaviour.Properties.ofFullCopy(Blocks.SMOOTH_QUARTZ_STAIRS).mapColor(MapColor.COLOR_CYAN));
+	public static final DeferredBlock<StairBlock> SMOOTH_CRYSTAL_QUARTZ_STAIRS = BLOCKS.registerBlock("smooth_crystal_quartz_stairs", p -> new StairBlock(SMOOTH_CRYSTAL_QUARTZ.get().defaultBlockState(), p), () -> Properties.ofFullCopy(Blocks.SMOOTH_QUARTZ_STAIRS).mapColor(MapColor.COLOR_CYAN));
 	@RegisterItemBlock
-	public static final DeferredBlock<SlabBlock> SMOOTH_CRYSTAL_QUARTZ_SLAB = BLOCKS.registerBlock("smooth_crystal_quartz_slab", SlabBlock::new, () -> BlockBehaviour.Properties.ofFullCopy(Blocks.SMOOTH_QUARTZ_SLAB).mapColor(MapColor.COLOR_CYAN));
+	public static final DeferredBlock<SlabBlock> SMOOTH_CRYSTAL_QUARTZ_SLAB = BLOCKS.registerBlock("smooth_crystal_quartz_slab", SlabBlock::new, () -> Properties.ofFullCopy(Blocks.SMOOTH_QUARTZ_SLAB).mapColor(MapColor.COLOR_CYAN));
 	@HasManualPage(PageGroup.REINFORCED)
 	@OwnableBE
 	@Reinforced(customTint = CRYSTAL_QUARTZ_TINT, itemGroup = SCItemGroup.MANUAL)
@@ -2601,25 +2605,25 @@ public class SCContent {
 	@HasManualPage(PageGroup.SECRET_HANGING_SIGNS)
 	public static final DeferredItem<HangingSignItem> SECRET_WARPED_HANGING_SIGN_ITEM = ITEMS.registerItem("secret_warped_hanging_sign", p -> new HangingSignItem(SCContent.SECRET_WARPED_HANGING_SIGN.get(), SCContent.SECRET_WARPED_WALL_HANGING_SIGN.get(), p), p -> p.stacksTo(16).useBlockDescriptionPrefix());
 	@HasManualPage(PageGroup.SECURITY_SEA_BOATS)
-	public static final DeferredItem<SecuritySeaBoatItem> OAK_SECURITY_SEA_BOAT = ITEMS.registerItem("oak_security_sea_boat", p -> new SecuritySeaBoatItem(getOakSecuritySeaBoat(), p), p -> p.stacksTo(1).fireResistant());
+	public static final DeferredItem<SecuritySeaBoatItem> OAK_SECURITY_SEA_BOAT = ITEMS.registerItem("oak_security_sea_boat", SecuritySeaBoatItem::new, p -> p.stacksTo(1).fireResistant().spawns(getOakSecuritySeaBoat()));
 	@HasManualPage(PageGroup.SECURITY_SEA_BOATS)
-	public static final DeferredItem<SecuritySeaBoatItem> SPRUCE_SECURITY_SEA_BOAT = ITEMS.registerItem("spruce_security_sea_boat", p -> new SecuritySeaBoatItem(getSpruceSecuritySeaBoat(), p), p -> p.stacksTo(1).fireResistant());
+	public static final DeferredItem<SecuritySeaBoatItem> SPRUCE_SECURITY_SEA_BOAT = ITEMS.registerItem("spruce_security_sea_boat", SecuritySeaBoatItem::new, p -> p.stacksTo(1).fireResistant().spawns(getSpruceSecuritySeaBoat()));
 	@HasManualPage(PageGroup.SECURITY_SEA_BOATS)
-	public static final DeferredItem<SecuritySeaBoatItem> BIRCH_SECURITY_SEA_BOAT = ITEMS.registerItem("birch_security_sea_boat", p -> new SecuritySeaBoatItem(getBirchSecuritySeaBoat(), p), p -> p.stacksTo(1).fireResistant());
+	public static final DeferredItem<SecuritySeaBoatItem> BIRCH_SECURITY_SEA_BOAT = ITEMS.registerItem("birch_security_sea_boat", SecuritySeaBoatItem::new, p -> p.stacksTo(1).fireResistant().spawns(getBirchSecuritySeaBoat()));
 	@HasManualPage(PageGroup.SECURITY_SEA_BOATS)
-	public static final DeferredItem<SecuritySeaBoatItem> JUNGLE_SECURITY_SEA_BOAT = ITEMS.registerItem("jungle_security_sea_boat", p -> new SecuritySeaBoatItem(getJungleSecuritySeaBoat(), p), p -> p.stacksTo(1).fireResistant());
+	public static final DeferredItem<SecuritySeaBoatItem> JUNGLE_SECURITY_SEA_BOAT = ITEMS.registerItem("jungle_security_sea_boat", SecuritySeaBoatItem::new, p -> p.stacksTo(1).fireResistant().spawns(getJungleSecuritySeaBoat()));
 	@HasManualPage(PageGroup.SECURITY_SEA_BOATS)
-	public static final DeferredItem<SecuritySeaBoatItem> ACACIA_SECURITY_SEA_BOAT = ITEMS.registerItem("acacia_security_sea_boat", p -> new SecuritySeaBoatItem(getAcaciaSecuritySeaBoat(), p), p -> p.stacksTo(1).fireResistant());
+	public static final DeferredItem<SecuritySeaBoatItem> ACACIA_SECURITY_SEA_BOAT = ITEMS.registerItem("acacia_security_sea_boat", SecuritySeaBoatItem::new, p -> p.stacksTo(1).fireResistant().spawns(getAcaciaSecuritySeaBoat()));
 	@HasManualPage(PageGroup.SECURITY_SEA_BOATS)
-	public static final DeferredItem<SecuritySeaBoatItem> DARK_OAK_SECURITY_SEA_BOAT = ITEMS.registerItem("dark_oak_security_sea_boat", p -> new SecuritySeaBoatItem(getDarkOakSecuritySeaBoat(), p), p -> p.stacksTo(1).fireResistant());
+	public static final DeferredItem<SecuritySeaBoatItem> DARK_OAK_SECURITY_SEA_BOAT = ITEMS.registerItem("dark_oak_security_sea_boat", SecuritySeaBoatItem::new, p -> p.stacksTo(1).fireResistant().spawns(getDarkOakSecuritySeaBoat()));
 	@HasManualPage(PageGroup.SECURITY_SEA_BOATS)
-	public static final DeferredItem<SecuritySeaBoatItem> MANGROVE_SECURITY_SEA_BOAT = ITEMS.registerItem("mangrove_security_sea_boat", p -> new SecuritySeaBoatItem(getMangroveSecuritySeaBoat(), p), p -> p.stacksTo(1).fireResistant());
+	public static final DeferredItem<SecuritySeaBoatItem> MANGROVE_SECURITY_SEA_BOAT = ITEMS.registerItem("mangrove_security_sea_boat", SecuritySeaBoatItem::new, p -> p.stacksTo(1).fireResistant().spawns(getMangroveSecuritySeaBoat()));
 	@HasManualPage(PageGroup.SECURITY_SEA_BOATS)
-	public static final DeferredItem<SecuritySeaBoatItem> CHERRY_SECURITY_SEA_BOAT = ITEMS.registerItem("cherry_security_sea_boat", p -> new SecuritySeaBoatItem(getCherrySecuritySeaBoat(), p), p -> p.stacksTo(1).fireResistant());
+	public static final DeferredItem<SecuritySeaBoatItem> CHERRY_SECURITY_SEA_BOAT = ITEMS.registerItem("cherry_security_sea_boat", SecuritySeaBoatItem::new, p -> p.stacksTo(1).fireResistant().spawns(getCherrySecuritySeaBoat()));
 	@HasManualPage(PageGroup.SECURITY_SEA_BOATS)
-	public static final DeferredItem<SecuritySeaBoatItem> PALE_OAK_SECURITY_SEA_BOAT = ITEMS.registerItem("pale_oak_security_sea_boat", p -> new SecuritySeaBoatItem(getPaleOakSecuritySeaBoat(), p), p -> p.stacksTo(1).fireResistant());
+	public static final DeferredItem<SecuritySeaBoatItem> PALE_OAK_SECURITY_SEA_BOAT = ITEMS.registerItem("pale_oak_security_sea_boat", SecuritySeaBoatItem::new, p -> p.stacksTo(1).fireResistant().spawns(getPaleOakSecuritySeaBoat()));
 	@HasManualPage(PageGroup.SECURITY_SEA_BOATS)
-	public static final DeferredItem<SecuritySeaBoatItem> BAMBOO_SECURITY_SEA_RAFT = ITEMS.registerItem("bamboo_security_sea_raft", p -> new SecuritySeaBoatItem(getBambooSecuritySeaRaft(), p), p -> p.stacksTo(1).fireResistant());
+	public static final DeferredItem<SecuritySeaBoatItem> BAMBOO_SECURITY_SEA_RAFT = ITEMS.registerItem("bamboo_security_sea_raft", SecuritySeaBoatItem::new, p -> p.stacksTo(1).fireResistant().spawns(getBambooSecuritySeaRaft()));
 	@HasManualPage(designedBy = "Henzoid")
 	public static final DeferredItem<SentryItem> SENTRY = ITEMS.registerItem("sentry", SentryItem::new, UnaryOperator.identity());
 	public static final DeferredItem<SonicSecuritySystemItem> SONIC_SECURITY_SYSTEM_ITEM = ITEMS.registerItem("sonic_security_system", SonicSecuritySystemItem::new, p -> p.stacksTo(1).component(SSS_LINKED_BLOCKS, SonicSecuritySystemItem.DEFAULT_POSITIONS).useBlockDescriptionPrefix());
@@ -2924,28 +2928,28 @@ public class SCContent {
 
 	//entity types
 	public static final DeferredHolder<EntityType<?>, EntityType<BouncingBetty>> BOUNCING_BETTY_ENTITY = ENTITY_TYPES.register("bouncingbetty",
-			() -> EntityType.Builder.<BouncingBetty>of(BouncingBetty::new, MobCategory.MISC)
+			() -> Builder.<BouncingBetty>of(BouncingBetty::new, MobCategory.MISC)
 			.sized(0.5F, 0.2F)
 			.setTrackingRange(128)
 			.setUpdateInterval(1)
 			.setShouldReceiveVelocityUpdates(true)
 			.build(scEntityId("bouncingbetty")));
 	public static final DeferredHolder<EntityType<?>, EntityType<IMSBomb>> IMS_BOMB_ENTITY = ENTITY_TYPES.register("imsbomb",
-			() -> EntityType.Builder.<IMSBomb>of(IMSBomb::new, MobCategory.MISC)
+			() -> Builder.<IMSBomb>of(IMSBomb::new, MobCategory.MISC)
 			.sized(0.25F, 0.3F)
 			.setTrackingRange(256)
 			.setUpdateInterval(1)
 			.setShouldReceiveVelocityUpdates(true)
 			.build(scEntityId("imsbomb")));
 	public static final DeferredHolder<EntityType<?>, EntityType<SecurityCamera>> SECURITY_CAMERA_ENTITY = ENTITY_TYPES.register("securitycamera",
-			() -> EntityType.Builder.<SecurityCamera>of(SecurityCamera::new, MobCategory.MISC)
+			() -> Builder.<SecurityCamera>of(SecurityCamera::new, MobCategory.MISC)
 			.sized(0.0001F, 0.0001F)
 			.setTrackingRange(256)
 			.setUpdateInterval(20)
 			.setShouldReceiveVelocityUpdates(true)
 			.build(scEntityId("securitycamera")));
 	public static final DeferredHolder<EntityType<?>, EntityType<Sentry>> SENTRY_ENTITY = ENTITY_TYPES.register("sentry",
-			() -> EntityType.Builder.<Sentry>of(Sentry::new, MobCategory.MISC)
+			() -> Builder.<Sentry>of(Sentry::new, MobCategory.MISC)
 			.sized(1.0F, 1.01F)
 			.setTrackingRange(256)
 			.setUpdateInterval(1)
@@ -2953,7 +2957,7 @@ public class SCContent {
 			.eyeHeight(1.6F)
 			.build(scEntityId("sentry")));
 	public static final DeferredHolder<EntityType<?>, EntityType<Bullet>> BULLET_ENTITY = ENTITY_TYPES.register("bullet",
-			() -> EntityType.Builder.<Bullet>of(Bullet::new, MobCategory.MISC)
+			() -> Builder.<Bullet>of(Bullet::new, MobCategory.MISC)
 			.sized(0.15F, 0.1F)
 			.setTrackingRange(256)
 			.setUpdateInterval(1)
@@ -2992,39 +2996,39 @@ public class SCContent {
 	public static final DeferredHolder<MenuType<?>, MenuType<LecternMenu>> REINFORCED_LECTERN_MENU = MENU_TYPES.register("reinforced_lectern", () -> IMenuTypeExtension.create((windowId, inv, data) -> new ReinforcedLecternMenu(windowId, inv.player.level(), data.readBlockPos())));
 	public static final DeferredHolder<MenuType<?>, MenuType<SecureTradingStationMenu>> SECURE_TRADING_STATION_MENU = MENU_TYPES.register("secure_trading_station", () -> IMenuTypeExtension.create((windowId, inv, data) -> new SecureTradingStationMenu(windowId, inv.player.level(), data.readBlockPos(), inv)));
 
-	public static final BlockBehaviour.Properties reinforcedCopy(Block block) {
+	public static final Properties reinforcedCopy(Block block) {
 		return reinforcedCopy(block, UnaryOperator.identity());
 	}
 
-	public static final BlockBehaviour.Properties reinforcedCopy(Block block, UnaryOperator<BlockBehaviour.Properties> propertyEditor) {
-		return propertyEditor.apply(BlockBehaviour.Properties.ofFullCopy(block).explosionResistance(Float.MAX_VALUE));
+	public static final Properties reinforcedCopy(Block block, UnaryOperator<Properties> propertyEditor) {
+		return propertyEditor.apply(Properties.ofFullCopy(block).explosionResistance(Float.MAX_VALUE));
 	}
 
-	private static final BlockBehaviour.Properties prop(float hardness) {
+	private static final Properties prop(float hardness) {
 		return prop(MapColor.STONE, hardness);
 	}
 
-	private static final BlockBehaviour.Properties prop(MapColor color, float hardness) {
-		return BlockBehaviour.Properties.of().mapColor(color).strength(hardness, Float.MAX_VALUE).requiresCorrectToolForDrops();
+	private static final Properties prop(MapColor color, float hardness) {
+		return Properties.of().mapColor(color).strength(hardness, Float.MAX_VALUE).requiresCorrectToolForDrops();
 	}
 
-	private static final BlockBehaviour.Properties propDisguisable(float hardness) {
+	private static final Properties propDisguisable(float hardness) {
 		return propDisguisable(MapColor.STONE, hardness, true);
 	}
 
-	private static final BlockBehaviour.Properties propDisguisable(MapColor color, float hardness) {
+	private static final Properties propDisguisable(MapColor color, float hardness) {
 		return propDisguisable(color, hardness, true);
 	}
 
-	private static final BlockBehaviour.Properties propDisguisable(MapColor color, float hardness, boolean forceSolidOn) {
+	private static final Properties propDisguisable(MapColor color, float hardness, boolean forceSolidOn) {
 		return propDisguisable(prop(color, hardness), forceSolidOn);
 	}
 
-	private static final BlockBehaviour.Properties propDisguisable(BlockBehaviour.Properties properties) {
+	private static final Properties propDisguisable(Properties properties) {
 		return propDisguisable(properties, true);
 	}
 
-	private static final BlockBehaviour.Properties propDisguisable(BlockBehaviour.Properties properties, boolean forceSolidOn) {
+	private static final Properties propDisguisable(Properties properties, boolean forceSolidOn) {
 		if (forceSolidOn)
 			properties.forceSolidOn();
 
@@ -3051,15 +3055,15 @@ public class SCContent {
 		return reinforcedBlock(name, vanillaBlock, UnaryOperator.identity());
 	}
 
-	private static DeferredBlock<BaseReinforcedBlock> reinforcedBlock(String name, Block vanillaBlock, UnaryOperator<BlockBehaviour.Properties> propertyEditor) {
+	private static DeferredBlock<BaseReinforcedBlock> reinforcedBlock(String name, Block vanillaBlock, UnaryOperator<Properties> propertyEditor) {
 		return BLOCKS.registerBlock(name, p -> new BaseReinforcedBlock(p, vanillaBlock), () -> reinforcedCopy(vanillaBlock, propertyEditor));
 	}
 
-	private static <B extends Block> DeferredBlock<B> reinforcedBlock(String name, Block vanillaBlock, BiFunction<BlockBehaviour.Properties, Block, B> constructor) {
+	private static <B extends Block> DeferredBlock<B> reinforcedBlock(String name, Block vanillaBlock, BiFunction<Properties, Block, B> constructor) {
 		return reinforcedBlock(name, vanillaBlock, constructor, UnaryOperator.identity());
 	}
 
-	private static <B extends Block> DeferredBlock<B> reinforcedBlock(String name, Block vanillaBlock, BiFunction<BlockBehaviour.Properties, Block, B> constructor, UnaryOperator<BlockBehaviour.Properties> propertyEditor) {
+	private static <B extends Block> DeferredBlock<B> reinforcedBlock(String name, Block vanillaBlock, BiFunction<Properties, Block, B> constructor, UnaryOperator<Properties> propertyEditor) {
 		return BLOCKS.registerBlock(name, p -> constructor.apply(p, vanillaBlock), () -> reinforcedCopy(vanillaBlock, propertyEditor));
 	}
 
@@ -3087,11 +3091,11 @@ public class SCContent {
 		return reinforcedBlock(id, vanillaBlock, (p, _vanillaBlock) -> new ReinforcedFenceGateBlock(p, woodType, vanillaBlock));
 	}
 
-	private static DeferredBlock<SecretStandingSignBlock> secretStandingSign(String id, Block standingSign, UnaryOperator<BlockBehaviour.Properties> propertyEditor) {
+	private static DeferredBlock<SecretStandingSignBlock> secretStandingSign(String id, Block standingSign, UnaryOperator<Properties> propertyEditor) {
 		return secretSign(id, SecretStandingSignBlock::new, standingSign, propertyEditor);
 	}
 
-	private static DeferredBlock<SecretWallSignBlock> secretWallSign(String id, Block standingSign, UnaryOperator<BlockBehaviour.Properties> propertyEditor) {
+	private static DeferredBlock<SecretWallSignBlock> secretWallSign(String id, Block standingSign, UnaryOperator<Properties> propertyEditor) {
 		return secretSign(id, SecretWallSignBlock::new, standingSign, propertyEditor);
 	}
 
@@ -3099,11 +3103,11 @@ public class SCContent {
 		return secretSign(id, SecretCeilingHangingSignBlock::new, ceilingSign, UnaryOperator.identity());
 	}
 
-	private static DeferredBlock<SecretWallHangingSignBlock> secretWallHangingSign(String id, Block ceilingSign, UnaryOperator<BlockBehaviour.Properties> propertyEditor) {
+	private static DeferredBlock<SecretWallHangingSignBlock> secretWallHangingSign(String id, Block ceilingSign, UnaryOperator<Properties> propertyEditor) {
 		return secretSign(id, SecretWallHangingSignBlock::new, ceilingSign, propertyEditor);
 	}
 
-	private static <T extends SignBlock> DeferredBlock<T> secretSign(String id, BiFunction<BlockBehaviour.Properties, WoodType, T> signConstructor, Block baseSign, UnaryOperator<BlockBehaviour.Properties> propertyEditor) {
+	private static <T extends SignBlock> DeferredBlock<T> secretSign(String id, BiFunction<Properties, WoodType, T> signConstructor, Block baseSign, UnaryOperator<Properties> propertyEditor) {
 		return BLOCKS.registerBlock(id, p -> signConstructor.apply(p, SignBlock.getWoodType(baseSign)), () -> propertyEditor.apply(reinforcedCopy(baseSign)));
 	}
 
@@ -3119,7 +3123,7 @@ public class SCContent {
 	private static DeferredHolder<EntityType<?>, EntityType<SecuritySeaBoat>> securitySeaBoat(String name, Supplier<Item> dropItem) {
 		//@formatter:off
 		return ENTITY_TYPES.register(name,
-			() -> EntityType.Builder.<SecuritySeaBoat>of((type, level) -> new SecuritySeaBoat(type, level, dropItem), MobCategory.MISC)
+			() -> Builder.<SecuritySeaBoat>of((type, level) -> new SecuritySeaBoat(type, level, dropItem), MobCategory.MISC)
 		    .noLootTable()
 			.sized(1.375F, 0.5625F)
 		    .eyeHeight(0.5625F)
@@ -3132,7 +3136,7 @@ public class SCContent {
 	private static DeferredHolder<EntityType<?>, EntityType<SecuritySeaRaft>> securitySeaRaft(String name, Supplier<Item> dropItem) {
 		//@formatter:off
 		return ENTITY_TYPES.register(name,
-			() -> EntityType.Builder.<SecuritySeaRaft>of((type, level) -> new SecuritySeaRaft(type, level, dropItem), MobCategory.MISC)
+			() -> Builder.<SecuritySeaRaft>of((type, level) -> new SecuritySeaRaft(type, level, dropItem), MobCategory.MISC)
 		    .noLootTable()
 			.sized(1.375F, 0.5625F)
 		    .eyeHeight(0.5625F)
@@ -3146,23 +3150,23 @@ public class SCContent {
 		return ColorCollection.zipMap(ids, blocks, (id, block) -> reinforcedBlock(reinforcedName(id), block));
 	}
 
-	private static <B extends Block> ColorCollection<DeferredBlock<B>> reinforcedColorCollection(ColorCollection<BlockItemId> ids, ColorCollection<Block> blocks, BiFunction<BlockBehaviour.Properties, Block, B> constructor) {
+	private static <B extends Block> ColorCollection<DeferredBlock<B>> reinforcedColorCollection(ColorCollection<BlockItemId> ids, ColorCollection<Block> blocks, BiFunction<Properties, Block, B> constructor) {
 		return ColorCollection.zipMap(ids, blocks, (id, block) -> reinforcedBlock(reinforcedName(id), block, constructor));
 	}
 
-	private static <B extends Block> ColorCollection<DeferredBlock<B>> reinforcedColorCollection(ColorCollection<BlockItemId> ids, ColorCollection<Block> blocks, BiFunction<BlockBehaviour.Properties, Block, B> constructor, UnaryOperator<BlockBehaviour.Properties> propertyEditor) {
+	private static <B extends Block> ColorCollection<DeferredBlock<B>> reinforcedColorCollection(ColorCollection<BlockItemId> ids, ColorCollection<Block> blocks, BiFunction<Properties, Block, B> constructor, UnaryOperator<Properties> propertyEditor) {
 		return ColorCollection.zipMap(ids, blocks, (id, block) -> reinforcedBlock(reinforcedName(id), block, constructor, propertyEditor));
 	}
 
-	private static WeatheringCopperCollection.ByState<DeferredBlock<BaseReinforcedBlock>> reinforcedWeatheringCopperCollection(WeatheringCopperCollection.ByState<BlockItemId> ids, WeatheringCopperCollection.ByState<Block> blocks) {
+	private static ByState<DeferredBlock<BaseReinforcedBlock>> reinforcedWeatheringCopperCollection(ByState<BlockItemId> ids, ByState<Block> blocks) {
 		return WeatheringCopperCollection.zipMap(ids, blocks, (id, block) -> reinforcedBlock(reinforcedName(id), block));
 	}
 
-	private static <B extends Block> WeatheringCopperCollection.ByState<DeferredBlock<B>> reinforcedWeatheringCopperCollection(WeatheringCopperCollection.ByState<BlockItemId> ids, WeatheringCopperCollection.ByState<Block> blocks, BiFunction<BlockBehaviour.Properties, Block, B> constructor) {
+	private static <B extends Block> ByState<DeferredBlock<B>> reinforcedWeatheringCopperCollection(ByState<BlockItemId> ids, ByState<Block> blocks, BiFunction<Properties, Block, B> constructor) {
 		return WeatheringCopperCollection.zipMap(ids, blocks, (id, block) -> reinforcedBlock(reinforcedName(id), block, constructor));
 	}
 
-	private static <B extends Block> WeatheringCopperCollection.ByState<DeferredBlock<B>> reinforcedWeatheringCopperCollection(WeatheringCopperCollection.ByState<BlockItemId> ids, WeatheringCopperCollection.ByState<Block> blocks, BiFunction<BlockBehaviour.Properties, Block, B> constructor, UnaryOperator<BlockBehaviour.Properties> propertyEditor) {
+	private static <B extends Block> ByState<DeferredBlock<B>> reinforcedWeatheringCopperCollection(ByState<BlockItemId> ids, ByState<Block> blocks, BiFunction<Properties, Block, B> constructor, UnaryOperator<Properties> propertyEditor) {
 		return WeatheringCopperCollection.zipMap(ids, blocks, (id, block) -> reinforcedBlock(reinforcedName(id), block, constructor, propertyEditor));
 	}
 
@@ -3222,7 +3226,7 @@ public class SCContent {
 		return switch (constant) {
 			case DeferredHolder<?, ?> holder -> Stream.of(holder);
 			case ColorCollection<?> collection -> collection.asList().stream().map(e -> (DeferredHolder<?, ?>) e);
-			case WeatheringCopperCollection.ByState<?>(DeferredHolder<?, ?> unaffected, DeferredHolder<?, ?> exposed, DeferredHolder<?, ?> weathered, DeferredHolder<?, ?> oxidized) ->
+			case ByState<?>(DeferredHolder<?, ?> unaffected, DeferredHolder<?, ?> exposed, DeferredHolder<?, ?> weathered, DeferredHolder<?, ?> oxidized) ->
 					Stream.of(unaffected, exposed, weathered, oxidized);
 			default ->
 					throw new IllegalArgumentException("Don't know how to create a stream out of " + constant.getClass().getName());

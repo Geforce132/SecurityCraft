@@ -1,6 +1,5 @@
 package net.geforcemods.securitycraft.items;
 
-import it.unimi.dsi.fastutil.objects.ReferenceLinkedOpenHashSet;
 import net.geforcemods.securitycraft.SCContent;
 import net.geforcemods.securitycraft.api.Owner;
 import net.geforcemods.securitycraft.components.OwnerData;
@@ -27,7 +26,7 @@ import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.network.PacketDistributor;
 
 public class BriefcaseItem extends Item {
-	public static final TooltipDisplay DEFAULT_TOOLTIP_DISPLAY = new TooltipDisplay(false, new ReferenceLinkedOpenHashSet<>()).withHidden(DataComponents.CONTAINER, true);
+	public static final TooltipDisplay DEFAULT_TOOLTIP_DISPLAY = TooltipDisplay.DEFAULT.withHidden(DataComponents.CONTAINER, true);
 
 	public BriefcaseItem(Item.Properties properties) {
 		super(properties);
