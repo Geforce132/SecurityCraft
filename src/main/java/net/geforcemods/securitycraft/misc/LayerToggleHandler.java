@@ -8,7 +8,7 @@ import net.minecraft.resources.Identifier;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.RenderGuiLayerEvent;
+import net.neoforged.neoforge.client.event.RenderHudLayerEvent;
 
 @EventBusSubscriber(modid = SecurityCraft.MODID, value = Dist.CLIENT)
 public class LayerToggleHandler {
@@ -17,7 +17,7 @@ public class LayerToggleHandler {
 	private LayerToggleHandler() {}
 
 	@SubscribeEvent
-	public static void onRenderGuiOverlayPre(RenderGuiLayerEvent.Pre event) {
+	public static void onRenderGuiOverlayPre(RenderHudLayerEvent.Pre event) {
 		if (isDisabled(event.getName()))
 			event.setCanceled(true);
 	}

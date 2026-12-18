@@ -15,7 +15,7 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
-import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
+import net.neoforged.neoforge.client.gui.VanillaHudLayers;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
 public record SetCameraView(int id) implements CustomPacketPayload {
@@ -44,10 +44,10 @@ public record SetCameraView(int id) implements CustomPacketPayload {
 				CameraController.previousCameraType = mc.options.getCameraType();
 				mc.options.setCameraType(CameraType.FIRST_PERSON);
 				mc.gui.hud.setOverlayMessage(Utils.localize("mount.onboard", mc.options.keyShift.getTranslatedKeyMessage()), false);
-				LayerToggleHandler.disable(VanillaGuiLayers.CONTEXTUAL_INFO_BAR);
-				LayerToggleHandler.disable(VanillaGuiLayers.CONTEXTUAL_INFO_BAR_BACKGROUND);
-				LayerToggleHandler.disable(VanillaGuiLayers.EFFECTS);
-				LayerToggleHandler.disable(VanillaGuiLayers.EXPERIENCE_LEVEL);
+				LayerToggleHandler.disable(VanillaHudLayers.CONTEXTUAL_INFO_BAR);
+				LayerToggleHandler.disable(VanillaHudLayers.CONTEXTUAL_INFO_BAR_BACKGROUND);
+				LayerToggleHandler.disable(VanillaHudLayers.EFFECTS);
+				LayerToggleHandler.disable(VanillaHudLayers.EXPERIENCE_LEVEL);
 				LayerToggleHandler.enable(ClientHandler.CAMERA_LAYER);
 				SCClientEventHandler.resetCameraInfoMessageTime();
 			}

@@ -123,7 +123,7 @@ import net.neoforged.neoforge.client.event.ModelEvent;
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 import net.neoforged.neoforge.client.event.RegisterFeatureRenderersEvent;
 import net.neoforged.neoforge.client.event.RegisterFluidModelsEvent;
-import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
+import net.neoforged.neoforge.client.event.RegisterHudLayersEvent;
 import net.neoforged.neoforge.client.event.RegisterPictureInPictureRenderersEvent;
 import net.neoforged.neoforge.client.event.RegisterRenderPipelinesEvent;
 import net.neoforged.neoforge.client.extensions.common.IClientBlockExtensions;
@@ -253,7 +253,7 @@ public class ClientHandler {
 	}
 
 	@SubscribeEvent
-	public static void registerGuiLayers(RegisterGuiLayersEvent event) {
+	public static void registerGuiLayers(RegisterHudLayersEvent event) {
 		event.registerAboveAll(CAMERA_LAYER, SCClientEventHandler::cameraOverlay);
 		LayerToggleHandler.disable(CAMERA_LAYER);
 	}

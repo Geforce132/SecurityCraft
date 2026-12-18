@@ -35,7 +35,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.ScreenshotEvent;
-import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
+import net.neoforged.neoforge.client.gui.VanillaHudLayers;
 import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 
 @EventBusSubscriber(modid = SecurityCraft.MODID, value = Dist.CLIENT)
@@ -107,10 +107,10 @@ public class CameraController {
 		if (resetOverlaysAfterDismount) {
 			resetOverlaysAfterDismount = false;
 			LayerToggleHandler.disable(ClientHandler.CAMERA_LAYER);
-			LayerToggleHandler.enable(VanillaGuiLayers.CONTEXTUAL_INFO_BAR);
-			LayerToggleHandler.enable(VanillaGuiLayers.CONTEXTUAL_INFO_BAR_BACKGROUND);
-			LayerToggleHandler.enable(VanillaGuiLayers.EFFECTS);
-			LayerToggleHandler.enable(VanillaGuiLayers.EXPERIENCE_LEVEL);
+			LayerToggleHandler.enable(VanillaHudLayers.CONTEXTUAL_INFO_BAR);
+			LayerToggleHandler.enable(VanillaHudLayers.CONTEXTUAL_INFO_BAR_BACKGROUND);
+			LayerToggleHandler.enable(VanillaHudLayers.EFFECTS);
+			LayerToggleHandler.enable(VanillaHudLayers.EXPERIENCE_LEVEL);
 		}
 	}
 
