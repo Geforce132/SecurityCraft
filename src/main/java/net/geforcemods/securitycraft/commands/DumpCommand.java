@@ -4,16 +4,18 @@ import java.lang.reflect.Field;
 import java.util.Locale;
 import java.util.Map;
 
-import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.ArgumentBuilder;
 import com.mojang.brigadier.exceptions.DynamicCommandExceptionType;
+import com.mojang.brigadier.suggestion.SuggestionProvider;
 
 import it.unimi.dsi.fastutil.objects.Object2ObjectArrayMap;
 import net.geforcemods.securitycraft.SCContent;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.arguments.StringArgument;
 import net.minecraft.commands.suggestions.SuggestionContext;
+import net.minecraft.commands.suggestions.SuggestionProviders;
 import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.HoverEvent;
@@ -42,16 +44,17 @@ public class DumpCommand {
 
 		return map;
 	});
+	private static final SuggestionProvider<CommandSourceStack> SUGGEST_REGISTRIES = SuggestionProviders.serverOnly((_, _, builder) -> SuggestionContext.suggest(REGISTRIES.keySet(), builder));
 
 	private DumpCommand() {}
 
 	public static ArgumentBuilder<CommandSourceStack, ?> register() {
 		//@formatter:off
 		return Commands.literal("dump")
-				.then(Commands.argument("registry", StringArgumentType.word())
-						.suggests((ctx, builder) -> SuggestionContext.suggest(REGISTRIES.keySet(), builder))
+				.then(Commands.argument("registry", StringArgument.word())
+						.suggests(SUGGEST_REGISTRIES)
 						.executes(ctx -> { //@formatter:on
-							String registry = ctx.getArgument("registry", String.class);
+							String registry = StringArgument.getString(ctx, "registry");
 
 							if (!REGISTRIES.containsKey(registry))
 								throw ERROR_REGISTRY_NOT_FOUND.create(registry);

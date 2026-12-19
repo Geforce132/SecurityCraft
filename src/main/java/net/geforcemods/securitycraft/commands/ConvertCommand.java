@@ -7,6 +7,7 @@ import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.exceptions.DynamicCommandExceptionType;
 import com.mojang.brigadier.exceptions.SimpleCommandExceptionType;
+import com.mojang.brigadier.suggestion.SuggestionProvider;
 
 import net.geforcemods.securitycraft.api.IPasscodeConvertible;
 import net.geforcemods.securitycraft.api.IReinforcedBlock;
@@ -18,6 +19,7 @@ import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.StringArgument;
 import net.minecraft.commands.arguments.coordinates.BlockPosArgument;
 import net.minecraft.commands.suggestions.SuggestionContext;
+import net.minecraft.commands.suggestions.SuggestionProviders;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.commands.FillCommand;
@@ -34,6 +36,7 @@ public class ConvertCommand {
 	private static final DynamicCommandExceptionType ERROR_INVALID_MODE = new DynamicCommandExceptionType(mode -> Component.translatableWithFallback("commands.securitycraft.convert.invalid_mode", "Invalid conversion mode: '%s'", mode));
 	private static final SimpleCommandExceptionType ERROR_SET_FAILED = new SimpleCommandExceptionType(Component.translatableWithFallback("commands.securitycraft.convert.set.failed", "There is no convertible block at the given position"));
 	private static final SimpleCommandExceptionType ERROR_FILL_FAILED = new SimpleCommandExceptionType(Component.translatableWithFallback("commands.securitycraft.convert.fill.failed", "There are no convertible blocks in the given area"));
+	private static final SuggestionProvider<CommandSourceStack> SUGGEST_CONVERSION_MODES = SuggestionProviders.serverOnly((_, _, builder) -> SuggestionContext.suggest(Arrays.stream(ConversionMode.values()).map(ConversionMode::getSerializedName).toList(), builder));
 
 	private ConvertCommand() {}
 
@@ -42,7 +45,7 @@ public class ConvertCommand {
 		return Commands.literal("convert")
                 .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
                 .then(Commands.argument("mode", StringArgument.word())
-						.suggests((_, builder) -> SuggestionContext.suggest(Arrays.stream(ConversionMode.values()).map(ConversionMode::getSerializedName).toList(), builder))
+						.suggests(SUGGEST_CONVERSION_MODES)
                 		.then(Commands.literal("set")
                 				.then(Commands.argument("pos", BlockPosArgument.blockPos())
                 						.executes(ctx -> set(ctx.getSource(), StringArgument.getString(ctx, "mode"), BlockPosArgument.getLoadedBlockPos(ctx, "pos")))))
