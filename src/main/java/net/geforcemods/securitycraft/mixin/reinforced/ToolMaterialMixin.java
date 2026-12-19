@@ -20,7 +20,7 @@ import net.minecraft.world.item.component.Tool;
 @Mixin(ToolMaterial.class)
 public class ToolMaterialMixin {
 	@SuppressWarnings({"rawtypes", "unchecked"})
-	@WrapOperation(method = "applySwordProperties", at = @At(value = "INVOKE", target = "Ljava/util/List;of(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Ljava/util/List;"))
+	@WrapOperation(method = "lambda$applySwordProperties$0", at = @At(value = "INVOKE", target = "Ljava/util/List;of(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Ljava/util/List;"))
 	private static List securitycraft$addReinforcedCobwebToSwordProperties(Object minesAndDropsCobweb, Object overrideSwordInstantlyMinesSpeed, Object overrideSwordEfficientSpeed, Operation<List> original) {
 		List list = new ArrayList();
 

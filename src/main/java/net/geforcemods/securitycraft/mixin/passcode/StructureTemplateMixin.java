@@ -16,8 +16,8 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemp
  */
 @Mixin(StructureTemplate.class)
 public class StructureTemplateMixin {
-	@ModifyVariable(method = "fillFromWorld", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/entity/BlockEntity;saveWithId(Lnet/minecraft/world/level/storage/ValueOutput;)V"))
-	private BlockEntity securitycraft$markBlockEntityForSaltSaving(BlockEntity original) {
+	@ModifyVariable(method = "lambda$fillFromWorld$1", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/entity/BlockEntity;saveWithId(Lnet/minecraft/world/level/storage/ValueOutput;)V"))
+	private static BlockEntity securitycraft$markBlockEntityForSaltSaving(BlockEntity original) {
 		if (original instanceof IPasscodeProtected passcodeProtected)
 			passcodeProtected.setSaveSalt(true);
 
