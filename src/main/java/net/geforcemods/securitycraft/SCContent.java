@@ -3050,7 +3050,7 @@ public class SCContent {
 				.applyExtendedWaterProperties()
 				//These two need to be called after the extended properties to override any settings
 				.dripstoneTransferProbability(0.0F)
-				.descriptionId("block.securitycraft.bogus_water");
+				.descriptionId("block.securitycraft.fake_water");
 		//@formatter:on
 	}
 
@@ -3068,7 +3068,7 @@ public class SCContent {
 				.applyExtendedLavaProperties()
 				//These two need to be called after the extended properties to override any settings
 				.dripstoneTransferProbability(0.0F)
-				.descriptionId("block.securitycraft.bogus_lava");
+				.descriptionId("block.securitycraft.fake_lava");
 		//@formatter:on
 	}
 
