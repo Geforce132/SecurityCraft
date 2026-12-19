@@ -15,11 +15,10 @@ public class FluidTagGenerator extends FluidTagsProvider {
 	}
 
 	@Override
-	@SuppressWarnings("unchecked")
 	protected void addTags(HolderLookup.Provider provider) {
 		//vanilla tags
-		tag(FluidTags.LAVA).add(SCContent.FAKE_LAVA.key(), SCContent.FLOWING_FAKE_LAVA.key());
-		tag(FluidTags.WATER).add(SCContent.FAKE_WATER.key(), SCContent.FLOWING_FAKE_WATER.key());
+		tag(FluidTags.LAVA).add(SCContent.FAKE_LAVA.key());
+		tag(FluidTags.WATER).add(SCContent.FAKE_WATER.key());
 
 		//neoforge tags
 		tag(Tags.Fluids.LAVA).add(SCContent.FAKE_LAVA.key());

@@ -41,13 +41,9 @@ public class F3Spoofer {
 
 		if (FMLEnvironment.isProduction()) {
 			if (originalFluid == SCContent.FAKE_WATER.get())
-				return Fluids.WATER.defaultFluidState().setValue(FlowingFluid.FALLING, originalState.getValue(FlowingFluid.FALLING));
-			else if (originalFluid == SCContent.FLOWING_FAKE_WATER.get())
-				return Fluids.FLOWING_WATER.defaultFluidState().setValue(FlowingFluid.FALLING, originalState.getValue(FlowingFluid.FALLING)).setValue(FlowingFluid.LEVEL, originalState.getValue(FlowingFluid.LEVEL));
+				return Fluids.WATER.defaultFluidState().setValue(FlowingFluid.SOURCE, originalState.getValue(FlowingFluid.SOURCE)).setValue(FlowingFluid.LEVEL, originalState.getValue(FlowingFluid.LEVEL));
 			else if (originalFluid == SCContent.FAKE_LAVA.get())
-				return Fluids.LAVA.defaultFluidState().setValue(FlowingFluid.FALLING, originalState.getValue(FlowingFluid.FALLING));
-			else if (originalFluid == SCContent.FLOWING_FAKE_LAVA.get())
-				return Fluids.FLOWING_LAVA.defaultFluidState().setValue(FlowingFluid.FALLING, originalState.getValue(FlowingFluid.FALLING)).setValue(FlowingFluid.LEVEL, originalState.getValue(FlowingFluid.LEVEL));
+				return Fluids.LAVA.defaultFluidState().setValue(FlowingFluid.SOURCE, originalState.getValue(FlowingFluid.SOURCE)).setValue(FlowingFluid.LEVEL, originalState.getValue(FlowingFluid.LEVEL));
 		}
 
 		return originalState;

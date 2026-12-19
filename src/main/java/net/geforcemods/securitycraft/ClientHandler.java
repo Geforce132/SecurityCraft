@@ -246,10 +246,8 @@ public class ClientHandler {
 
 	@SubscribeEvent
 	public static void onRegisterFluidModels(RegisterFluidModelsEvent event) {
-		event.register(FluidStateModelSet.WATER_MODEL, SCContent.FAKE_WATER.get());
-		event.register(FluidStateModelSet.WATER_MODEL, SCContent.FLOWING_FAKE_WATER.get());
-		event.register(FluidStateModelSet.LAVA_MODEL, SCContent.FAKE_LAVA.get());
-		event.register(FluidStateModelSet.LAVA_MODEL, SCContent.FLOWING_FAKE_LAVA.get());
+		event.register(SCContent.FAKE_WATER, FluidStateModelSet.WATER_MODEL);
+		event.register(SCContent.FAKE_LAVA, FluidStateModelSet.LAVA_MODEL);
 	}
 
 	@SubscribeEvent

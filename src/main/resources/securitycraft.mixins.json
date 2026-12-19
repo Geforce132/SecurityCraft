@@ -26,6 +26,7 @@
 		"camera.ServerPlayerMixin",
 		"camera.TrackedEntityMixin",
 		"datafix.BoatSplitFixMixin",
+		"datafix.DataFixersMixin",
 		"datafix.DimensionStorageFileFixMixin",
 		"datafix.GameRuleRegistryFixMixin",
 		"datafix.ItemStackComponentizationFixMixin",

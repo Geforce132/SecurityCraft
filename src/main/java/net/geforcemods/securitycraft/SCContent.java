@@ -216,8 +216,7 @@ import net.geforcemods.securitycraft.entity.camera.SecurityCamera;
 import net.geforcemods.securitycraft.entity.sentry.Bullet;
 import net.geforcemods.securitycraft.entity.sentry.Sentry;
 import net.geforcemods.securitycraft.fluids.FakeLavaFluid;
-import net.geforcemods.securitycraft.fluids.FakeWaterFluid.Flowing;
-import net.geforcemods.securitycraft.fluids.FakeWaterFluid.Source;
+import net.geforcemods.securitycraft.fluids.FakeWaterFluid;
 import net.geforcemods.securitycraft.inventory.BlockChangeDetectorMenu;
 import net.geforcemods.securitycraft.inventory.BlockPocketManagerMenu;
 import net.geforcemods.securitycraft.inventory.BlockReinforcerMenu;
@@ -295,6 +294,7 @@ import net.minecraft.core.dispenser.DispenseBehavior;
 import net.minecraft.core.dispenser.DispenseBehaviorIds;
 import net.minecraft.core.dispenser.DropItemDispenseBehavior;
 import net.minecraft.core.particles.ParticleType;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.codec.ByteBufCodecs;
@@ -302,6 +302,7 @@ import net.minecraft.network.syncher.EntityDataSerializer;
 import net.minecraft.references.BlockItemId;
 import net.minecraft.references.BlockItemIds;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Unit;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EntityType.Builder;
@@ -346,12 +347,11 @@ import net.minecraft.world.level.gamerules.GameRuleCategory;
 import net.minecraft.world.level.gamerules.GameRuleType;
 import net.minecraft.world.level.gamerules.GameRuleTypeVisitor;
 import net.minecraft.world.level.material.Fluid;
+import net.minecraft.world.level.material.FogType;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
-import net.neoforged.neoforge.common.NeoForgeMod;
 import net.neoforged.neoforge.common.extensions.IMenuTypeExtension;
-import net.neoforged.neoforge.fluids.BaseFlowingFluid;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
@@ -427,10 +427,8 @@ public class SCContent {
 	public static final DeferredHolder<ParticleType<?>, ParticleType<InterfaceHighlightParticleOptions>> INTERFACE_HIGHLIGHT = PARTICLE_TYPES.register("interface_highlight", () -> new InterfaceHighlightParticleType(false));
 
 	//fluids
-	public static final DeferredHolder<Fluid, Flowing> FLOWING_FAKE_WATER = FLUIDS.register("flowing_fake_water", () -> new Flowing(fakeWaterProperties()));
-	public static final DeferredHolder<Fluid, Source> FAKE_WATER = FLUIDS.register("fake_water", () -> new Source(fakeWaterProperties()));
-	public static final DeferredHolder<Fluid, FakeLavaFluid.Flowing> FLOWING_FAKE_LAVA = FLUIDS.register("flowing_fake_lava", () -> new FakeLavaFluid.Flowing(fakeLavaProperties()));
-	public static final DeferredHolder<Fluid, FakeLavaFluid.Source> FAKE_LAVA = FLUIDS.register("fake_lava", () -> new FakeLavaFluid.Source(fakeLavaProperties()));
+	public static final DeferredHolder<Fluid, FakeWaterFluid> FAKE_WATER = FLUIDS.register("fake_water", () -> new FakeWaterFluid(fakeWaterProperties()));
+	public static final DeferredHolder<Fluid, FakeLavaFluid> FAKE_LAVA = FLUIDS.register("fake_lava", () -> new FakeLavaFluid(fakeLavaProperties()));
 
 	//blocks
 	@HasManualPage
@@ -3037,12 +3035,41 @@ public class SCContent {
 		return false;
 	}
 
-	private static BaseFlowingFluid.Properties fakeWaterProperties() {
-		return new BaseFlowingFluid.Properties(() -> NeoForgeMod.WATER_TYPE.value(), FAKE_WATER, FLOWING_FAKE_WATER).block(FAKE_WATER_BLOCK).bucket(FAKE_WATER_BUCKET);
+	private static Fluid.Properties fakeWaterProperties() {
+		//@formatter:off
+		return Fluid.Properties.of()
+				.bucketItem(FAKE_WATER_BUCKET.key())
+				.soundEvent(SoundEvents.BUCKET_FILL)
+				.dripParticle(ParticleTypes.DRIPPING_WATER)
+				.explosionResistance(100.0F)
+				.drag(0.8F)
+				.fogType(FogType.WATER)
+				.useCameraPositionForFogDetection()
+				.fallDistanceMultiplier(0.0F)
+				.pathfindable()
+				.applyExtendedWaterProperties()
+				//These two need to be called after the extended properties to override any settings
+				.dripstoneTransferProbability(0.0F)
+				.descriptionId("block.securitycraft.bogus_water");
+		//@formatter:on
 	}
 
-	private static BaseFlowingFluid.Properties fakeLavaProperties() {
-		return new BaseFlowingFluid.Properties(() -> NeoForgeMod.LAVA_TYPE.value(), FAKE_LAVA, FLOWING_FAKE_LAVA).block(FAKE_LAVA_BLOCK).bucket(FAKE_LAVA_BUCKET);
+	private static Fluid.Properties fakeLavaProperties() {
+		//@formatter:off
+		return Fluid.Properties.of()
+				.bucketItem(FAKE_LAVA_BUCKET.key())
+				.soundEvent(SoundEvents.BUCKET_FILL_LAVA)
+				.dripParticle(ParticleTypes.DRIPPING_LAVA)
+				.explosionResistance(100.0F)
+				.randomTicking()
+				.drag(0.5F)
+				.fogType(FogType.LAVA)
+				.fallDistanceMultiplier(0.5F)
+				.applyExtendedLavaProperties()
+				//These two need to be called after the extended properties to override any settings
+				.dripstoneTransferProbability(0.0F)
+				.descriptionId("block.securitycraft.bogus_lava");
+		//@formatter:on
 	}
 
 	private static DeferredBlock<BaseReinforcedBlock> reinforcedBlock(String name, Block vanillaBlock) {
