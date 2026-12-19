@@ -1,0 +1,8 @@
+[
+	{
+		"type": "securitycraft:reinforce_item"
+	},
+	{
+		"type": "minecraft:drop_item"
+	}
+]

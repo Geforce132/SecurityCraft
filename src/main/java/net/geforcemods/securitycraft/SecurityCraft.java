@@ -92,6 +92,7 @@ public class SecurityCraft {
 		SCContent.COMMAND_ARGUMENT_TYPES.register(modEventBus);
 		SCContent.DATA_COMPONENTS.register(modEventBus);
 		SCContent.DATA_SERIALIZERS.register(modEventBus);
+		SCContent.DISPENSE_BEHAVIOR_TYPES.register(modEventBus);
 		SCContent.ENTITY_TYPES.register(modEventBus);
 		SCContent.FLUIDS.register(modEventBus);
 		SCContent.GAME_RULES.register(modEventBus);
