@@ -1,6 +1,5 @@
 {
   "values": [
-    "securitycraft:fake_lava",
-    "securitycraft:flowing_fake_lava"
+    "securitycraft:fake_lava"
   ]
 }

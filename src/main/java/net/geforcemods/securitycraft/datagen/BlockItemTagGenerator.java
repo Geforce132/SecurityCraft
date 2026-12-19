@@ -2,11 +2,16 @@ package net.geforcemods.securitycraft.datagen;
 
 import java.util.Arrays;
 import java.util.Collection;
+import java.util.List;
 import java.util.function.Function;
 import java.util.stream.Stream;
 
 import net.geforcemods.securitycraft.SCContent;
 import net.geforcemods.securitycraft.SCTags;
+import net.geforcemods.securitycraft.SCTags.BlockItems;
+import net.geforcemods.securitycraft.blocks.reinforced.ReinforcedSlabBlock;
+import net.geforcemods.securitycraft.blocks.reinforced.ReinforcedStairsBlock;
+import net.geforcemods.securitycraft.blocks.reinforced.ReinforcedWallBlock;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.tags.BlockItemTagsProvider;
 import net.minecraft.references.BlockItemId;
@@ -14,7 +19,9 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.BlockItemTagId;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Group;
+import net.minecraft.world.level.block.WeatheringCopperCollection;
 import net.neoforged.neoforge.registries.DeferredBlock;
+import net.neoforged.neoforge.registries.DeferredHolder;
 
 @SuppressWarnings("unchecked")
 public class BlockItemTagGenerator extends BlockItemTagsProvider {
@@ -24,6 +31,37 @@ public class BlockItemTagGenerator extends BlockItemTagsProvider {
 
 	@Override
 	protected void run() {
+		//@formatter:off
+		List<ResourceKey<Block>> woodenSlabs = Arrays.asList(
+				SCContent.REINFORCED_OAK_SLAB.key(),
+				SCContent.REINFORCED_SPRUCE_SLAB.key(),
+				SCContent.REINFORCED_BIRCH_SLAB.key(),
+				SCContent.REINFORCED_JUNGLE_SLAB.key(),
+				SCContent.REINFORCED_ACACIA_SLAB.key(),
+				SCContent.REINFORCED_DARK_OAK_SLAB.key(),
+				SCContent.REINFORCED_MANGROVE_SLAB.key(),
+				SCContent.REINFORCED_CHERRY_SLAB.key(),
+				SCContent.REINFORCED_PALE_OAK_SLAB.key(),
+				SCContent.REINFORCED_BAMBOO_SLAB.key(),
+				SCContent.REINFORCED_BAMBOO_MOSAIC_SLAB.key(),
+				SCContent.REINFORCED_CRIMSON_SLAB.key(),
+				SCContent.REINFORCED_WARPED_SLAB.key());
+		List<ResourceKey<Block>> woodenStairs = Arrays.asList(
+				SCContent.REINFORCED_OAK_STAIRS.key(),
+				SCContent.REINFORCED_SPRUCE_STAIRS.key(),
+				SCContent.REINFORCED_BIRCH_STAIRS.key(),
+				SCContent.REINFORCED_JUNGLE_STAIRS.key(),
+				SCContent.REINFORCED_ACACIA_STAIRS.key(),
+				SCContent.REINFORCED_DARK_OAK_STAIRS.key(),
+				SCContent.REINFORCED_MANGROVE_STAIRS.key(),
+				SCContent.REINFORCED_CHERRY_STAIRS.key(),
+				SCContent.REINFORCED_PALE_OAK_STAIRS.key(),
+				SCContent.REINFORCED_BAMBOO_STAIRS.key(),
+				SCContent.REINFORCED_BAMBOO_MOSAIC_STAIRS.key(),
+				SCContent.REINFORCED_CRIMSON_STAIRS.key(),
+				SCContent.REINFORCED_WARPED_STAIRS.key());
+		//@formatter:on
+
 		blockItemTag(SCTags.BlockItems.REINFORCED_ACACIA_LOGS).add(
 				SCContent.REINFORCED_ACACIA_LOG.key(),
 				SCContent.REINFORCED_ACACIA_WOOD.key(),
@@ -32,6 +70,9 @@ public class BlockItemTagGenerator extends BlockItemTagsProvider {
 		blockItemTag(SCTags.BlockItems.REINFORCED_BAMBOO_BLOCKS).add(
 				SCContent.REINFORCED_BAMBOO_BLOCK.key(),
 				SCContent.REINFORCED_STRIPPED_BAMBOO_BLOCK.key());
+		blockItemTag(SCTags.BlockItems.REINFORCED_BARS)
+				.add(SCContent.REINFORCED_IRON_BARS.key())
+				.addAll(SCContent.REINFORCED_COPPER_BARS);
 		blockItemTag(SCTags.BlockItems.REINFORCED_BIRCH_LOGS).add(
 				SCContent.REINFORCED_BIRCH_LOG.key(),
 				SCContent.REINFORCED_BIRCH_WOOD.key(),
@@ -228,10 +269,27 @@ public class BlockItemTagGenerator extends BlockItemTagsProvider {
 				SCContent.REINFORCED_BAMBOO_SHELF.key(),
 				SCContent.REINFORCED_CRIMSON_SHELF.key(),
 				SCContent.REINFORCED_WARPED_SHELF.key());
-		blockItemTag(SCTags.BlockItems.REINFORCED_WOODEN_SLABS).add(BlockTagGenerator.WOODEN_SLABS.toArray(new ResourceKey[0]));
-		blockItemTag(SCTags.BlockItems.REINFORCED_WOODEN_STAIRS).add(BlockTagGenerator.WOODEN_STAIRS.toArray(new ResourceKey[0]));
+		blockItemTag(SCTags.BlockItems.REINFORCED_WOODEN_SLABS).add(woodenSlabs.toArray(new ResourceKey[0]));
+		blockItemTag(SCTags.BlockItems.REINFORCED_WOODEN_STAIRS).add(woodenStairs.toArray(new ResourceKey[0]));
 		blockItemTag(SCTags.BlockItems.REINFORCED_WOOL).addAll(SCContent.REINFORCED_WOOL);
 		blockItemTag(SCTags.BlockItems.REINFORCED_WOOL_CARPETS).addAll(SCContent.REINFORCED_CARPET);
+
+		AutomaticBlockItemAppender reinforcedSlabs = blockItemTag(BlockItems.REINFORCED_SLABS);
+		AutomaticBlockItemAppender reinforcedStairs = blockItemTag(BlockItems.REINFORCED_STAIRS);
+		AutomaticBlockItemAppender reinforcedWalls = blockItemTag(BlockItems.REINFORCED_WALLS);
+
+		for (DeferredHolder<Block, ? extends Block> ro : SCContent.BLOCKS.getEntries()) {
+			Block block = ro.get();
+			ResourceKey<Block> key = ro.key();
+
+			switch (block) {
+				case ReinforcedSlabBlock _ when !woodenSlabs.contains(key) -> reinforcedSlabs.add(key);
+				case ReinforcedStairsBlock _ when !woodenStairs.contains(key) -> reinforcedStairs.add(key);
+				case ReinforcedWallBlock _ -> reinforcedWalls.add(key);
+				default -> {
+				}
+			}
+		}
 	}
 
 	public AutomaticBlockItemAppender blockItemTag(BlockItemTagId tag) {
@@ -267,6 +325,11 @@ public class BlockItemTagGenerator extends BlockItemTagsProvider {
 
 		public AutomaticBlockItemAppender addAll(Group<? extends DeferredBlock<? extends Block>> group) {
 			addAll(BlockTagGenerator.keysFromCollection(group));
+			return this;
+		}
+
+		public AutomaticBlockItemAppender addAll(WeatheringCopperCollection.ByState<? extends DeferredBlock<? extends Block>> collection) {
+			addAll(BlockTagGenerator.keysFromCollection(collection));
 			return this;
 		}
 

@@ -18,7 +18,7 @@ public class SCTags {
 		public static final TagKey<Block> ALL_SECRET_SIGNS = tag("all_secret_signs");
 		public static final TagKey<Block> REINFORCED_ACACIA_LOGS = BlockItems.REINFORCED_ACACIA_LOGS.block();
 		public static final TagKey<Block> REINFORCED_BAMBOO_BLOCKS = BlockItems.REINFORCED_BAMBOO_BLOCKS.block();
-		public static final TagKey<Block> REINFORCED_BARS = tag("reinforced/bars");
+		public static final TagKey<Block> REINFORCED_BARS = BlockItems.REINFORCED_BARS.block();
 		public static final TagKey<Block> REINFORCED_BIRCH_LOGS = BlockItems.REINFORCED_BIRCH_LOGS.block();
 		public static final TagKey<Block> REINFORCED_BUTTONS = BlockItems.REINFORCED_BUTTONS.block();
 		public static final TagKey<Block> REINFORCED_CAULDRONS = tag("reinforced/cauldrons");
@@ -54,7 +54,7 @@ public class SCTags {
 		public static final TagKey<Block> REINFORCED_STONE_BRICKS = BlockItems.REINFORCED_STONE_BRICKS.block();
 		public static final TagKey<Block> REINFORCED_STONE_PRESSURE_PLATES = BlockItems.REINFORCED_STONE_PRESSURE_PLATES.block();
 		public static final TagKey<Block> REINFORCED_TERRACOTTA = BlockItems.REINFORCED_TERRACOTTA.block();
-		public static final TagKey<Block> REINFORCED_WALLS = tag("reinforced/walls");
+		public static final TagKey<Block> REINFORCED_WALLS = BlockItems.REINFORCED_WALLS.block();
 		public static final TagKey<Block> REINFORCED_WARPED_STEMS = BlockItems.REINFORCED_WARPED_STEMS.block();
 		public static final TagKey<Block> REINFORCED_WOODEN_BUTTONS = BlockItems.REINFORCED_WOODEN_BUTTONS.block();
 		public static final TagKey<Block> REINFORCED_WOODEN_FENCES = BlockItems.REINFORCED_WOODEN_FENCES.block();
@@ -97,7 +97,7 @@ public class SCTags {
 		public static final TagKey<Item> MODULES = tag("modules");
 		public static final TagKey<Item> REINFORCED_ACACIA_LOGS = BlockItems.REINFORCED_ACACIA_LOGS.item();
 		public static final TagKey<Item> REINFORCED_BAMBOO_BLOCKS = BlockItems.REINFORCED_BAMBOO_BLOCKS.item();
-		public static final TagKey<Item> REINFORCED_BARS = tag("reinforced/bars");
+		public static final TagKey<Item> REINFORCED_BARS = BlockItems.REINFORCED_BARS.item();
 		public static final TagKey<Item> REINFORCED_BIRCH_LOGS = BlockItems.REINFORCED_BIRCH_LOGS.item();
 		public static final TagKey<Item> REINFORCED_BUTTONS = BlockItems.REINFORCED_BUTTONS.item();
 		public static final TagKey<Item> REINFORCED_CHERRY_LOGS = BlockItems.REINFORCED_CHERRY_LOGS.item();
@@ -154,6 +154,7 @@ public class SCTags {
 	public static class BlockItems {
 		public static final BlockItemTagId REINFORCED_ACACIA_LOGS = tag("reinforced/acacia_logs");
 		public static final BlockItemTagId REINFORCED_BAMBOO_BLOCKS = tag("reinforced/bamboo_blocks");
+		public static final BlockItemTagId REINFORCED_BARS = tag("reinforced/bars");
 		public static final BlockItemTagId REINFORCED_BIRCH_LOGS = tag("reinforced/birch_logs");
 		public static final BlockItemTagId REINFORCED_BUTTONS = tag("reinforced/buttons");
 		public static final BlockItemTagId REINFORCED_CHERRY_LOGS = tag("reinforced/cherry_logs");
@@ -186,6 +187,7 @@ public class SCTags {
 		public static final BlockItemTagId REINFORCED_STONE_BRICKS = tag("reinforced/stone_bricks");
 		public static final BlockItemTagId REINFORCED_STONE_PRESSURE_PLATES = tag("reinforced/stone_pressure_plates");
 		public static final BlockItemTagId REINFORCED_TERRACOTTA = tag("reinforced/terracotta");
+		public static final BlockItemTagId REINFORCED_WALLS = tag("reinforced/walls");
 		public static final BlockItemTagId REINFORCED_WARPED_STEMS = tag("reinforced/warped_stems");
 		public static final BlockItemTagId REINFORCED_WOODEN_BUTTONS = tag("reinforced/wooden_buttons");
 		public static final BlockItemTagId REINFORCED_WOODEN_FENCES = tag("reinforced/wooden_fences");

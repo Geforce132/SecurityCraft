@@ -1,7 +1,5 @@
 package net.geforcemods.securitycraft.datagen;
 
-import java.util.Arrays;
-import java.util.List;
 import java.util.concurrent.CompletableFuture;
 import java.util.stream.Stream;
 
@@ -10,9 +8,6 @@ import com.google.common.collect.ImmutableList.Builder;
 
 import net.geforcemods.securitycraft.SCContent;
 import net.geforcemods.securitycraft.SCTags;
-import net.geforcemods.securitycraft.blocks.reinforced.ReinforcedSlabBlock;
-import net.geforcemods.securitycraft.blocks.reinforced.ReinforcedStairsBlock;
-import net.geforcemods.securitycraft.blocks.reinforced.ReinforcedWallBlock;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.BlockItemTagsProvider;
@@ -29,37 +24,6 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 
 @SuppressWarnings("unchecked")
 public class BlockTagGenerator extends BlockTagsProvider {
-	//@formatter:off
-	public static final List<ResourceKey<Block>> WOODEN_SLABS = Arrays.asList(
-			SCContent.REINFORCED_OAK_SLAB.key(),
-			SCContent.REINFORCED_SPRUCE_SLAB.key(),
-			SCContent.REINFORCED_BIRCH_SLAB.key(),
-			SCContent.REINFORCED_JUNGLE_SLAB.key(),
-			SCContent.REINFORCED_ACACIA_SLAB.key(),
-			SCContent.REINFORCED_DARK_OAK_SLAB.key(),
-			SCContent.REINFORCED_MANGROVE_SLAB.key(),
-			SCContent.REINFORCED_CHERRY_SLAB.key(),
-			SCContent.REINFORCED_PALE_OAK_SLAB.key(),
-			SCContent.REINFORCED_BAMBOO_SLAB.key(),
-			SCContent.REINFORCED_BAMBOO_MOSAIC_SLAB.key(),
-			SCContent.REINFORCED_CRIMSON_SLAB.key(),
-			SCContent.REINFORCED_WARPED_SLAB.key());
-	public static final List<ResourceKey<Block>> WOODEN_STAIRS = Arrays.asList(
-			SCContent.REINFORCED_OAK_STAIRS.key(),
-			SCContent.REINFORCED_SPRUCE_STAIRS.key(),
-			SCContent.REINFORCED_BIRCH_STAIRS.key(),
-			SCContent.REINFORCED_JUNGLE_STAIRS.key(),
-			SCContent.REINFORCED_ACACIA_STAIRS.key(),
-			SCContent.REINFORCED_DARK_OAK_STAIRS.key(),
-			SCContent.REINFORCED_MANGROVE_STAIRS.key(),
-			SCContent.REINFORCED_CHERRY_STAIRS.key(),
-			SCContent.REINFORCED_PALE_OAK_STAIRS.key(),
-			SCContent.REINFORCED_BAMBOO_STAIRS.key(),
-			SCContent.REINFORCED_BAMBOO_MOSAIC_STAIRS.key(),
-			SCContent.REINFORCED_CRIMSON_STAIRS.key(),
-			SCContent.REINFORCED_WARPED_STAIRS.key());
-	//@formatter:on
-
 	public BlockTagGenerator(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
 		super(output, lookupProvider);
 	}
@@ -77,9 +41,6 @@ public class BlockTagGenerator extends BlockTagsProvider {
 				SCContent.REINFORCED_POWDER_SNOW_CAULDRON.key(),
 				SCContent.REINFORCED_WATER_CAULDRON.key());
 		tag(SCTags.Blocks.REINFORCED_CHAINS).add(SCContent.REINFORCED_IRON_CHAIN.key()).addAll(keysFromCollection(SCContent.REINFORCED_COPPER_CHAIN));
-		tag(SCTags.Blocks.REINFORCED_BARS)
-				.add(SCContent.REINFORCED_IRON_BARS.key())
-				.addAll(keysFromCollection(SCContent.REINFORCED_COPPER_BARS));
 		tag(SCTags.Blocks.SECRET_HANGING_SIGNS).addTag(SCTags.Blocks.SECRET_CEILING_HANGING_SIGNS).addTag(SCTags.Blocks.SECRET_WALL_HANGING_SIGNS);
 		tag(SCTags.Blocks.SECRET_SIGNS).addTag(SCTags.Blocks.SECRET_STANDING_SIGNS).addTag(SCTags.Blocks.SECRET_WALL_SIGNS);
 		tag(SCTags.Blocks.SECRET_CEILING_HANGING_SIGNS).add(
@@ -358,15 +319,6 @@ public class BlockTagGenerator extends BlockTagsProvider {
 				dragonImmune.add(key);
 				witherImmune.add(key);
 				noRelocation.add(key);
-			}
-
-			switch (block) {
-				case ReinforcedSlabBlock _ when !WOODEN_SLABS.contains(key) -> tag(SCTags.Blocks.REINFORCED_SLABS).add(key);
-				case ReinforcedStairsBlock _ when !WOODEN_STAIRS.contains(key) ->
-						tag(SCTags.Blocks.REINFORCED_STAIRS).add(key);
-				case ReinforcedWallBlock _ -> tag(SCTags.Blocks.REINFORCED_WALLS).add(key);
-				default -> {
-				}
 			}
 		}
 	}
@@ -1040,7 +992,7 @@ public class BlockTagGenerator extends BlockTagsProvider {
 		return group.asList().stream().map(DeferredHolder::key);
 	}
 
-	private static Stream<ResourceKey<Block>> keysFromCollection(WeatheringCopperCollection.ByState<? extends DeferredBlock<? extends Block>> collection) {
+	public static Stream<ResourceKey<Block>> keysFromCollection(WeatheringCopperCollection.ByState<? extends DeferredBlock<? extends Block>> collection) {
 		Builder<ResourceKey<Block>> builder = ImmutableList.builderWithExpectedSize(4);
 
 		collection.forEach(e -> builder.add(e.key()));

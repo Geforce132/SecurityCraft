@@ -136,6 +136,13 @@ public class BlockModelAndStateGenerator {
 		excludedFamilies.addAll(BlockFamilies.CONCRETE.asList());
 		excludedFamilies.add(BlockFamilies.POPLAR_PLANKS);
 		excludedFamilies.addAll(BlockFamilies.WOOL.asList());
+		excludedFamilies.add(BlockFamilies.CALCITE);
+		excludedFamilies.add(BlockFamilies.POLISHED_CALCITE);
+		excludedFamilies.add(BlockFamilies.POLISHED_CALCITE_BRICKS);
+		excludedFamilies.add(BlockFamilies.SNOW_BLOCK);
+		excludedFamilies.add(BlockFamilies.SNOW_BRICKS);
+		excludedFamilies.add(BlockFamilies.PACKED_ICE);
+		excludedFamilies.add(BlockFamilies.PACKED_ICE_BRICKS);
 		BlockModelAndStateGenerator.blockModelGenerators = blockModelGenerators;
 		blockStateOutput = blockModelGenerators.blockStateOutput;
 		modelOutput = blockModelGenerators.modelOutput;
