@@ -198,7 +198,7 @@ public class SCClientEventHandler {
 		}
 	}
 
-	public static void cameraOverlay(GuiGraphicsExtractor guiGraphics, DeltaTracker deltaTracker) {
+	public static void cameraOverlay(GuiGraphicsExtractor guiGraphics) {
 		Minecraft mc = Minecraft.getInstance();
 
 		if (mc.gui.hud.isHidden())
@@ -210,6 +210,7 @@ public class SCClientEventHandler {
 		if (!(level.getBlockEntity(pos) instanceof SecurityCameraBlockEntity be))
 			return;
 
+		DeltaTracker deltaTracker = guiGraphics.deltaTracker();
 		Window window = mc.getWindow();
 		int scaledWidth = window.getGuiScaledWidth();
 		int scaledHeight = window.getGuiScaledHeight();

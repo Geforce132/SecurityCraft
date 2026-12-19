@@ -81,6 +81,7 @@ import net.minecraft.client.color.block.BlockTintSources;
 import net.minecraft.client.model.HumanoidModel.ArmPose;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
+import net.minecraft.client.renderer.RenderPassLayouts;
 import net.minecraft.client.renderer.block.BlockAndTintGetter;
 import net.minecraft.client.renderer.block.FluidStateModelSet;
 import net.minecraft.client.renderer.block.dispatch.BlockModelRotation;
@@ -274,7 +275,7 @@ public class ClientHandler {
 
 	@SubscribeEvent
 	public static void onRegisterRenderPipelines(RegisterRenderPipelinesEvent event) {
-		event.registerPipeline(FrameBlockEntityRenderer.FRAME_PIPELINE);
+		event.registerStaticPipeline(FrameBlockEntityRenderer.FRAME_PIPELINE, RenderPassLayouts.COLOR_DEPTH);
 	}
 
 	@SubscribeEvent
@@ -284,7 +285,7 @@ public class ClientHandler {
 
 			//first person
 			@Override
-			public boolean applyForgeHandTransform(PoseStack pose, PlayerRenderState state, HumanoidArm arm, ItemStack stack, float partialTick, float equippedProgress, float swingProgress) {
+			public boolean applyCustomHandTransform(PoseStack pose, PlayerRenderState state, HumanoidArm arm, ItemStack stack, float partialTick, float equippedProgress, float swingProgress) {
 				if (swingProgress < 0.001F) {
 					pose.translate(0.02F, -0.4F, -0.5F);
 					return true;

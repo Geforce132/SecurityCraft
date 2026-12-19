@@ -2922,38 +2922,33 @@ public class SCContent {
 	public static final DeferredHolder<EntityType<?>, EntityType<BouncingBetty>> BOUNCING_BETTY_ENTITY = ENTITY_TYPES.register("bouncingbetty",
 			() -> Builder.<BouncingBetty>of(BouncingBetty::new, MobCategory.MISC)
 			.sized(0.5F, 0.2F)
-			.setTrackingRange(128)
-			.setUpdateInterval(1)
-			.setShouldReceiveVelocityUpdates(true)
+			.clientTrackingRange(128)
+			.updateInterval(1)
 			.build(scEntityId("bouncingbetty")));
 	public static final DeferredHolder<EntityType<?>, EntityType<IMSBomb>> IMS_BOMB_ENTITY = ENTITY_TYPES.register("imsbomb",
 			() -> Builder.<IMSBomb>of(IMSBomb::new, MobCategory.MISC)
 			.sized(0.25F, 0.3F)
-			.setTrackingRange(256)
-			.setUpdateInterval(1)
-			.setShouldReceiveVelocityUpdates(true)
+			.clientTrackingRange(256)
+			.updateInterval(1)
 			.build(scEntityId("imsbomb")));
 	public static final DeferredHolder<EntityType<?>, EntityType<SecurityCamera>> SECURITY_CAMERA_ENTITY = ENTITY_TYPES.register("securitycamera",
 			() -> Builder.<SecurityCamera>of(SecurityCamera::new, MobCategory.MISC)
 			.sized(0.0001F, 0.0001F)
-			.setTrackingRange(256)
-			.setUpdateInterval(20)
-			.setShouldReceiveVelocityUpdates(true)
+			.clientTrackingRange(256)
+			.updateInterval(20)
 			.build(scEntityId("securitycamera")));
 	public static final DeferredHolder<EntityType<?>, EntityType<Sentry>> SENTRY_ENTITY = ENTITY_TYPES.register("sentry",
 			() -> Builder.<Sentry>of(Sentry::new, MobCategory.MISC)
 			.sized(1.0F, 1.01F)
-			.setTrackingRange(256)
-			.setUpdateInterval(1)
-			.setShouldReceiveVelocityUpdates(true)
+			.clientTrackingRange(256)
+			.updateInterval(1)
 			.eyeHeight(1.6F)
 			.build(scEntityId("sentry")));
 	public static final DeferredHolder<EntityType<?>, EntityType<Bullet>> BULLET_ENTITY = ENTITY_TYPES.register("bullet",
 			() -> Builder.<Bullet>of(Bullet::new, MobCategory.MISC)
 			.sized(0.15F, 0.1F)
-			.setTrackingRange(256)
-			.setUpdateInterval(1)
-			.setShouldReceiveVelocityUpdates(true)
+			.clientTrackingRange(256)
+			.updateInterval(1)
 			.build(scEntityId("bullet")));
 	//@formatter:on
 	public static final DeferredHolder<EntityType<?>, EntityType<SecuritySeaBoat>> OAK_SECURITY_SEA_BOAT_ENTITY = securitySeaBoat("oak_security_sea_boat", OAK_SECURITY_SEA_BOAT::asItem);
