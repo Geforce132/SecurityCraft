@@ -5,6 +5,14 @@ plugins {
 	id 'net.neoforged.moddev' version "${mdg_version}"
 }
 
+configurations {
+	localRuntime {
+		canBeConsumed = false
+		canBeResolved = false
+	}
+	runtimeClasspath.extendsFrom localRuntime
+}
+
 import groovy.json.JsonOutput
 import groovy.json.JsonSlurper
 
@@ -55,7 +63,7 @@ neoForge {
 		configureEach {
 			logLevel = org.slf4j.event.Level.DEBUG
 			gameDirectory = project.file('run/' + name)
-			ideName = "SC ${project.mc_version} " + ideName.get()
+			ideName = "SC ${mc_version} " + ideName.get()
 		}
 
 		client {
@@ -109,6 +117,10 @@ repositories {
 		url = "https://maven.caffeinemc.net/releases"
 	}
 
+	maven {
+		url = "https://maven.blamejared.com/"
+	}
+
 	if (port) {
 		maven {
 			url = uri("https://prmaven.neoforged.net/NeoForge/pr${porting_pr}")
@@ -122,9 +134,10 @@ repositories {
 dependencies {
 	compileOnly "curse.maven:ftb-library-forge-404465:${ftb_library}" //FTB Teams dependency
 	compileOnly "curse.maven:ftb-teams-forge-404468:${ftb_teams}"
-	compileOnly "curse.maven:jei-238222:${jei}"
+	compileOnly("mezz.jei:jei-${mc_version}-neoforge-api:${jei}")
+	localRuntime("mezz.jei:jei-${mc_version}-neoforge:${jei}")
     //compileOnly "curse.maven:the-one-probe-245211:${top}" //Incompatible at compile time because of ResourceLocation -> Identifier
-	compileOnly "curse.maven:jade-324717:${jade}"
+	implementation "curse.maven:jade-324717:${jade}"
 	compileOnly "curse.maven:betterf3-401648:${betterf3}"
 	compileOnly "maven.modrinth:9s6osm5g:${cloth_config}" //BetterF3 dependency
 	compileOnly "curse.maven:wthit-forge-455982:${wthit}"
@@ -132,15 +145,15 @@ dependencies {
 	compileOnly "curse.maven:projecte-226410:${projecte}"
 	compileOnly "curse.maven:embeddium-908741:${embeddium}" //Incompatible with Sodium
 	// The actual mod jar is jarjar'd into the Modrinth jar, but NeoForge doesn't load it, so the mod has to be added from CaffeineMCs' maven separately
-	compileOnly "maven.modrinth:sodium:mc${sodium_mc}-${sodium_self}-neoforge"
-	compileOnly "net.caffeinemc:sodium-neoforge-mod:${sodium_self}+mc${sodium_mc}"
+	implementation "maven.modrinth:sodium:mc${sodium_mc}-${sodium_self}-neoforge"
+	implementation "net.caffeinemc:sodium-neoforge-mod:${sodium_self}+mc${sodium_mc}"
 	compileOnly "curse.maven:distant-horizons-508933:${distant_horizons}"
-	compileOnly "curse.maven:curios-309927:${curios}"
+	implementation "curse.maven:curios-309927:${curios}"
 }
 
 tasks.named('jar', Jar).configure {
 	exclude("net/geforcemods/${mod_id}/datagen/**") //exclude files from the built jar that are only used to generate the assets & data
-	archiveFileName = "[${project.mc_version}] ${mod_name} v${mod_version}.jar"
+	archiveFileName = "[${mc_version}] ${mod_name} v${mod_version}.jar"
 	manifest {
 		attributes(["Specification-Title": "${mod_name}",
 					"Specification-Vendor": "${authors}",
