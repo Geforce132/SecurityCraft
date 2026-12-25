@@ -15,7 +15,6 @@ import com.mojang.logging.LogUtils;
 
 import net.geforcemods.securitycraft.api.IReinforcedBlock;
 import net.geforcemods.securitycraft.api.SecurityCraftAPI;
-import net.geforcemods.securitycraft.blockentities.SecurityCameraBlockEntity;
 import net.geforcemods.securitycraft.blocks.AbstractKeypadFurnaceBlock;
 import net.geforcemods.securitycraft.blocks.InventoryScannerBlock;
 import net.geforcemods.securitycraft.blocks.KeypadBarrelBlock;
@@ -31,7 +30,6 @@ import net.geforcemods.securitycraft.commands.SCCommand;
 import net.geforcemods.securitycraft.compat.distanthorizons.DistantHorizonsCompat;
 import net.geforcemods.securitycraft.compat.hudmods.TOPDataProvider;
 import net.geforcemods.securitycraft.items.SCManualItem;
-import net.geforcemods.securitycraft.misc.BlockEntityTracker;
 import net.geforcemods.securitycraft.misc.CommonDoorActivator;
 import net.geforcemods.securitycraft.misc.ConfigAttackTargetCheck;
 import net.geforcemods.securitycraft.misc.PageGroup;
@@ -58,8 +56,6 @@ import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.event.lifecycle.InterModEnqueueEvent;
 import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.common.world.chunk.RegisterTicketControllersEvent;
-import net.neoforged.neoforge.common.world.chunk.TicketController;
 import net.neoforged.neoforge.event.AddServerReloadListenersEvent;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.event.server.ServerStartedEvent;
@@ -71,16 +67,6 @@ public class SecurityCraft {
 	public static final Logger LOGGER = LogUtils.getLogger();
 	public static final String MODID = "securitycraft";
 	public static final Random RANDOM = new Random();
-	public static final TicketController CAMERA_TICKET_CONTROLLER = new TicketController(resLoc("camera_chunks"), (level, ticketHelper) -> { //this will only check against SecurityCraft's camera chunks, so no need to add an (instanceof SecurityCamera) somewhere
-		ticketHelper.getEntityTickets().forEach(((uuid, chunk) -> {
-			if (level.getEntity(uuid) == null)
-				ticketHelper.removeAllTickets(uuid);
-		}));
-		ticketHelper.getBlockTickets().forEach((pos, chunk) -> {
-			if (!(level.getBlockEntity(pos) instanceof SecurityCameraBlockEntity) || !BlockEntityTracker.FRAME_VIEWED_SECURITY_CAMERAS.getTrackedBlockEntities(level).contains(pos))
-				ticketHelper.removeAllTickets(pos);
-		});
-	});
 
 	public SecurityCraft(IEventBus modEventBus, ModContainer container) {
 		NeoForge.EVENT_BUS.addListener(this::registerCommands);
@@ -101,6 +87,7 @@ public class SecurityCraft {
 		SCContent.MENU_TYPES.register(modEventBus);
 		SCContent.PARTICLE_TYPES.register(modEventBus);
 		SCContent.RECIPE_SERIALIZERS.register(modEventBus);
+		SCContent.TICKET_TYPES.register(modEventBus);
 		SCCreativeModeTabs.CREATIVE_MODE_TABS.register(modEventBus);
 	}
 
@@ -135,11 +122,6 @@ public class SecurityCraft {
 
 	public static void addReloadListener(AddServerReloadListenersEvent event) {
 		event.addListener(resLoc("collect_sc_content_data"), (state, e1, barrier, e2) -> CompletableFuture.runAsync(() -> collectSCContentData(true), e1).thenCompose(barrier::wait));
-	}
-
-	@SubscribeEvent
-	public static void onRegisterTicketControllers(RegisterTicketControllersEvent event) {
-		event.register(CAMERA_TICKET_CONTROLLER);
 	}
 
 	public static void collectSCContentData(boolean addPages) {

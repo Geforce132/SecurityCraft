@@ -301,6 +301,7 @@ import net.minecraft.network.syncher.EntityDataSerializer;
 import net.minecraft.references.BlockItemId;
 import net.minecraft.references.BlockItemIds;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.TicketType;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Unit;
 import net.minecraft.world.entity.EntityType;
@@ -373,6 +374,7 @@ public class SCContent {
 	public static final DeferredRegister<MenuType<?>> MENU_TYPES = DeferredRegister.create(Registries.MENU, SecurityCraft.MODID);
 	public static final DeferredRegister<ParticleType<?>> PARTICLE_TYPES = DeferredRegister.create(Registries.PARTICLE_TYPE, SecurityCraft.MODID);
 	public static final DeferredRegister<RecipeSerializer<?>> RECIPE_SERIALIZERS = DeferredRegister.create(Registries.RECIPE_SERIALIZER, SecurityCraft.MODID);
+	public static final DeferredRegister<TicketType> TICKET_TYPES = DeferredRegister.create(Registries.TICKET_TYPE, SecurityCraft.MODID);
 	public static final String KEYPAD_CHEST_PATH = "keypad_chest";
 	public static final String DISPLAY_CASE_PATH = "display_case";
 	public static final String GLOW_DISPLAY_CASE_PATH = "glow_display_case";
@@ -383,6 +385,9 @@ public class SCContent {
 
 	//loot item condition types
 	public static final DeferredHolder<MapCodec<? extends LootItemCondition>, MapCodec<BlockEntityNBTCondition>> BLOCK_ENTITY_NBT = LOOT_ITEM_CONDITION_TYPES.register("tile_entity_nbt", () -> BlockEntityNBTCondition.CODEC);
+
+	//chunk ticket types
+	public static final DeferredHolder<TicketType, TicketType> SECURITY_CAMERA_TICKET = TICKET_TYPES.register("security_camera", () -> new TicketType(300L, TicketType.FLAG_LOADING | TicketType.FLAG_SIMULATION));
 
 	//game rules
 	public static final DeferredHolder<GameRule<?>, GameRule<Boolean>> FAKE_WATER_SOURCE_CONVERSION = GAME_RULES.register("fake_water_source_conversion", () -> createBooleanGameRule(GameRuleCategory.UPDATES, true));

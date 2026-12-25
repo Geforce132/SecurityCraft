@@ -61,15 +61,14 @@ import net.neoforged.neoforge.transfer.item.VanillaContainerWrapper;
 public class SecurityCameraBlockEntity extends DisguisableBlockEntity implements ITickingBlockEntity, IEMPAffectedBE, MenuProvider, ContainerListener, SingleLensContainer {
 	private static final Map<ServerPlayer, Set<SecurityCameraBlockEntity>> RECENTLY_UNVIEWED_CAMERAS = new HashMap<>();
 	private static final Map<ResourceKey<Level>, Set<Long>> FORCE_LOADED_CAMERA_CHUNKS = new HashMap<>();
-	private static int forceLoadingCounter = 0;
 	private double cameraRotation = 0.0D;
 	private double oCameraRotation = 0.0D;
 	private boolean addToRotation = SecurityCraft.RANDOM.nextBoolean();
-	private final Set<Long> chunkForceLoadQueue = new HashSet<>();
 	private Map<UUID, ChunkTrackingView.Positioned> cameraFeedChunks = new HashMap<>();
 	private Map<UUID, Set<Long>> linkedFrames = new HashMap<>();
 	private Set<UUID> playersRequestingChunks = new HashSet<>();
 	private int maxChunkLoadingRadius = 0;
+	private int ticketTimer = 0;
 	private boolean down = false, initialized = false;
 	private int playersViewing = 0;
 	private boolean shutDown = false;
@@ -99,24 +98,9 @@ public class SecurityCameraBlockEntity extends DisguisableBlockEntity implements
 				setDefaultViewingDirection(facing, initialZoom);
 		}
 
-		if (!level.isClientSide() && !chunkForceLoadQueue.isEmpty()) {
-			Set<Long> queueCopy = new HashSet<>(chunkForceLoadQueue);
-
-			for (Long chunkPosLong : queueCopy) {
-				if (forceLoadingCounter > 16) //Through forceloading 16 chunks per tick, a default camera view area of 32x32 chunks is fully loaded within 40 server ticks (which might take more than 2 seconds, depending on forceloading speed)
-					break;
-
-				Set<Long> forceLoadedChunksInDimension = FORCE_LOADED_CAMERA_CHUNKS.computeIfAbsent(level.dimension(), d -> new HashSet<>());
-				ChunkPos chunkPos = ChunkPos.unpack(chunkPosLong);
-
-				if (!forceLoadedChunksInDimension.contains(chunkPosLong)) {
-					SecurityCraft.CAMERA_TICKET_CONTROLLER.forceChunk((ServerLevel) level, worldPosition, chunkPos.x(), chunkPos.z(), true, false);
-					forceLoadedChunksInDimension.add(chunkPosLong);
-					forceLoadingCounter++;
-				}
-
-				chunkForceLoadQueue.remove(chunkPosLong);
-			}
+		if (!level.isClientSide() && maxChunkLoadingRadius > 0 && ticketTimer-- < 0) {
+			addCameraChunkLoadingTicketWithRadius(level, ChunkPos.containing(pos), maxChunkLoadingRadius);
+			ticketTimer = (int) SCContent.SECURITY_CAMERA_TICKET.get().timeout() - 1;
 		}
 
 		oCameraRotation = getCameraRotation();
@@ -158,6 +142,11 @@ public class SecurityCameraBlockEntity extends DisguisableBlockEntity implements
 			if (!level.isClientSide())
 				level.sendBlockUpdated(pos, state, state, 2);
 		}
+	}
+
+	public static void addCameraChunkLoadingTicketWithRadius(Level level, ChunkPos pos, int radius) {
+		if (level instanceof ServerLevel serverLevel)
+			serverLevel.getChunkSource().addTicketWithRadius(SCContent.SECURITY_CAMERA_TICKET.get(), pos, 2 + radius);
 	}
 
 	@Override
@@ -329,9 +318,9 @@ public class SecurityCameraBlockEntity extends DisguisableBlockEntity implements
 
 	public void linkFrameForPlayer(ServerPlayer player, BlockPos framePos, int chunkLoadingDistance) {
 		Set<Long> playerViewedFrames = linkedFrames.computeIfAbsent(player.getUUID(), uuid -> new HashSet<>());
+		ChunkTrackingView.Positioned chunksToLoad = requestChunkSending(player, chunkLoadingDistance);
 
 		BlockEntityTracker.FRAME_VIEWED_SECURITY_CAMERAS.track(this);
-		requestChunkSending(player, chunkLoadingDistance);
 
 		if (chunkLoadingDistance > maxChunkLoadingRadius) {
 			Set<Long> forceLoadedChunksInDimension = FORCE_LOADED_CAMERA_CHUNKS.computeIfAbsent(level.dimension(), d -> new HashSet<>());
@@ -341,23 +330,9 @@ public class SecurityCameraBlockEntity extends DisguisableBlockEntity implements
 				PlayerUtils.sendMessageToPlayer(player, Utils.localize(SCContent.FRAME.get().getDescriptionId()), Utils.localize("messages.securitycraft:frame.forceloadingLimitReached"), ChatFormatting.RED);
 			else {
 				ChunkPos cameraChunkPos = ChunkPos.containing(worldPosition);
-				Long cameraChunkPosLong = cameraChunkPos.pack();
 
-				if (!forceLoadedChunksInDimension.contains(cameraChunkPosLong)) { //The chunk the camera is in should be forceloaded immediately
-					SecurityCraft.CAMERA_TICKET_CONTROLLER.forceChunk((ServerLevel) level, worldPosition, cameraChunkPos.x(), cameraChunkPos.z(), true, false);
-					chunkForceLoadQueue.add(cameraChunkPosLong);
-				}
-
-				for (int x = cameraChunkPos.x() - chunkLoadingDistance; x <= cameraChunkPos.x() + chunkLoadingDistance; x++) {
-					for (int z = cameraChunkPos.z() - chunkLoadingDistance; z <= cameraChunkPos.z() + chunkLoadingDistance; z++) {
-						Long forceLoadingPos = ChunkPos.pack(x, z);
-
-						//Currently, only forceloading new chunks (as opposed to stopping their force load) is staggered, since the latter is usually finished a lot faster
-						if (!forceLoadedChunksInDimension.contains(forceLoadingPos)) //Only queue chunks for forceloading if they haven't been forceloaded by another camera already
-							chunkForceLoadQueue.add(forceLoadingPos);
-					}
-				}
-
+				addCameraChunkLoadingTicketWithRadius(level, cameraChunkPos, 0); //The chunk the camera is in should be forceloaded immediately
+				chunksToLoad.forEach(pos -> forceLoadedChunksInDimension.add(pos.pack()));
 				maxChunkLoadingRadius = chunkLoadingDistance;
 			}
 		}
@@ -387,10 +362,8 @@ public class SecurityCameraBlockEntity extends DisguisableBlockEntity implements
 						ChunkPos chunkPos = new ChunkPos(x, z);
 						Long chunkPosLong = chunkPos.pack();
 
-						if (forceLoadedChunksInDimension.contains(chunkPosLong) && BlockEntityTracker.FRAME_VIEWED_SECURITY_CAMERAS.getBlockEntitiesWithCondition(level, be -> be.shouldKeepChunkForceloaded(chunkPos)).isEmpty()) {
-							SecurityCraft.CAMERA_TICKET_CONTROLLER.forceChunk((ServerLevel) level, worldPosition, x, z, false, false);
+						if (forceLoadedChunksInDimension.contains(chunkPosLong) && BlockEntityTracker.FRAME_VIEWED_SECURITY_CAMERAS.getBlockEntitiesWithCondition(level, be -> be.shouldKeepChunkForceloaded(chunkPos)).isEmpty())
 							forceLoadedChunksInDimension.remove(chunkPosLong);
-						}
 					}
 				}
 
@@ -422,9 +395,9 @@ public class SecurityCameraBlockEntity extends DisguisableBlockEntity implements
 		return hasPlayerFrameLink(player) && linkedFrames.get(player.getUUID()).contains(framePos.asLong());
 	}
 
-	public void requestChunkSending(ServerPlayer player, int chunkLoadingDistance) {
-		setChunkLoadingDistance(player, chunkLoadingDistance);
+	public ChunkTrackingView.Positioned requestChunkSending(ServerPlayer player, int chunkLoadingDistance) {
 		playersRequestingChunks.add(player.getUUID());
+		return setChunkLoadingDistance(player, chunkLoadingDistance);
 	}
 
 	public ChunkTrackingView.Positioned getCameraFeedChunks(ServerPlayer player) {
@@ -435,8 +408,11 @@ public class SecurityCameraBlockEntity extends DisguisableBlockEntity implements
 		cameraFeedChunks.remove(player.getUUID());
 	}
 
-	public void setChunkLoadingDistance(ServerPlayer player, int chunkLoadingDistance) {
-		cameraFeedChunks.put(player.getUUID(), (ChunkTrackingView.Positioned) ChunkTrackingView.of(ChunkPos.containing(worldPosition), chunkLoadingDistance));
+	public ChunkTrackingView.Positioned setChunkLoadingDistance(ServerPlayer player, int chunkLoadingDistance) {
+		ChunkTrackingView.Positioned chunksToLoad = (ChunkTrackingView.Positioned) ChunkTrackingView.of(ChunkPos.containing(worldPosition), chunkLoadingDistance);
+
+		cameraFeedChunks.put(player.getUUID(), chunksToLoad);
+		return chunksToLoad;
 	}
 
 	public boolean shouldKeepChunkTracked(ServerPlayer player, int chunkX, int chunkZ) {
@@ -469,10 +445,6 @@ public class SecurityCameraBlockEntity extends DisguisableBlockEntity implements
 
 	public static Set<SecurityCameraBlockEntity> fetchRecentlyUnviewedCameras(ServerPlayer player) {
 		return RECENTLY_UNVIEWED_CAMERAS.remove(player);
-	}
-
-	public static void resetForceLoadingCounter() {
-		forceLoadingCounter = 0;
 	}
 
 	public int getOpacity() {

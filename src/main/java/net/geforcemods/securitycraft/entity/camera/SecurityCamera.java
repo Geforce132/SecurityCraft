@@ -9,7 +9,6 @@ import net.geforcemods.securitycraft.SecurityCraft;
 import net.geforcemods.securitycraft.blockentities.SecurityCameraBlockEntity;
 import net.geforcemods.securitycraft.network.client.SetCameraView;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.SectionPos;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundAddEntityPacket;
@@ -33,9 +32,10 @@ public class SecurityCamera extends Entity {
 	public static final EntityDataAccessor<Float> ZOOM_AMOUNT = SynchedEntityData.<Float>defineId(SecurityCamera.class, EntityDataSerializers.FLOAT);
 	private static final Map<UUID, BlockPos> DISMOUNTED_PLAYERS = new HashMap<>();
 	protected boolean zooming = false;
-	private ChunkTrackingView cameraChunks = null;
+	private ChunkTrackingView.Positioned cameraChunks = null;
 	private boolean hasSentChunks = false;
 	private SecurityCameraBlockEntity be;
+	private int ticketTimer = 0;
 
 	public SecurityCamera(EntityType<SecurityCamera> type, Level level) {
 		super(SCContent.SECURITY_CAMERA_ENTITY.get(), level);
@@ -73,8 +73,14 @@ public class SecurityCamera extends Entity {
 	public void tick() {
 		Level level = level();
 
-		if (!level.isClientSide() && level.getBlockState(blockPosition()).getBlock() != SCContent.SECURITY_CAMERA.get())
-			discard();
+		if (!level.isClientSide()) {
+			if (level.getBlockState(blockPosition()).getBlock() != SCContent.SECURITY_CAMERA.get())
+				discard();
+			else if (cameraChunks != null && ticketTimer-- < 0) {
+				SecurityCameraBlockEntity.addCameraChunkLoadingTicketWithRadius(level, chunkPosition(), cameraChunks.viewDistance());
+				ticketTimer = (int) SCContent.SECURITY_CAMERA_TICKET.get().timeout() - 1;
+			}
+		}
 	}
 
 	@Override
@@ -103,7 +109,7 @@ public class SecurityCamera extends Entity {
 	}
 
 	public void setChunkLoadingDistance(int chunkLoadingDistance) {
-		cameraChunks = ChunkTrackingView.of(chunkPosition(), chunkLoadingDistance);
+		cameraChunks = (ChunkTrackingView.Positioned) ChunkTrackingView.of(chunkPosition(), chunkLoadingDistance);
 	}
 
 	public boolean hasSentChunks() {
@@ -131,6 +137,7 @@ public class SecurityCamera extends Entity {
 	public void stopViewing(ServerPlayer player) {
 		if (!level().isClientSide()) {
 			discard();
+			cameraChunks = null;
 			player.camera = player;
 			PacketDistributor.sendToPlayer(player, new SetCameraView(player.getId()));
 			DISMOUNTED_PLAYERS.put(player.getUUID(), blockPosition());
@@ -145,19 +152,8 @@ public class SecurityCamera extends Entity {
 	 */
 	@Deprecated
 	public void discardCamera() {
-		if (!level().isClientSide()) {
-			if (getBlockEntity() != null && !be.isRemoved())
-				be.stopViewing();
-
-			SectionPos chunkPos = SectionPos.of(blockPosition());
-			int chunkLoadingDistance = cameraChunks instanceof ChunkTrackingView.Positioned positionedChunks ? positionedChunks.viewDistance() : level().getServer().getPlayerList().getViewDistance();
-
-			for (int x = chunkPos.getX() - chunkLoadingDistance; x <= chunkPos.getX() + chunkLoadingDistance; x++) {
-				for (int z = chunkPos.getZ() - chunkLoadingDistance; z <= chunkPos.getZ() + chunkLoadingDistance; z++) {
-					SecurityCraft.CAMERA_TICKET_CONTROLLER.forceChunk((ServerLevel) level(), this, x, z, false, false);
-				}
-			}
-		}
+		if (!level().isClientSide() && getBlockEntity() != null && !be.isRemoved())
+			be.stopViewing();
 	}
 
 	@Override

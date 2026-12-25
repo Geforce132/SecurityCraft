@@ -1,7 +1,6 @@
 package net.geforcemods.securitycraft.blocks;
 
 import net.geforcemods.securitycraft.SCContent;
-import net.geforcemods.securitycraft.SecurityCraft;
 import net.geforcemods.securitycraft.api.IDisguisable;
 import net.geforcemods.securitycraft.api.IModuleInventory;
 import net.geforcemods.securitycraft.blockentities.SecurityCameraBlockEntity;
@@ -13,7 +12,6 @@ import net.geforcemods.securitycraft.util.LevelUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Direction.Axis;
-import net.minecraft.core.SectionPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.RandomSource;
@@ -23,6 +21,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.ScheduledTickAccess;
@@ -149,7 +148,7 @@ public class SecurityCameraBlock extends DisguisableBlock implements SimpleWater
 			ServerLevel serverLevel = (ServerLevel) level;
 			ServerPlayer serverPlayer = (ServerPlayer) player;
 			SecurityCamera dummyEntity;
-			SectionPos chunkPos = SectionPos.of(pos);
+			ChunkPos chunkPos = ChunkPos.containing(pos);
 			int viewDistance = Math.clamp(serverPlayer.requestedViewDistance(), 2, serverLevel.getServer().getPlayerList().getViewDistance());
 
 			if (serverPlayer.getCamera() instanceof SecurityCamera cam)
@@ -161,12 +160,7 @@ public class SecurityCameraBlock extends DisguisableBlock implements SimpleWater
 			serverPlayer.camera = dummyEntity;
 			level.addFreshEntity(dummyEntity);
 
-			for (int x = chunkPos.getX() - viewDistance; x <= chunkPos.getX() + viewDistance; x++) {
-				for (int z = chunkPos.getZ() - viewDistance; z <= chunkPos.getZ() + viewDistance; z++) {
-					SecurityCraft.CAMERA_TICKET_CONTROLLER.forceChunk(serverLevel, dummyEntity, x, z, true, false);
-				}
-			}
-
+			SecurityCameraBlockEntity.addCameraChunkLoadingTicketWithRadius(serverLevel, chunkPos, 0); //The chunk the camera is in should be forceloaded immediately
 			PacketDistributor.sendToPlayer(serverPlayer, new SetCameraView(dummyEntity.getId()));
 
 			if (level.getBlockEntity(pos) instanceof SecurityCameraBlockEntity cam)
