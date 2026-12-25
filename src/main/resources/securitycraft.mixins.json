@@ -23,6 +23,7 @@
 	"mixins": [
 		"camera.ChunkMapMixin",
 		"camera.PlayerListMixin",
+		"camera.RenderSectionManagerMixin",
 		"camera.ServerPlayerMixin",
 		"camera.TrackedEntityMixin",
 		"datafix.BoatSplitFixMixin",
