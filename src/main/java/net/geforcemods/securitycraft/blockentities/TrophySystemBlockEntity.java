@@ -96,6 +96,7 @@ public class TrophySystemBlockEntity extends DisguisableBlockEntity implements I
 		projectileFilter.put(EntityTypes.PIG, false); //modded projectiles
 		projectileFilter.put(EntityTypes.BREEZE_WIND_CHARGE, true);
 		projectileFilter.put(EntityTypes.WIND_CHARGE, true);
+		projectileFilter.put(EntityTypes.ICE_BALL, true);
 	}
 
 	@Override
